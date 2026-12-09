@@ -64,9 +64,7 @@ function cv2Pct(p) {
 
 function cv2Bar(name, n, total, code, selected, kind) {
 
-    const p = total
-        ? Math.round(n / total * 10000) / 100
-        : 0;
+    const p = total ? (n / total) * 100 : 0;
 
     const q = 100 - p;
 
