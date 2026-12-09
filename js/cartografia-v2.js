@@ -134,6 +134,35 @@ function renderCartografiaV2() {
         r => r.momento === moment.key
     );
 
+    // Actualizar indicadores según el momento seleccionado
+
+    const cards = [
+        [
+            new Set(rows.map(r => r.docente)).size,
+            'Docentes con aportes'
+        ],
+        [
+            rows.length,
+            'Aportes analizados'
+        ],
+        [
+            5,
+            'Dimensiones'
+        ],
+        [
+            17,
+            'Subdimensiones'
+        ]
+    ];
+    
+    document.getElementById('cartografia-v2-indicadores').innerHTML =
+        cards.map(([n, l]) => `
+            <div>
+                <strong>${n}</strong>
+                <span>${l}</span>
+            </div>
+        `).join('');
+
     // Dimensiones con aportes identificados
 
     const dims = cv2Data.dimensiones.filter(
