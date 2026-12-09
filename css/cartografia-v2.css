@@ -223,3 +223,24 @@
     }
 
 }
+
+/* INDICADORES COMPACTOS */
+
+#panel-recorrido .cv2-indicadores {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#panel-recorrido .cv2-indicadores > div {
+    padding: 12px 10px;
+    border-radius: 10px;
+    gap: 5px;
+}
+
+#panel-recorrido .cv2-indicadores strong {
+    font-size: 1.8rem;
+}
+
+#panel-recorrido .cv2-indicadores span {
+    font-size: 0.8rem;
+}
