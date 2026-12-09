@@ -242,11 +242,6 @@ function renderCartografiaV2() {
 
             <h2>Resultados por momento</h2>
 
-            <p>
-                ${escapeHTML(moment.intro)}
-                Base: ${rows.length} aportes.
-            </p>
-
         </header>
 
         <div class="cv2-grid">
