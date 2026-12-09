@@ -362,3 +362,25 @@
 #panel-recorrido .journey-navigation::before {
     top: 14px;
 }
+
+#panel-recorrido .cv2-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    margin: 0 0 8px;
+    border: 1px solid #D8CDE5;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #59377D;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#panel-recorrido .cv2-reset:hover {
+    background: #F0EAF7;
+    border-color: #9272B1;
+}
