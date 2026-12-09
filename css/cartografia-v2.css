@@ -60,3 +60,56 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==========================================
+   GRÁFICOS ECHARTS
+========================================== */
+
+#panel-recorrido .cv2-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+#panel-recorrido .cv2-main,
+#panel-recorrido .cv2-detail {
+    min-width: 0;
+    padding: 16px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e5e0eb;
+    border-radius: 10px;
+}
+
+#panel-recorrido .cv2-echart {
+    width: 100%;
+    min-width: 0;
+    margin: 8px 0;
+}
+
+#panel-recorrido .cv2-grid h3 {
+    font-size: 1.2rem;
+    color: #55347d;
+    margin-bottom: 12px;
+}
+
+#panel-recorrido .cv2-legend {
+    font-size: 0.8rem;
+    margin: 10px 0;
+}
+
+#panel-recorrido .cv2-note {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #716A7D;
+}
+
+@media (max-width: 900px) {
+
+    #panel-recorrido .cv2-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
