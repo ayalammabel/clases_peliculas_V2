@@ -244,3 +244,69 @@
 #panel-recorrido .cv2-indicadores span {
     font-size: 0.8rem;
 }
+
+/* =========================================
+   TARJETAS DE TESTIMONIOS
+========================================= */
+
+.cv2-quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+    margin: 20px 0;
+}
+
+.cv2-quotes-grid .cv2-quote-card {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 24px;
+    background: #F5F2F9;
+    border: 1px solid #E7DFEF;
+    border-radius: 12px;
+}
+
+.cv2-quote-mark {
+    display: block;
+    height: 35px;
+    font-family: Georgia, serif;
+    font-size: 3.5rem;
+    font-weight: bold;
+    line-height: 1;
+    color: #9272B1;
+}
+
+.cv2-quote-card p {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #453D50;
+}
+
+.story-testimonio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.story-testimonio-counter {
+    font-size: 0.85rem;
+    color: #625B6C;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 900px) {
+    .cv2-quotes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .cv2-quotes-grid {
+        grid-template-columns: 1fr;
+    }
+}
