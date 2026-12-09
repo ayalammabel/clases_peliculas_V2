@@ -358,9 +358,16 @@ function renderCartografiaV2() {
 
                 <div class="story-testimonios">
 
-                    <p class="story-testimonio-label">
-                        TESTIMONIOS DE DOCENTES
-                    </p>
+                    <p class="story-testimonio-label">TESTIMONIOS DE DOCENTES</p>
+
+                    <div class="cv2-quote-context">
+                        <span>
+                            ${escapeHTML(chosen.nombre)}
+                            ${cv2Sub ? ' · ' + escapeHTML(
+                                cv2Data.subdimensiones.find(s => s.id === cv2Sub).nombre
+                            ) : ''}
+                        </span>
+                    </div>
 
                     ${cv2Sub
                         ? `
