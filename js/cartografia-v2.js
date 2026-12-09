@@ -280,6 +280,10 @@ function renderCartografiaV2() {
 
             <h2>Resultados por momento</h2>
 
+            <p class="cv2-instruction">
+                Selecciona una dimensión o subdimensión para explorar los testimonios asociados.
+            </p>
+
         </header>
 
         <div class="cv2-grid">
