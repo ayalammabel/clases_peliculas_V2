@@ -1,0 +1,1449 @@
+{
+  "fuente": "Encuesta a estudiantes de Clases de Película",
+  "poblacion": "Estudiantes",
+  "total_estudiantes": 48,
+  "preguntas": [
+    {
+      "id": "p28",
+      "pregunta": "¿Esta experiencia le hizo pensar de manera diferente sobre alguna realidad o experiencia distinta a la suya? ¿Qué?",
+      "total_respuestas": 48,
+      "total_con_cambio": 32,
+      "total_con_tematica": 20,
+      "nota_metodologica": "Tipo de respuesta: base 48. Ámbito principal exclusivo: base 32. Categorías múltiples: base 20 estudiantes con temática identificada; pueden incluir testimonios de otro ámbito principal (31 y 7).",
+      "tipos_respuesta": [
+        {
+          "id": "R01",
+          "nombre": "Cambio de perspectiva",
+          "frecuencia": 26,
+          "denominador": 48,
+          "porcentaje": 54.166666666666664,
+          "comentarios": [
+            {
+              "_index": 55,
+              "preg_28": "Que en   nuestro país es muy violento",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            },
+            {
+              "_index": 13,
+              "preg_28": "Si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 26,
+              "preg_28": "Que no   dejamos de ser niños",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 31,
+              "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C03",
+                "C04",
+                "C05",
+                "C07"
+              ]
+            },
+            {
+              "_index": 8,
+              "preg_28": "Si, de las   personas que les afecta el conflicto armado y deben desplazarse de sus   lugares de origen y sufrir depreció y muchas cosas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C06"
+              ]
+            },
+            {
+              "_index": 47,
+              "preg_28": "si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 20,
+              "preg_28": "Si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 45,
+              "preg_28": "si nos   enseña a valorar mas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 53,
+              "preg_28": "Si ent odo   lo que puedo llegar a ser desagradecida",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 16,
+              "preg_28": "Si, me   hizo pensar de una manera distinta, el como vivían la personas le pelicula y   como tenían que guerrear su día a día",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 40,
+              "preg_28": "Si, la   forma en la que veo mi vida",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 4,
+              "preg_28": "Si. Los   diferentes estilos de vida de las personas con respecto a mi vida.",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 29,
+              "preg_28": "La   situación de otros personas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 28,
+              "preg_28": "si, sobre   aspectos como la riqueza, el clasismo el racismo y lo q se vive a diario en   varias partes de nuestro pais",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05",
+                "C07"
+              ]
+            },
+            {
+              "_index": 24,
+              "preg_28": "Los tema   que abordan las películas que muestran una realidad cruel que puede estar   pasando en el país actualmente",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            },
+            {
+              "_index": 57,
+              "preg_28": "Los   reclusorios",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            },
+            {
+              "_index": 6,
+              "preg_28": "SI",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 44,
+              "preg_28": "si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 9,
+              "preg_28": "Si, como   actuamos en base a lo que hemos vivido y lo valiente y conciente que es   oponerte a solo ser alguien que vive y piensa única y exclusivamente como lo   criaron",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C02"
+              ]
+            },
+            {
+              "_index": 7,
+              "preg_28": "Me recordó   todas las dificultades que viven los jóvenes aquí en Colombia, las películas   que he visto encarnan experiencias muy reales que me hacen reflexionar sobre   el poco interés que le temos a estos temas y al cine Colombiano en general",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C03",
+                "C05"
+              ]
+            },
+            {
+              "_index": 14,
+              "preg_28": "la vida de   muchas personas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 15,
+              "preg_28": "si, sobre   el privilegio que tenemos respecto a otros niños de nuestra misma edad en   diferentes departamentos del país",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05",
+                "C07"
+              ]
+            },
+            {
+              "_index": 52,
+              "preg_28": "Si, me   parece que las películas te dejan una reflexión",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 48,
+              "preg_28": "Me mostró   lo duro y crudo que es la vida de guerrilla",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C06"
+              ]
+            },
+            {
+              "_index": 23,
+              "preg_28": "Si, en   estas clases se abordaban temas que hacian que te replantearas el como   tratabas a los demas y refuerza la empatia.💗",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C04"
+              ]
+            },
+            {
+              "_index": 39,
+              "preg_28": "Si porque   nosotros la realidad de distinto puntos de Colombia",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "nombre": "Cambio parcial",
+          "frecuencia": 6,
+          "denominador": 48,
+          "porcentaje": 12.5,
+          "comentarios": [
+            {
+              "_index": 46,
+              "preg_28": "Un poco me   hizo reflexionar sobre mi vida",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 50,
+              "preg_28": "No mucho",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 18,
+              "preg_28": "pues casi   no",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 43,
+              "preg_28": "Si, con   las películas cambien un poco de cómo ver las cosas",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 37,
+              "preg_28": "Un poco,   sobre como vivo",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 2,
+              "preg_28": "Más o   menos",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "nombre": "Sin cambio de perspectiva",
+          "frecuencia": 9,
+          "denominador": 48,
+          "porcentaje": 18.75,
+          "comentarios": [
+            {
+              "_index": 27,
+              "preg_28": "No, sin   embargo, siento que sí pueden tener una gran influencia en despertar la   empatía en los demás. Pero, por mi parte, ya eran temas y realidades de los   que era consciente.",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 33,
+              "preg_28": "No",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 38,
+              "preg_28": "Nada",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 32,
+              "preg_28": "No",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 41,
+              "preg_28": "Nada",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 25,
+              "preg_28": "No",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 34,
+              "preg_28": "No",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 19,
+              "preg_28": "No",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 10,
+              "preg_28": "No",
+              "tipo_respuesta": "R03",
+              "ambito_principal": null,
+              "categorias": []
+            }
+          ]
+        },
+        {
+          "id": "R04",
+          "nombre": "No determinado",
+          "frecuencia": 7,
+          "denominador": 48,
+          "porcentaje": 14.583333333333334,
+          "comentarios": [
+            {
+              "_index": 5,
+              "preg_28": "No   recuerdo",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 1,
+              "preg_28": "No se",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 36,
+              "preg_28": "Nosé",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 30,
+              "preg_28": "Aura",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 21,
+              "preg_28": "Tal vez",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 12,
+              "preg_28": ".",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            },
+            {
+              "_index": 42,
+              "preg_28": "No me   acuerdo",
+              "tipo_respuesta": "R04",
+              "ambito_principal": null,
+              "categorias": []
+            }
+          ]
+        }
+      ],
+      "ambitos": [
+        {
+          "id": "A01",
+          "nombre": "La mirada personal",
+          "frecuencia": 5,
+          "denominador": 32,
+          "porcentaje": 15.625,
+          "comentarios": [
+            {
+              "_index": 46,
+              "preg_28": "Un poco me   hizo reflexionar sobre mi vida",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 53,
+              "preg_28": "Si ent odo   lo que puedo llegar a ser desagradecida",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 40,
+              "preg_28": "Si, la   forma en la que veo mi vida",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 37,
+              "preg_28": "Un poco,   sobre como vivo",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C01"
+              ]
+            },
+            {
+              "_index": 9,
+              "preg_28": "Si, como   actuamos en base a lo que hemos vivido y lo valiente y conciente que es   oponerte a solo ser alguien que vive y piensa única y exclusivamente como lo   criaron",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A01",
+              "categorias": [
+                "C02"
+              ]
+            }
+          ],
+          "categorias": [
+            {
+              "id": "C01",
+              "nombre": "Valoración de la propia vida",
+              "frecuencia": 4,
+              "denominador": 20,
+              "porcentaje": 20.0,
+              "comentarios": [
+                {
+                  "_index": 46,
+                  "preg_28": "Un poco me   hizo reflexionar sobre mi vida",
+                  "tipo_respuesta": "R02",
+                  "ambito_principal": "A01",
+                  "categorias": [
+                    "C01"
+                  ]
+                },
+                {
+                  "_index": 53,
+                  "preg_28": "Si ent odo   lo que puedo llegar a ser desagradecida",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A01",
+                  "categorias": [
+                    "C01"
+                  ]
+                },
+                {
+                  "_index": 40,
+                  "preg_28": "Si, la   forma en la que veo mi vida",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A01",
+                  "categorias": [
+                    "C01"
+                  ]
+                },
+                {
+                  "_index": 37,
+                  "preg_28": "Un poco,   sobre como vivo",
+                  "tipo_respuesta": "R02",
+                  "ambito_principal": "A01",
+                  "categorias": [
+                    "C01"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "C02",
+              "nombre": "Cuestionamiento de creencias",
+              "frecuencia": 1,
+              "denominador": 20,
+              "porcentaje": 5.0,
+              "comentarios": [
+                {
+                  "_index": 9,
+                  "preg_28": "Si, como   actuamos en base a lo que hemos vivido y lo valiente y conciente que es   oponerte a solo ser alguien que vive y piensa única y exclusivamente como lo   criaron",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A01",
+                  "categorias": [
+                    "C02"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "nombre": "La mirada hacia los otros",
+          "frecuencia": 5,
+          "denominador": 32,
+          "porcentaje": 15.625,
+          "comentarios": [
+            {
+              "_index": 16,
+              "preg_28": "Si, me   hizo pensar de una manera distinta, el como vivían la personas le pelicula y   como tenían que guerrear su día a día",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 4,
+              "preg_28": "Si. Los   diferentes estilos de vida de las personas con respecto a mi vida.",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 29,
+              "preg_28": "La   situación de otros personas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 14,
+              "preg_28": "la vida de   muchas personas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C03"
+              ]
+            },
+            {
+              "_index": 23,
+              "preg_28": "Si, en   estas clases se abordaban temas que hacian que te replantearas el como   tratabas a los demas y refuerza la empatia.💗",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A02",
+              "categorias": [
+                "C04"
+              ]
+            }
+          ],
+          "categorias": [
+            {
+              "id": "C03",
+              "nombre": "Diversidad de experiencias de vida",
+              "frecuencia": 6,
+              "denominador": 20,
+              "porcentaje": 30.0,
+              "comentarios": [
+                {
+                  "_index": 31,
+                  "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C03",
+                    "C04",
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 16,
+                  "preg_28": "Si, me   hizo pensar de una manera distinta, el como vivían la personas le pelicula y   como tenían que guerrear su día a día",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A02",
+                  "categorias": [
+                    "C03"
+                  ]
+                },
+                {
+                  "_index": 4,
+                  "preg_28": "Si. Los   diferentes estilos de vida de las personas con respecto a mi vida.",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A02",
+                  "categorias": [
+                    "C03"
+                  ]
+                },
+                {
+                  "_index": 29,
+                  "preg_28": "La   situación de otros personas",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A02",
+                  "categorias": [
+                    "C03"
+                  ]
+                },
+                {
+                  "_index": 7,
+                  "preg_28": "Me recordó   todas las dificultades que viven los jóvenes aquí en Colombia, las películas   que he visto encarnan experiencias muy reales que me hacen reflexionar sobre   el poco interés que le temos a estos temas y al cine Colombiano en general",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C03",
+                    "C05"
+                  ]
+                },
+                {
+                  "_index": 14,
+                  "preg_28": "la vida de   muchas personas",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A02",
+                  "categorias": [
+                    "C03"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "C04",
+              "nombre": "Empatía y relaciones interpersonales",
+              "frecuencia": 2,
+              "denominador": 20,
+              "porcentaje": 10.0,
+              "comentarios": [
+                {
+                  "_index": 31,
+                  "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C03",
+                    "C04",
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 23,
+                  "preg_28": "Si, en   estas clases se abordaban temas que hacian que te replantearas el como   tratabas a los demas y refuerza la empatia.💗",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A02",
+                  "categorias": [
+                    "C04"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "nombre": "La mirada hacia el mundo",
+          "frecuencia": 10,
+          "denominador": 32,
+          "porcentaje": 31.25,
+          "comentarios": [
+            {
+              "_index": 55,
+              "preg_28": "Que en   nuestro país es muy violento",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            },
+            {
+              "_index": 31,
+              "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C03",
+                "C04",
+                "C05",
+                "C07"
+              ]
+            },
+            {
+              "_index": 8,
+              "preg_28": "Si, de las   personas que les afecta el conflicto armado y deben desplazarse de sus   lugares de origen y sufrir depreció y muchas cosas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C06"
+              ]
+            },
+            {
+              "_index": 28,
+              "preg_28": "si, sobre   aspectos como la riqueza, el clasismo el racismo y lo q se vive a diario en   varias partes de nuestro pais",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05",
+                "C07"
+              ]
+            },
+            {
+              "_index": 24,
+              "preg_28": "Los tema   que abordan las películas que muestran una realidad cruel que puede estar   pasando en el país actualmente",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            },
+            {
+              "_index": 57,
+              "preg_28": "Los   reclusorios",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            },
+            {
+              "_index": 7,
+              "preg_28": "Me recordó   todas las dificultades que viven los jóvenes aquí en Colombia, las películas   que he visto encarnan experiencias muy reales que me hacen reflexionar sobre   el poco interés que le temos a estos temas y al cine Colombiano en general",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C03",
+                "C05"
+              ]
+            },
+            {
+              "_index": 15,
+              "preg_28": "si, sobre   el privilegio que tenemos respecto a otros niños de nuestra misma edad en   diferentes departamentos del país",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05",
+                "C07"
+              ]
+            },
+            {
+              "_index": 48,
+              "preg_28": "Me mostró   lo duro y crudo que es la vida de guerrilla",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C06"
+              ]
+            },
+            {
+              "_index": 39,
+              "preg_28": "Si porque   nosotros la realidad de distinto puntos de Colombia",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A03",
+              "categorias": [
+                "C05"
+              ]
+            }
+          ],
+          "categorias": [
+            {
+              "id": "C05",
+              "nombre": "Realidades sociales y territoriales",
+              "frecuencia": 8,
+              "denominador": 20,
+              "porcentaje": 40.0,
+              "comentarios": [
+                {
+                  "_index": 55,
+                  "preg_28": "Que en   nuestro país es muy violento",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05"
+                  ]
+                },
+                {
+                  "_index": 31,
+                  "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C03",
+                    "C04",
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 28,
+                  "preg_28": "si, sobre   aspectos como la riqueza, el clasismo el racismo y lo q se vive a diario en   varias partes de nuestro pais",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 24,
+                  "preg_28": "Los tema   que abordan las películas que muestran una realidad cruel que puede estar   pasando en el país actualmente",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05"
+                  ]
+                },
+                {
+                  "_index": 57,
+                  "preg_28": "Los   reclusorios",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05"
+                  ]
+                },
+                {
+                  "_index": 7,
+                  "preg_28": "Me recordó   todas las dificultades que viven los jóvenes aquí en Colombia, las películas   que he visto encarnan experiencias muy reales que me hacen reflexionar sobre   el poco interés que le temos a estos temas y al cine Colombiano en general",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C03",
+                    "C05"
+                  ]
+                },
+                {
+                  "_index": 15,
+                  "preg_28": "si, sobre   el privilegio que tenemos respecto a otros niños de nuestra misma edad en   diferentes departamentos del país",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 39,
+                  "preg_28": "Si porque   nosotros la realidad de distinto puntos de Colombia",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "C06",
+              "nombre": "Conflicto armado y desplazamiento",
+              "frecuencia": 2,
+              "denominador": 20,
+              "porcentaje": 10.0,
+              "comentarios": [
+                {
+                  "_index": 8,
+                  "preg_28": "Si, de las   personas que les afecta el conflicto armado y deben desplazarse de sus   lugares de origen y sufrir depreció y muchas cosas",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C06"
+                  ]
+                },
+                {
+                  "_index": 48,
+                  "preg_28": "Me mostró   lo duro y crudo que es la vida de guerrilla",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C06"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "C07",
+              "nombre": "Desigualdades y privilegios",
+              "frecuencia": 3,
+              "denominador": 20,
+              "porcentaje": 15.0,
+              "comentarios": [
+                {
+                  "_index": 31,
+                  "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C03",
+                    "C04",
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 28,
+                  "preg_28": "si, sobre   aspectos como la riqueza, el clasismo el racismo y lo q se vive a diario en   varias partes de nuestro pais",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05",
+                    "C07"
+                  ]
+                },
+                {
+                  "_index": 15,
+                  "preg_28": "si, sobre   el privilegio que tenemos respecto a otros niños de nuestra misma edad en   diferentes departamentos del país",
+                  "tipo_respuesta": "R01",
+                  "ambito_principal": "A03",
+                  "categorias": [
+                    "C05",
+                    "C07"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "nombre": "Reflexión no especificada",
+          "frecuencia": 12,
+          "denominador": 32,
+          "porcentaje": 37.5,
+          "comentarios": [
+            {
+              "_index": 13,
+              "preg_28": "Si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 26,
+              "preg_28": "Que no   dejamos de ser niños",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 47,
+              "preg_28": "si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 20,
+              "preg_28": "Si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 45,
+              "preg_28": "si nos   enseña a valorar mas",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 50,
+              "preg_28": "No mucho",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 18,
+              "preg_28": "pues casi   no",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 43,
+              "preg_28": "Si, con   las películas cambien un poco de cómo ver las cosas",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 2,
+              "preg_28": "Más o   menos",
+              "tipo_respuesta": "R02",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 6,
+              "preg_28": "SI",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 44,
+              "preg_28": "si",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            },
+            {
+              "_index": 52,
+              "preg_28": "Si, me   parece que las películas te dejan una reflexión",
+              "tipo_respuesta": "R01",
+              "ambito_principal": "A04",
+              "categorias": []
+            }
+          ],
+          "categorias": []
+        }
+      ],
+      "participaciones": [
+        {
+          "_index": 55,
+          "preg_28": "Que en   nuestro país es muy violento",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C05"
+          ]
+        },
+        {
+          "_index": 13,
+          "preg_28": "Si",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 26,
+          "preg_28": "Que no   dejamos de ser niños",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 31,
+          "preg_28": "Casi todas   las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya   era consciente de que ciertos grupos de personas vivían en condiciones   precarias, no había podido simpatizar 100% con ellas, debido a que es algo   que se tiende a ignorar por la sociedad, no obstante, despues de ver las   películas logre sentir esa incomodidad marginal que las tendencias actuales   buscan disipar, logre entender desde la mirada ajena realidades que pensé no   llegar a conocer, las películas son muy transparentes en cuanto a lo que   conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que   olvidamos que la corrupción, el narcotrafico, la trata de personas, etc..   También son entes que habitan entre nosotros y han sido (Desafortunadamente)   parte de la historia que construye la identidad de nuestro país.",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C03",
+            "C04",
+            "C05",
+            "C07"
+          ]
+        },
+        {
+          "_index": 5,
+          "preg_28": "No   recuerdo",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 8,
+          "preg_28": "Si, de las   personas que les afecta el conflicto armado y deben desplazarse de sus   lugares de origen y sufrir depreció y muchas cosas",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C06"
+          ]
+        },
+        {
+          "_index": 1,
+          "preg_28": "No se",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 46,
+          "preg_28": "Un poco me   hizo reflexionar sobre mi vida",
+          "tipo_respuesta": "R02",
+          "ambito_principal": "A01",
+          "categorias": [
+            "C01"
+          ]
+        },
+        {
+          "_index": 27,
+          "preg_28": "No, sin   embargo, siento que sí pueden tener una gran influencia en despertar la   empatía en los demás. Pero, por mi parte, ya eran temas y realidades de los   que era consciente.",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 47,
+          "preg_28": "si",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 36,
+          "preg_28": "Nosé",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 20,
+          "preg_28": "Si",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 45,
+          "preg_28": "si nos   enseña a valorar mas",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 50,
+          "preg_28": "No mucho",
+          "tipo_respuesta": "R02",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 53,
+          "preg_28": "Si ent odo   lo que puedo llegar a ser desagradecida",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A01",
+          "categorias": [
+            "C01"
+          ]
+        },
+        {
+          "_index": 16,
+          "preg_28": "Si, me   hizo pensar de una manera distinta, el como vivían la personas le pelicula y   como tenían que guerrear su día a día",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A02",
+          "categorias": [
+            "C03"
+          ]
+        },
+        {
+          "_index": 40,
+          "preg_28": "Si, la   forma en la que veo mi vida",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A01",
+          "categorias": [
+            "C01"
+          ]
+        },
+        {
+          "_index": 18,
+          "preg_28": "pues casi   no",
+          "tipo_respuesta": "R02",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 30,
+          "preg_28": "Aura",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 4,
+          "preg_28": "Si. Los   diferentes estilos de vida de las personas con respecto a mi vida.",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A02",
+          "categorias": [
+            "C03"
+          ]
+        },
+        {
+          "_index": 43,
+          "preg_28": "Si, con   las películas cambien un poco de cómo ver las cosas",
+          "tipo_respuesta": "R02",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 21,
+          "preg_28": "Tal vez",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 37,
+          "preg_28": "Un poco,   sobre como vivo",
+          "tipo_respuesta": "R02",
+          "ambito_principal": "A01",
+          "categorias": [
+            "C01"
+          ]
+        },
+        {
+          "_index": 29,
+          "preg_28": "La   situación de otros personas",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A02",
+          "categorias": [
+            "C03"
+          ]
+        },
+        {
+          "_index": 2,
+          "preg_28": "Más o   menos",
+          "tipo_respuesta": "R02",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 28,
+          "preg_28": "si, sobre   aspectos como la riqueza, el clasismo el racismo y lo q se vive a diario en   varias partes de nuestro pais",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C05",
+            "C07"
+          ]
+        },
+        {
+          "_index": 33,
+          "preg_28": "No",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 12,
+          "preg_28": ".",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 38,
+          "preg_28": "Nada",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 32,
+          "preg_28": "No",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 24,
+          "preg_28": "Los tema   que abordan las películas que muestran una realidad cruel que puede estar   pasando en el país actualmente",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C05"
+          ]
+        },
+        {
+          "_index": 57,
+          "preg_28": "Los   reclusorios",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C05"
+          ]
+        },
+        {
+          "_index": 6,
+          "preg_28": "SI",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 41,
+          "preg_28": "Nada",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 42,
+          "preg_28": "No me   acuerdo",
+          "tipo_respuesta": "R04",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 25,
+          "preg_28": "No",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 44,
+          "preg_28": "si",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 9,
+          "preg_28": "Si, como   actuamos en base a lo que hemos vivido y lo valiente y conciente que es   oponerte a solo ser alguien que vive y piensa única y exclusivamente como lo   criaron",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A01",
+          "categorias": [
+            "C02"
+          ]
+        },
+        {
+          "_index": 34,
+          "preg_28": "No",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 7,
+          "preg_28": "Me recordó   todas las dificultades que viven los jóvenes aquí en Colombia, las películas   que he visto encarnan experiencias muy reales que me hacen reflexionar sobre   el poco interés que le temos a estos temas y al cine Colombiano en general",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C03",
+            "C05"
+          ]
+        },
+        {
+          "_index": 19,
+          "preg_28": "No",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 14,
+          "preg_28": "la vida de   muchas personas",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A02",
+          "categorias": [
+            "C03"
+          ]
+        },
+        {
+          "_index": 15,
+          "preg_28": "si, sobre   el privilegio que tenemos respecto a otros niños de nuestra misma edad en   diferentes departamentos del país",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C05",
+            "C07"
+          ]
+        },
+        {
+          "_index": 52,
+          "preg_28": "Si, me   parece que las películas te dejan una reflexión",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A04",
+          "categorias": []
+        },
+        {
+          "_index": 10,
+          "preg_28": "No",
+          "tipo_respuesta": "R03",
+          "ambito_principal": null,
+          "categorias": []
+        },
+        {
+          "_index": 48,
+          "preg_28": "Me mostró   lo duro y crudo que es la vida de guerrilla",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C06"
+          ]
+        },
+        {
+          "_index": 23,
+          "preg_28": "Si, en   estas clases se abordaban temas que hacian que te replantearas el como   tratabas a los demas y refuerza la empatia.💗",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A02",
+          "categorias": [
+            "C04"
+          ]
+        },
+        {
+          "_index": 39,
+          "preg_28": "Si porque   nosotros la realidad de distinto puntos de Colombia",
+          "tipo_respuesta": "R01",
+          "ambito_principal": "A03",
+          "categorias": [
+            "C05"
+          ]
+        }
+      ]
+    }
+  ]
+}

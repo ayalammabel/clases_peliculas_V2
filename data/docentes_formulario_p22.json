@@ -1,0 +1,162 @@
+{
+  "fuente": "Formulario a docentes por correo",
+  "poblacion": "Docentes",
+  "total_docentes": 9,
+  "preguntas": [
+    {
+      "id": 22,
+      "titulo": "Aportes a la formación académica y ciudadana",
+      "pregunta": "Desde su experiencia, ¿cuál considera que es el principal aporte de Clases de Película a la formación académica y ciudadana de los estudiantes? En este caso, la formación ciudadana se refiere a los aportes relacionados con la relación de los estudiantes con otras personas y con su entorno social.",
+      "total_respuestas": 9,
+      "total_categorias": 6,
+      "total_clasificaciones": 24,
+      "nota_metodologica": "Una respuesta puede estar asociada a varias categorías. Las frecuencias corresponden al número de docentes distintos por categoría y no constituyen medidas estadísticas de representatividad.",
+      "categorias": [
+        {
+          "id": "C02",
+          "nombre": "Empatía, reconocimiento del otro y apertura a la diversidad",
+          "interpretacion": "Los comentarios destacan el reconocimiento del otro, la apertura a perspectivas diferentes y el encuentro entre pares.",
+          "frecuencia": 6,
+          "comentarios": [
+            {
+              "_index": 2,
+              "preg_22": "El principal aporte es el desarrollo del pensamiento crítico y la empatía: en lo académico, enseña a analizar, interpretar y cuestionar discursos visuales; y en lo ciudadano, expone a los estudiantes a realidades y dilemas éticos diversos, fomentando el respeto, el diálogo y la reflexión sobre su papel en la sociedad."
+            },
+            {
+              "_index": 4,
+              "preg_22": "La posibilidad de imaginar realidades cercanas, pero no vividas, de reconocerse en el otro real o ficticio, para lograr aprendizajes internos."
+            },
+            {
+              "_index": 5,
+              "preg_22": "Conocer la espacios culturales, lectura de otros textos como el cine y los encuentros entre pares."
+            },
+            {
+              "_index": 7,
+              "preg_22": "En primera medida, el relacionamiento y reconocimiento del otro, la apertura a visiones distintas a las propias. Ligado a lo anterior, el desarrollo de habilidades comunicativas y del pensamiento crítico como el análisis y la argumentación."
+            },
+            {
+              "_index": 8,
+              "preg_22": "Clases de Película fortalece la lectura crítica de las realidades sociales y culturales a través del cine. En el ámbito académico, permite relacionar los contenidos escolares con otras narrativas, ampliar referentes culturales y desarrollar habilidades de interpretación y argumentación. En la formación ciudadana, promueve la empatía, el reconocimiento de la diversidad, el respeto por otras perspectivas y la reflexión sobre las relaciones humanas y las problemáticas del entorno."
+            },
+            {
+              "_index": 9,
+              "preg_22": "Considero que lá experiência permite. Los estudiante exercer su derecho a la cultura y poder acceder al cine y a la cinemateca espacios que a veces no son muy visitados por la poblacion de estudiantes del MAnuelita Saenz, fortalece la apertura a la escucha de otros jóvenes de la ciudad y comprender su rol de ciudadanos."
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "nombre": "Reflexión personal y comprensión del rol ciudadano",
+          "interpretacion": "Los aportes señalan reflexiones personales, aprendizajes internos y la comprensión del papel ciudadano.",
+          "frecuencia": 5,
+          "comentarios": [
+            {
+              "_index": 2,
+              "preg_22": "El principal aporte es el desarrollo del pensamiento crítico y la empatía: en lo académico, enseña a analizar, interpretar y cuestionar discursos visuales; y en lo ciudadano, expone a los estudiantes a realidades y dilemas éticos diversos, fomentando el respeto, el diálogo y la reflexión sobre su papel en la sociedad."
+            },
+            {
+              "_index": 3,
+              "preg_22": "Es una actividad muy organizada y bastante planeada, cuenta con buenos recursos que bien trabajados cumple con los objetivos planeados e invita a plantear nuevos objetivos. Adicional la experiencia es enriquecedora y deja en los estudiantes reflexiones."
+            },
+            {
+              "_index": 4,
+              "preg_22": "La posibilidad de imaginar realidades cercanas, pero no vividas, de reconocerse en el otro real o ficticio, para lograr aprendizajes internos."
+            },
+            {
+              "_index": 8,
+              "preg_22": "Clases de Película fortalece la lectura crítica de las realidades sociales y culturales a través del cine. En el ámbito académico, permite relacionar los contenidos escolares con otras narrativas, ampliar referentes culturales y desarrollar habilidades de interpretación y argumentación. En la formación ciudadana, promueve la empatía, el reconocimiento de la diversidad, el respeto por otras perspectivas y la reflexión sobre las relaciones humanas y las problemáticas del entorno."
+            },
+            {
+              "_index": 9,
+              "preg_22": "Considero que lá experiência permite. Los estudiante exercer su derecho a la cultura y poder acceder al cine y a la cinemateca espacios que a veces no son muy visitados por la poblacion de estudiantes del MAnuelita Saenz, fortalece la apertura a la escucha de otros jóvenes de la ciudad y comprender su rol de ciudadanos."
+            }
+          ]
+        },
+        {
+          "id": "C01",
+          "nombre": "Pensamiento crítico y habilidades comunicativas e interpretativas",
+          "interpretacion": "Los docentes identifican aportes al pensamiento crítico, el análisis, la interpretación y la argumentación.",
+          "frecuencia": 4,
+          "comentarios": [
+            {
+              "_index": 1,
+              "preg_22": "Desarrollo de habilidades de pensamiento desde material audiovisual y sentido crítico ante diversas realidades sociales"
+            },
+            {
+              "_index": 2,
+              "preg_22": "El principal aporte es el desarrollo del pensamiento crítico y la empatía: en lo académico, enseña a analizar, interpretar y cuestionar discursos visuales; y en lo ciudadano, expone a los estudiantes a realidades y dilemas éticos diversos, fomentando el respeto, el diálogo y la reflexión sobre su papel en la sociedad."
+            },
+            {
+              "_index": 7,
+              "preg_22": "En primera medida, el relacionamiento y reconocimiento del otro, la apertura a visiones distintas a las propias. Ligado a lo anterior, el desarrollo de habilidades comunicativas y del pensamiento crítico como el análisis y la argumentación."
+            },
+            {
+              "_index": 8,
+              "preg_22": "Clases de Película fortalece la lectura crítica de las realidades sociales y culturales a través del cine. En el ámbito académico, permite relacionar los contenidos escolares con otras narrativas, ampliar referentes culturales y desarrollar habilidades de interpretación y argumentación. En la formación ciudadana, promueve la empatía, el reconocimiento de la diversidad, el respeto por otras perspectivas y la reflexión sobre las relaciones humanas y las problemáticas del entorno."
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "nombre": "Cine como recurso pedagógico y lenguaje audiovisual",
+          "interpretacion": "El cine se reconoce como recurso pedagógico y lenguaje que permite interpretar narrativas y relacionarlas con contenidos escolares.",
+          "frecuencia": 4,
+          "comentarios": [
+            {
+              "_index": 1,
+              "preg_22": "Desarrollo de habilidades de pensamiento desde material audiovisual y sentido crítico ante diversas realidades sociales"
+            },
+            {
+              "_index": 2,
+              "preg_22": "El principal aporte es el desarrollo del pensamiento crítico y la empatía: en lo académico, enseña a analizar, interpretar y cuestionar discursos visuales; y en lo ciudadano, expone a los estudiantes a realidades y dilemas éticos diversos, fomentando el respeto, el diálogo y la reflexión sobre su papel en la sociedad."
+            },
+            {
+              "_index": 5,
+              "preg_22": "Conocer la espacios culturales, lectura de otros textos como el cine y los encuentros entre pares."
+            },
+            {
+              "_index": 8,
+              "preg_22": "Clases de Película fortalece la lectura crítica de las realidades sociales y culturales a través del cine. En el ámbito académico, permite relacionar los contenidos escolares con otras narrativas, ampliar referentes culturales y desarrollar habilidades de interpretación y argumentación. En la formación ciudadana, promueve la empatía, el reconocimiento de la diversidad, el respeto por otras perspectivas y la reflexión sobre las relaciones humanas y las problemáticas del entorno."
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "nombre": "Acceso, apropiación cultural y ampliación de referentes",
+          "interpretacion": "Se reconoce el acceso a espacios culturales y la ampliación de referentes, incluido el ejercicio del derecho a la cultura.",
+          "frecuencia": 3,
+          "comentarios": [
+            {
+              "_index": 5,
+              "preg_22": "Conocer la espacios culturales, lectura de otros textos como el cine y los encuentros entre pares."
+            },
+            {
+              "_index": 8,
+              "preg_22": "Clases de Película fortalece la lectura crítica de las realidades sociales y culturales a través del cine. En el ámbito académico, permite relacionar los contenidos escolares con otras narrativas, ampliar referentes culturales y desarrollar habilidades de interpretación y argumentación. En la formación ciudadana, promueve la empatía, el reconocimiento de la diversidad, el respeto por otras perspectivas y la reflexión sobre las relaciones humanas y las problemáticas del entorno."
+            },
+            {
+              "_index": 9,
+              "preg_22": "Considero que lá experiência permite. Los estudiante exercer su derecho a la cultura y poder acceder al cine y a la cinemateca espacios que a veces no son muy visitados por la poblacion de estudiantes del MAnuelita Saenz, fortalece la apertura a la escucha de otros jóvenes de la ciudad y comprender su rol de ciudadanos."
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "nombre": "Valoración de la organización y desarrollo de la experiencia",
+          "interpretacion": "Se valora la organización, planeación, recursos, espacios y comunicación del proyecto.",
+          "frecuencia": 2,
+          "comentarios": [
+            {
+              "_index": 3,
+              "preg_22": "Es una actividad muy organizada y bastante planeada, cuenta con buenos recursos que bien trabajados cumple con los objetivos planeados e invita a plantear nuevos objetivos. Adicional la experiencia es enriquecedora y deja en los estudiantes reflexiones."
+            },
+            {
+              "_index": 6,
+              "preg_22": "Me gusta la experiencia en general, el desplazamiento, el espacio, las charlas, la disposición y comunicación con quienes organizan."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

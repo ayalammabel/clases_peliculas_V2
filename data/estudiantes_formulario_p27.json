@@ -1,0 +1,1184 @@
+{
+  "fuente": "Encuesta a estudiantes de Clases de Película",
+  "poblacion": "Estudiantes",
+  "total_estudiantes": 48,
+  "preguntas": [
+    {
+      "id": "p27",
+      "pregunta": "¿Qué es lo que más recuerda de su experiencia en Clases de Película?",
+      "total_respuestas": 48,
+      "total_con_conceptos": 43,
+      "total_sin_conceptos": 5,
+      "nota_metodologica": "Conceptos múltiples por estudiante; frecuencia de estudiantes únicos por concepto. Porcentajes sobre 48.",
+      "conceptos": [
+        {
+          "nombre": "Actividades",
+          "frecuencia": 8,
+          "denominador": 48,
+          "porcentaje": 16.666666666666668,
+          "comentarios": [
+            {
+              "_index": 43,
+              "preg_27": "El Tingo   Tingo tango",
+              "conceptos": [
+                "Actividades",
+                "Tingo Tingo Tango"
+              ]
+            },
+            {
+              "_index": 29,
+              "preg_27": "Actividades",
+              "conceptos": [
+                "Actividades"
+              ]
+            },
+            {
+              "_index": 33,
+              "preg_27": "Actividades",
+              "conceptos": [
+                "Actividades"
+              ]
+            },
+            {
+              "_index": 32,
+              "preg_27": "Las   actividades",
+              "conceptos": [
+                "Actividades"
+              ]
+            },
+            {
+              "_index": 57,
+              "preg_27": "Las   actividades",
+              "conceptos": [
+                "Actividades"
+              ]
+            },
+            {
+              "_index": 34,
+              "preg_27": "Las   actividades",
+              "conceptos": [
+                "Actividades"
+              ]
+            },
+            {
+              "_index": 19,
+              "preg_27": "Las   actividades",
+              "conceptos": [
+                "Actividades"
+              ]
+            },
+            {
+              "_index": 52,
+              "preg_27": "Las   actividades (muy divertidas)",
+              "conceptos": [
+                "Actividades",
+                "Disfrute"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Diálogo",
+          "frecuencia": 5,
+          "denominador": 48,
+          "porcentaje": 10.416666666666666,
+          "comentarios": [
+            {
+              "_index": 50,
+              "preg_27": "Hablar   acerca de las tematicas presentes",
+              "conceptos": [
+                "Diálogo",
+                "Temáticas"
+              ]
+            },
+            {
+              "_index": 41,
+              "preg_27": "Cuando   hablan sobre las películas",
+              "conceptos": [
+                "Diálogo"
+              ]
+            },
+            {
+              "_index": 7,
+              "preg_27": "Lo que más   recuerdo son los espacios para compartir como nos pareció la película, como   la analizamos de acuerdo a sus planos la iluminación y sonidos de fondo",
+              "conceptos": [
+                "Diálogo",
+                "Análisis cinematográfico",
+                "Planos",
+                "Iluminación",
+                "Sonido"
+              ]
+            },
+            {
+              "_index": 15,
+              "preg_27": "las   charlas antes y después de la película",
+              "conceptos": [
+                "Diálogo"
+              ]
+            },
+            {
+              "_index": 23,
+              "preg_27": "Poder   socializar con diferentes personas sobre las peliculas.",
+              "conceptos": [
+                "Socialización",
+                "Diálogo"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Disfrute",
+          "frecuencia": 3,
+          "denominador": 48,
+          "porcentaje": 6.25,
+          "comentarios": [
+            {
+              "_index": 8,
+              "preg_27": "Disfrutar   de las películas",
+              "conceptos": [
+                "Disfrute"
+              ]
+            },
+            {
+              "_index": 2,
+              "preg_27": "Cuando   fuimos a ver los nadie, fue chevere",
+              "conceptos": [
+                "Los nadie",
+                "Disfrute"
+              ]
+            },
+            {
+              "_index": 52,
+              "preg_27": "Las   actividades (muy divertidas)",
+              "conceptos": [
+                "Actividades",
+                "Disfrute"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Temáticas",
+          "frecuencia": 3,
+          "denominador": 48,
+          "porcentaje": 6.25,
+          "comentarios": [
+            {
+              "_index": 50,
+              "preg_27": "Hablar   acerca de las tematicas presentes",
+              "conceptos": [
+                "Diálogo",
+                "Temáticas"
+              ]
+            },
+            {
+              "_index": 24,
+              "preg_27": "Lo temas   que contienen las películas",
+              "conceptos": [
+                "Temáticas"
+              ]
+            },
+            {
+              "_index": 9,
+              "preg_27": "El   ambiente y la exploración del tema y el cine al empezar y terminar la   experiencia",
+              "conceptos": [
+                "Ambiente",
+                "Temáticas",
+                "Exploración cinematográfica"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Participación",
+          "frecuencia": 2,
+          "denominador": 48,
+          "porcentaje": 4.166666666666667,
+          "comentarios": [
+            {
+              "_index": 13,
+              "preg_27": "Participacion   y reflexión",
+              "conceptos": [
+                "Participación",
+                "Reflexión"
+              ]
+            },
+            {
+              "_index": 46,
+              "preg_27": "El poder   opinar al respecto de la película",
+              "conceptos": [
+                "Participación"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Comprensión",
+          "frecuencia": 2,
+          "denominador": 48,
+          "porcentaje": 4.166666666666667,
+          "comentarios": [
+            {
+              "_index": 31,
+              "preg_27": "Recuerdo   como las películas colombianas qué vi, lograron transmitir de manera   explícita su intención, con los temas previos a la película como lo es   aquello que esta puesto detrás de escena y que finalidad tiene, pude   comprender más a fondo las películas, no solo de manera literal, sino también   de forma analítica sobre lo implícito, en especial todo aquello que se   conforma en escena.",
+              "conceptos": [
+                "Cine colombiano",
+                "Lenguaje cinematográfico",
+                "Comprensión",
+                "Análisis cinematográfico"
+              ]
+            },
+            {
+              "_index": 36,
+              "preg_27": "Que me   echo ver las cosas con mayor claridad",
+              "conceptos": [
+                "Comprensión"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Análisis cinematográfico",
+          "frecuencia": 2,
+          "denominador": 48,
+          "porcentaje": 4.166666666666667,
+          "comentarios": [
+            {
+              "_index": 31,
+              "preg_27": "Recuerdo   como las películas colombianas qué vi, lograron transmitir de manera   explícita su intención, con los temas previos a la película como lo es   aquello que esta puesto detrás de escena y que finalidad tiene, pude   comprender más a fondo las películas, no solo de manera literal, sino también   de forma analítica sobre lo implícito, en especial todo aquello que se   conforma en escena.",
+              "conceptos": [
+                "Cine colombiano",
+                "Lenguaje cinematográfico",
+                "Comprensión",
+                "Análisis cinematográfico"
+              ]
+            },
+            {
+              "_index": 7,
+              "preg_27": "Lo que más   recuerdo son los espacios para compartir como nos pareció la película, como   la analizamos de acuerdo a sus planos la iluminación y sonidos de fondo",
+              "conceptos": [
+                "Diálogo",
+                "Análisis cinematográfico",
+                "Planos",
+                "Iluminación",
+                "Sonido"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Comodidad",
+          "frecuencia": 2,
+          "denominador": 48,
+          "porcentaje": 4.166666666666667,
+          "comentarios": [
+            {
+              "_index": 40,
+              "preg_27": "Que el   lugar era cómodo",
+              "conceptos": [
+                "Comodidad"
+              ]
+            },
+            {
+              "_index": 37,
+              "preg_27": "El espacio   era cómodo",
+              "conceptos": [
+                "Comodidad"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Ambiente",
+          "frecuencia": 2,
+          "denominador": 48,
+          "porcentaje": 4.166666666666667,
+          "comentarios": [
+            {
+              "_index": 30,
+              "preg_27": "El   ambiente",
+              "conceptos": [
+                "Ambiente"
+              ]
+            },
+            {
+              "_index": 9,
+              "preg_27": "El   ambiente y la exploración del tema y el cine al empezar y terminar la   experiencia",
+              "conceptos": [
+                "Ambiente",
+                "Temáticas",
+                "Exploración cinematográfica"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Incomodidad",
+          "frecuencia": 2,
+          "denominador": 48,
+          "porcentaje": 4.166666666666667,
+          "comentarios": [
+            {
+              "_index": 38,
+              "preg_27": "Muy   incómodo",
+              "conceptos": [
+                "Incomodidad"
+              ]
+            },
+            {
+              "_index": 39,
+              "preg_27": "Fue algo   incómodo las sillas",
+              "conceptos": [
+                "Incomodidad"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Intriga",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 55,
+              "preg_27": "La intriga   de las peliculas",
+              "conceptos": [
+                "Intriga"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Reflexión",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 13,
+              "preg_27": "Participacion   y reflexión",
+              "conceptos": [
+                "Participación",
+                "Reflexión"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Animación",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 26,
+              "preg_27": "Que fue   una película animada",
+              "conceptos": [
+                "Animación"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Cine colombiano",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 31,
+              "preg_27": "Recuerdo   como las películas colombianas qué vi, lograron transmitir de manera   explícita su intención, con los temas previos a la película como lo es   aquello que esta puesto detrás de escena y que finalidad tiene, pude   comprender más a fondo las películas, no solo de manera literal, sino también   de forma analítica sobre lo implícito, en especial todo aquello que se   conforma en escena.",
+              "conceptos": [
+                "Cine colombiano",
+                "Lenguaje cinematográfico",
+                "Comprensión",
+                "Análisis cinematográfico"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Lenguaje cinematográfico",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 31,
+              "preg_27": "Recuerdo   como las películas colombianas qué vi, lograron transmitir de manera   explícita su intención, con los temas previos a la película como lo es   aquello que esta puesto detrás de escena y que finalidad tiene, pude   comprender más a fondo las películas, no solo de manera literal, sino también   de forma analítica sobre lo implícito, en especial todo aquello que se   conforma en escena.",
+              "conceptos": [
+                "Cine colombiano",
+                "Lenguaje cinematográfico",
+                "Comprensión",
+                "Análisis cinematográfico"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Actuación",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 5,
+              "preg_27": "La buena   actuación de los personajes",
+              "conceptos": [
+                "Actuación"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Preguntas",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 27,
+              "preg_27": "Los   momentos de preguntas y debates al finalizar la función.",
+              "conceptos": [
+                "Preguntas",
+                "Debates"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Debates",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 27,
+              "preg_27": "Los   momentos de preguntas y debates al finalizar la función.",
+              "conceptos": [
+                "Preguntas",
+                "Debates"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Amistad",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 47,
+              "preg_27": "amistad",
+              "conceptos": [
+                "Amistad"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Calidad",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 20,
+              "preg_27": "Muy buena   calidad",
+              "conceptos": [
+                "Calidad"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Respeto",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 45,
+              "preg_27": "el respeto",
+              "conceptos": [
+                "Respeto"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Dinamismo",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 53,
+              "preg_27": "Es buena,   dinámica y interesante",
+              "conceptos": [
+                "Dinamismo",
+                "Interés"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Interés",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 53,
+              "preg_27": "Es buena,   dinámica y interesante",
+              "conceptos": [
+                "Dinamismo",
+                "Interés"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Aprendizaje",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 16,
+              "preg_27": "Recuerdo   como nos enseñaron sobre la ambientación de una pelicula",
+              "conceptos": [
+                "Aprendizaje",
+                "Ambientación"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Ambientación",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 16,
+              "preg_27": "Recuerdo   como nos enseñaron sobre la ambientación de una pelicula",
+              "conceptos": [
+                "Aprendizaje",
+                "Ambientación"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Interacción con el cine",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 18,
+              "preg_27": "las   interacciones que tuve con las películas que he visto",
+              "conceptos": [
+                "Interacción con el cine"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Introducciones",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 4,
+              "preg_27": "Las   introducciones que hacen al inicio de la película.",
+              "conceptos": [
+                "Introducciones"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Tingo Tingo Tango",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 43,
+              "preg_27": "El Tingo   Tingo tango",
+              "conceptos": [
+                "Actividades",
+                "Tingo Tingo Tango"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Los nadie",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 2,
+              "preg_27": "Cuando   fuimos a ver los nadie, fue chevere",
+              "conceptos": [
+                "Los nadie",
+                "Disfrute"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Películas",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 28,
+              "preg_27": "conoci   peliculas muy buenas q abordan temas importanes sobre nuestra realidad",
+              "conceptos": [
+                "Películas",
+                "Realidades sociales"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Realidades sociales",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 28,
+              "preg_27": "conoci   peliculas muy buenas q abordan temas importanes sobre nuestra realidad",
+              "conceptos": [
+                "Películas",
+                "Realidades sociales"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Narrativa",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 6,
+              "preg_27": "LA   NARRTIVA",
+              "conceptos": [
+                "Narrativa"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Alegría",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 42,
+              "preg_27": "Alegría",
+              "conceptos": [
+                "Alegría"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Convivencia",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 44,
+              "preg_27": "convivencia",
+              "conceptos": [
+                "Convivencia"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Exploración cinematográfica",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 9,
+              "preg_27": "El   ambiente y la exploración del tema y el cine al empezar y terminar la   experiencia",
+              "conceptos": [
+                "Ambiente",
+                "Temáticas",
+                "Exploración cinematográfica"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Planos",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 7,
+              "preg_27": "Lo que más   recuerdo son los espacios para compartir como nos pareció la película, como   la analizamos de acuerdo a sus planos la iluminación y sonidos de fondo",
+              "conceptos": [
+                "Diálogo",
+                "Análisis cinematográfico",
+                "Planos",
+                "Iluminación",
+                "Sonido"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Iluminación",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 7,
+              "preg_27": "Lo que más   recuerdo son los espacios para compartir como nos pareció la película, como   la analizamos de acuerdo a sus planos la iluminación y sonidos de fondo",
+              "conceptos": [
+                "Diálogo",
+                "Análisis cinematográfico",
+                "Planos",
+                "Iluminación",
+                "Sonido"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Sonido",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 7,
+              "preg_27": "Lo que más   recuerdo son los espacios para compartir como nos pareció la película, como   la analizamos de acuerdo a sus planos la iluminación y sonidos de fondo",
+              "conceptos": [
+                "Diálogo",
+                "Análisis cinematográfico",
+                "Planos",
+                "Iluminación",
+                "Sonido"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Buen trato",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 14,
+              "preg_27": "el buen   trato",
+              "conceptos": [
+                "Buen trato"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Preparación previa",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 48,
+              "preg_27": "El trabajo   antes de ver la película",
+              "conceptos": [
+                "Preparación previa"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Socialización",
+          "frecuencia": 1,
+          "denominador": 48,
+          "porcentaje": 2.0833333333333335,
+          "comentarios": [
+            {
+              "_index": 23,
+              "preg_27": "Poder   socializar con diferentes personas sobre las peliculas.",
+              "conceptos": [
+                "Socialización",
+                "Diálogo"
+              ]
+            }
+          ]
+        }
+      ],
+      "participaciones": [
+        {
+          "_index": 55,
+          "preg_27": "La intriga   de las peliculas",
+          "conceptos": [
+            "Intriga"
+          ]
+        },
+        {
+          "_index": 13,
+          "preg_27": "Participacion   y reflexión",
+          "conceptos": [
+            "Participación",
+            "Reflexión"
+          ]
+        },
+        {
+          "_index": 26,
+          "preg_27": "Que fue   una película animada",
+          "conceptos": [
+            "Animación"
+          ]
+        },
+        {
+          "_index": 31,
+          "preg_27": "Recuerdo   como las películas colombianas qué vi, lograron transmitir de manera   explícita su intención, con los temas previos a la película como lo es   aquello que esta puesto detrás de escena y que finalidad tiene, pude   comprender más a fondo las películas, no solo de manera literal, sino también   de forma analítica sobre lo implícito, en especial todo aquello que se   conforma en escena.",
+          "conceptos": [
+            "Cine colombiano",
+            "Lenguaje cinematográfico",
+            "Comprensión",
+            "Análisis cinematográfico"
+          ]
+        },
+        {
+          "_index": 5,
+          "preg_27": "La buena   actuación de los personajes",
+          "conceptos": [
+            "Actuación"
+          ]
+        },
+        {
+          "_index": 8,
+          "preg_27": "Disfrutar   de las películas",
+          "conceptos": [
+            "Disfrute"
+          ]
+        },
+        {
+          "_index": 1,
+          "preg_27": "No se",
+          "conceptos": []
+        },
+        {
+          "_index": 46,
+          "preg_27": "El poder   opinar al respecto de la película",
+          "conceptos": [
+            "Participación"
+          ]
+        },
+        {
+          "_index": 27,
+          "preg_27": "Los   momentos de preguntas y debates al finalizar la función.",
+          "conceptos": [
+            "Preguntas",
+            "Debates"
+          ]
+        },
+        {
+          "_index": 47,
+          "preg_27": "amistad",
+          "conceptos": [
+            "Amistad"
+          ]
+        },
+        {
+          "_index": 36,
+          "preg_27": "Que me   echo ver las cosas con mayor claridad",
+          "conceptos": [
+            "Comprensión"
+          ]
+        },
+        {
+          "_index": 20,
+          "preg_27": "Muy buena   calidad",
+          "conceptos": [
+            "Calidad"
+          ]
+        },
+        {
+          "_index": 45,
+          "preg_27": "el respeto",
+          "conceptos": [
+            "Respeto"
+          ]
+        },
+        {
+          "_index": 50,
+          "preg_27": "Hablar   acerca de las tematicas presentes",
+          "conceptos": [
+            "Diálogo",
+            "Temáticas"
+          ]
+        },
+        {
+          "_index": 53,
+          "preg_27": "Es buena,   dinámica y interesante",
+          "conceptos": [
+            "Dinamismo",
+            "Interés"
+          ]
+        },
+        {
+          "_index": 16,
+          "preg_27": "Recuerdo   como nos enseñaron sobre la ambientación de una pelicula",
+          "conceptos": [
+            "Aprendizaje",
+            "Ambientación"
+          ]
+        },
+        {
+          "_index": 40,
+          "preg_27": "Que el   lugar era cómodo",
+          "conceptos": [
+            "Comodidad"
+          ]
+        },
+        {
+          "_index": 18,
+          "preg_27": "las   interacciones que tuve con las películas que he visto",
+          "conceptos": [
+            "Interacción con el cine"
+          ]
+        },
+        {
+          "_index": 30,
+          "preg_27": "El   ambiente",
+          "conceptos": [
+            "Ambiente"
+          ]
+        },
+        {
+          "_index": 4,
+          "preg_27": "Las   introducciones que hacen al inicio de la película.",
+          "conceptos": [
+            "Introducciones"
+          ]
+        },
+        {
+          "_index": 43,
+          "preg_27": "El Tingo   Tingo tango",
+          "conceptos": [
+            "Actividades",
+            "Tingo Tingo Tango"
+          ]
+        },
+        {
+          "_index": 21,
+          "preg_27": "No   recuerdo",
+          "conceptos": []
+        },
+        {
+          "_index": 37,
+          "preg_27": "El espacio   era cómodo",
+          "conceptos": [
+            "Comodidad"
+          ]
+        },
+        {
+          "_index": 29,
+          "preg_27": "Actividades",
+          "conceptos": [
+            "Actividades"
+          ]
+        },
+        {
+          "_index": 2,
+          "preg_27": "Cuando   fuimos a ver los nadie, fue chevere",
+          "conceptos": [
+            "Los nadie",
+            "Disfrute"
+          ]
+        },
+        {
+          "_index": 28,
+          "preg_27": "conoci   peliculas muy buenas q abordan temas importanes sobre nuestra realidad",
+          "conceptos": [
+            "Películas",
+            "Realidades sociales"
+          ]
+        },
+        {
+          "_index": 33,
+          "preg_27": "Actividades",
+          "conceptos": [
+            "Actividades"
+          ]
+        },
+        {
+          "_index": 12,
+          "preg_27": ".",
+          "conceptos": []
+        },
+        {
+          "_index": 38,
+          "preg_27": "Muy   incómodo",
+          "conceptos": [
+            "Incomodidad"
+          ]
+        },
+        {
+          "_index": 32,
+          "preg_27": "Las   actividades",
+          "conceptos": [
+            "Actividades"
+          ]
+        },
+        {
+          "_index": 24,
+          "preg_27": "Lo temas   que contienen las películas",
+          "conceptos": [
+            "Temáticas"
+          ]
+        },
+        {
+          "_index": 57,
+          "preg_27": "Las   actividades",
+          "conceptos": [
+            "Actividades"
+          ]
+        },
+        {
+          "_index": 6,
+          "preg_27": "LA   NARRTIVA",
+          "conceptos": [
+            "Narrativa"
+          ]
+        },
+        {
+          "_index": 41,
+          "preg_27": "Cuando   hablan sobre las películas",
+          "conceptos": [
+            "Diálogo"
+          ]
+        },
+        {
+          "_index": 42,
+          "preg_27": "Alegría",
+          "conceptos": [
+            "Alegría"
+          ]
+        },
+        {
+          "_index": 25,
+          "preg_27": "Nada",
+          "conceptos": []
+        },
+        {
+          "_index": 44,
+          "preg_27": "convivencia",
+          "conceptos": [
+            "Convivencia"
+          ]
+        },
+        {
+          "_index": 9,
+          "preg_27": "El   ambiente y la exploración del tema y el cine al empezar y terminar la   experiencia",
+          "conceptos": [
+            "Ambiente",
+            "Temáticas",
+            "Exploración cinematográfica"
+          ]
+        },
+        {
+          "_index": 34,
+          "preg_27": "Las   actividades",
+          "conceptos": [
+            "Actividades"
+          ]
+        },
+        {
+          "_index": 7,
+          "preg_27": "Lo que más   recuerdo son los espacios para compartir como nos pareció la película, como   la analizamos de acuerdo a sus planos la iluminación y sonidos de fondo",
+          "conceptos": [
+            "Diálogo",
+            "Análisis cinematográfico",
+            "Planos",
+            "Iluminación",
+            "Sonido"
+          ]
+        },
+        {
+          "_index": 19,
+          "preg_27": "Las   actividades",
+          "conceptos": [
+            "Actividades"
+          ]
+        },
+        {
+          "_index": 14,
+          "preg_27": "el buen   trato",
+          "conceptos": [
+            "Buen trato"
+          ]
+        },
+        {
+          "_index": 15,
+          "preg_27": "las   charlas antes y después de la película",
+          "conceptos": [
+            "Diálogo"
+          ]
+        },
+        {
+          "_index": 52,
+          "preg_27": "Las   actividades (muy divertidas)",
+          "conceptos": [
+            "Actividades",
+            "Disfrute"
+          ]
+        },
+        {
+          "_index": 10,
+          "preg_27": "Nd",
+          "conceptos": []
+        },
+        {
+          "_index": 48,
+          "preg_27": "El trabajo   antes de ver la película",
+          "conceptos": [
+            "Preparación previa"
+          ]
+        },
+        {
+          "_index": 23,
+          "preg_27": "Poder   socializar con diferentes personas sobre las peliculas.",
+          "conceptos": [
+            "Socialización",
+            "Diálogo"
+          ]
+        },
+        {
+          "_index": 39,
+          "preg_27": "Fue algo   incómodo las sillas",
+          "conceptos": [
+            "Incomodidad"
+          ]
+        }
+      ]
+    }
+  ]
+}

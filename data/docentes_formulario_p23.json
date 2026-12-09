@@ -1,0 +1,138 @@
+{
+  "fuente": "Formulario a docentes por correo",
+  "poblacion": "Docentes",
+  "total_docentes": 9,
+  "preguntas": [
+    {
+      "id": 23,
+      "titulo": "Recomendaciones para fortalecer Clases de Película",
+      "pregunta": "¿Qué recomendación haría para fortalecer Clases de Película y sus aportes a los estudiantes?",
+      "total_respuestas": 9,
+      "total_categorias": 6,
+      "total_clasificaciones": 18,
+      "nota_metodologica": "Una respuesta puede estar asociada a varias categorías. Las frecuencias corresponden al número de docentes distintos por categoría y no constituyen medidas estadísticas de representatividad.",
+      "categorias": [
+        {
+          "id": "C01",
+          "nombre": "Fortalecimiento del acompañamiento y las herramientas pedagógicas",
+          "interpretacion": "Se propone acompañar las proyecciones con guías, debates, talleres, orientaciones pedagógicas y visitas previas de mediadores.",
+          "frecuencia": 4,
+          "comentarios": [
+            {
+              "_index": 2,
+              "preg_23": "Recomiendo acompañar las proyecciones con guías de debate antes y después de cada película, e incluir talleres de creación audiovisual donde los propios estudiantes produzcan cortometrajes sobre las problemáticas de su entorno comunitario."
+            },
+            {
+              "_index": 5,
+              "preg_23": "Me gustaría que fueran más encuentros, talleres guiados en los colegios y capacitaciones para desarrollo de actividades enfocadas en producción audiovisual y realizaciones de clubes de cine, en los colegios. También más capacitaciones para los docentes."
+            },
+            {
+              "_index": 8,
+              "preg_23": "Fortalecer la articulación entre las películas, los contenidos curriculares y las experiencias cotidianas de los estudiantes, mediante espacios de diálogo, debate y creación que les permitan expresar sus interpretaciones, contrastar puntos de vista y relacionar las historias cinematográficas con sus contextos sociales. También sería valioso ampliar la continuidad del programa y generar orientaciones pedagógicas que faciliten su integración en las diferentes áreas del conocimiento."
+            },
+            {
+              "_index": 9,
+              "preg_23": "Sería muy bueno articular visitas prévias de mediadores en lenguaje audiovisual, en conocer la historia o importância de la cinemateca y del cine colombiano. El programa es excelente y los estudiantes salvem muy contentos, hablando de cine colombiano de sus historias y eso es muy enriquecedor."
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "nombre": "Ampliación de la oferta, los encuentros y los públicos",
+          "interpretacion": "Se recomienda ampliar la oferta, aumentar los encuentros, llegar a niños más pequeños y realizar sesiones itinerantes.",
+          "frecuencia": 4,
+          "comentarios": [
+            {
+              "_index": 4,
+              "preg_23": "Ampliar oferta."
+            },
+            {
+              "_index": 5,
+              "preg_23": "Me gustaría que fueran más encuentros, talleres guiados en los colegios y capacitaciones para desarrollo de actividades enfocadas en producción audiovisual y realizaciones de clubes de cine, en los colegios. También más capacitaciones para los docentes."
+            },
+            {
+              "_index": 6,
+              "preg_23": "Me gustaría que esta experiencia pudiera aplicarse a niños más pequeños"
+            },
+            {
+              "_index": 7,
+              "preg_23": "Sesiones itinerantes en las que se involucren las instituciones, sea para realizar proyecciones o para realizar talleres. Mejorar el diálogo del proyecto con la escuela y el resto de la comunidad educativa."
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "nombre": "Continuidad y sostenibilidad del proyecto",
+          "interpretacion": "Se solicita garantizar recursos y continuidad del programa y de las oportunidades de participación.",
+          "frecuencia": 3,
+          "comentarios": [
+            {
+              "_index": 1,
+              "preg_23": "Que se destinen los recursos para garantizar la continuidad del proyecto y no esté sujeto a la voluntad política del dirigente de turno"
+            },
+            {
+              "_index": 3,
+              "preg_23": "Desconozco la implementación para el 2026 pero en este año no tuvimos la oportunidad de participar. Seria como recomendación continuar con el proyecto es una muy buena estrategia."
+            },
+            {
+              "_index": 8,
+              "preg_23": "Fortalecer la articulación entre las películas, los contenidos curriculares y las experiencias cotidianas de los estudiantes, mediante espacios de diálogo, debate y creación que les permitan expresar sus interpretaciones, contrastar puntos de vista y relacionar las historias cinematográficas con sus contextos sociales. También sería valioso ampliar la continuidad del programa y generar orientaciones pedagógicas que faciliten su integración en las diferentes áreas del conocimiento."
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "nombre": "Creación y producción audiovisual",
+          "interpretacion": "Se plantean talleres de producción audiovisual, cortometrajes y espacios de creación vinculados con los contextos de los estudiantes.",
+          "frecuencia": 3,
+          "comentarios": [
+            {
+              "_index": 2,
+              "preg_23": "Recomiendo acompañar las proyecciones con guías de debate antes y después de cada película, e incluir talleres de creación audiovisual donde los propios estudiantes produzcan cortometrajes sobre las problemáticas de su entorno comunitario."
+            },
+            {
+              "_index": 5,
+              "preg_23": "Me gustaría que fueran más encuentros, talleres guiados en los colegios y capacitaciones para desarrollo de actividades enfocadas en producción audiovisual y realizaciones de clubes de cine, en los colegios. También más capacitaciones para los docentes."
+            },
+            {
+              "_index": 8,
+              "preg_23": "Fortalecer la articulación entre las películas, los contenidos curriculares y las experiencias cotidianas de los estudiantes, mediante espacios de diálogo, debate y creación que les permitan expresar sus interpretaciones, contrastar puntos de vista y relacionar las historias cinematográficas con sus contextos sociales. También sería valioso ampliar la continuidad del programa y generar orientaciones pedagógicas que faciliten su integración en las diferentes áreas del conocimiento."
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "nombre": "Articulación con las instituciones educativas y el currículo",
+          "interpretacion": "Se propone fortalecer el trabajo con los colegios, la comunidad educativa y la integración curricular.",
+          "frecuencia": 3,
+          "comentarios": [
+            {
+              "_index": 5,
+              "preg_23": "Me gustaría que fueran más encuentros, talleres guiados en los colegios y capacitaciones para desarrollo de actividades enfocadas en producción audiovisual y realizaciones de clubes de cine, en los colegios. También más capacitaciones para los docentes."
+            },
+            {
+              "_index": 7,
+              "preg_23": "Sesiones itinerantes en las que se involucren las instituciones, sea para realizar proyecciones o para realizar talleres. Mejorar el diálogo del proyecto con la escuela y el resto de la comunidad educativa."
+            },
+            {
+              "_index": 8,
+              "preg_23": "Fortalecer la articulación entre las películas, los contenidos curriculares y las experiencias cotidianas de los estudiantes, mediante espacios de diálogo, debate y creación que les permitan expresar sus interpretaciones, contrastar puntos de vista y relacionar las historias cinematográficas con sus contextos sociales. También sería valioso ampliar la continuidad del programa y generar orientaciones pedagógicas que faciliten su integración en las diferentes áreas del conocimiento."
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "nombre": "Formación y capacitación de docentes",
+          "interpretacion": "Se solicita ampliar las capacitaciones dirigidas a docentes.",
+          "frecuencia": 1,
+          "comentarios": [
+            {
+              "_index": 5,
+              "preg_23": "Me gustaría que fueran más encuentros, talleres guiados en los colegios y capacitaciones para desarrollo de actividades enfocadas en producción audiovisual y realizaciones de clubes de cine, en los colegios. También más capacitaciones para los docentes."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
