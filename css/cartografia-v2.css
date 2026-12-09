@@ -113,3 +113,68 @@
     }
 
 }
+
+/* TESTIMONIOS DE ANCHO COMPLETO */
+
+#panel-recorrido .cv2-grid {
+    align-items: stretch;
+    gap: 18px;
+}
+
+#panel-recorrido .cv2-grid > .story-testimonios {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e0eb;
+    border-radius: 12px;
+}
+
+#panel-recorrido .story-testimonio-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #55347d;
+    margin-bottom: 16px;
+}
+
+#panel-recorrido .story-testimonio-quote {
+    margin: 12px 0;
+    padding: 8px 20px;
+    border-left: 3px solid #9272b1;
+}
+
+#panel-recorrido .story-testimonio-controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* RECUPERAR LOS COLORES DE LAS LEYENDAS */
+
+#panel-recorrido .cv2-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+#panel-recorrido .cv2-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#panel-recorrido .cv2-legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #79559d;
+}
+
+#panel-recorrido .cv2-detail .cv2-legend i {
+    background: #eac64d;
+}
+
+#panel-recorrido .cv2-legend span:last-child i {
+    background: #e4e1e8;
+}
