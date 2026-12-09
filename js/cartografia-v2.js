@@ -311,6 +311,12 @@ function renderCartografiaV2() {
 
                 ${axis}
 
+                <p class="cv2-note">
+                    El porcentaje se calcula dividiendo el número de
+                    aportes asociados a cada dimensión entre el total
+                    de aportes del momento seleccionado.
+                </p>
+
             </section>
 
             <!-- GRÁFICO DERECHO -->
