@@ -854,6 +854,20 @@ renderCartografiaV2 = function() {
 
     renderCartografiaOriginal();
 
+    // Ubicar los testimonios debajo de ambos gráficos
+
+    const grid = document.querySelector('.cv2-grid');
+
+    const testimonios = document.querySelector(
+        '.cv2-detail .story-testimonios'
+    );
+
+    if (grid && testimonios) {
+
+        grid.appendChild(testimonios);
+
+    }
+
     cv2Echart(
         document.querySelector('.cv2-main'),
         '#79559D'
