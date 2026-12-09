@@ -460,7 +460,7 @@ function renderCartografiaV2() {
     root.querySelector('.story-testimonio-prev')
         ?.addEventListener('click', () => {
 
-            cv2Quote--;
+            cv2Quote = Math.max(0, cv2Quote - 3);
 
             renderCartografiaV2();
         });
