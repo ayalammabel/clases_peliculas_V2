@@ -503,7 +503,7 @@ function cv2Echart(section, color) {
 
         const yes = button.querySelector('.cv2-yes');
 
-        const p = parseFloat(yes.style.width) || 0;
+        const p = Math.round((parseFloat(yes.style.width) || 0) * 10) / 10;
 
         const code =
             button.dataset.dim || button.dataset.sub;
