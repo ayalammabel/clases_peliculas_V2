@@ -531,6 +531,10 @@ function cv2Echart(section, color) {
 
     });
 
+    // Orden descendente por porcentaje identificado
+
+    data.sort((a, b) => b.yes - a.yes);
+
     // Crear contenedor del gráfico
 
     const container = document.createElement('div');
