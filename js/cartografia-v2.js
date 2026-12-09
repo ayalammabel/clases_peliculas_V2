@@ -304,14 +304,6 @@ function renderCartografiaV2() {
                     </strong>
                 </p>
 
-                <p>
-                    Base: ${inDim.length} aportes
-                    asociados a esta
-                    ${cv2Dim.startsWith('D')
-                        ? 'dimensión'
-                        : 'categoría'}.
-                </p>
-
                 ${subs.length
 
                     ? legend +
