@@ -1,0 +1,155 @@
+.encuestas h2,.encuestas h3{color:var(--purple-dark);margin:0 0 12px}
+.encuestas .enc-note{color:var(--text-soft);font-size:.88rem;margin:12px 0}
+.encuestas button{font:inherit;cursor:pointer;color:var(--purple-dark);border:1px solid var(--border);background:var(--purple-soft);border-radius:10px;padding:12px;text-align:left}
+.encuestas button:hover,.encuestas button[aria-pressed=true]{border-color:var(--purple);background:var(--purple-light)}
+.encuestas button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.encuestas .enc-bars{display:grid;gap:9px}
+.encuestas .enc-bar{display:grid;gap:7px;width:100%}
+.encuestas .enc-label{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.encuestas .enc-track{height:9px;background:var(--border);border-radius:8px;overflow:hidden}
+.encuestas .enc-fill{display:block;height:100%;background:var(--purple-medium);border-radius:8px}
+.encuestas .enc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.encuestas .enc-cards button{display:grid;gap:8px;align-content:start}
+.encuestas .enc-cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:20px;background:var(--purple-soft);border-radius:16px}
+.encuestas .enc-cloud button{border-color:transparent;background:transparent;padding:5px 8px;line-height:1.2;font-weight:650}
+.encuestas .enc-cloud button:hover,.encuestas .enc-cloud button[aria-pressed=true]{background:var(--purple-light);border-color:var(--purple)}
+.encuestas .enc-detail{margin-top:18px;padding:20px;background:var(--purple-soft);border-radius:16px;overflow-wrap:anywhere}
+.encuestas blockquote{margin:12px 0;padding:16px;border-left:4px solid var(--purple-medium);background:white;white-space:pre-wrap}
+.encuestas .enc-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.encuestas .enc-controls button:disabled{opacity:.4;cursor:default}
+.encuestas .enc-stack{display:flex;height:24px;border-radius:8px;overflow:hidden;margin:16px 0}
+.encuestas .enc-film{background:var(--purple-dark);padding:22px 12px;border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:8px dotted var(--yellow-soft);border-bottom:8px dotted var(--yellow-soft);margin:16px 0}
+.encuestas .enc-film button{background:#58328c;color:white;border:1px solid #987eb7;text-align:center;display:grid;justify-items:center;gap:8px;padding:12px 6px}
+.encuestas .enc-film button[aria-pressed=true]{border:2px solid var(--yellow);background:#7654a5}
+.encuestas .enc-film svg{width:100%;max-width:140px;height:90px}
+.encuestas .enc-film strong{color:var(--yellow);font-size:1.4rem}
+.encuestas .enc-unknown{width:100%;margin:4px 0}
+@media(max-width:540px){.encuestas .enc-film{gap:5px;padding:12px 5px}.encuestas .enc-film button{font-size:.78rem}.encuestas .enc-film strong{font-size:1.1rem}}
+
+/* Estilo editorial: únicamente encuestas de docentes. */
+.encuestas .enc-docentes-minimal{max-width:1000px;margin-inline:auto;border:0;background:transparent;padding:clamp(12px,2vw,24px)}
+.encuestas .enc-docentes-minimal .enc-bars{gap:14px;margin-top:20px}
+.encuestas .enc-docentes-minimal .enc-bar{border:0;background:transparent;padding:3px 0;gap:7px;border-radius:0}
+.encuestas .enc-docentes-minimal .enc-bar:hover,.encuestas .enc-docentes-minimal .enc-bar[aria-pressed=true]{background:transparent}
+.encuestas .enc-docentes-minimal .enc-label{align-items:baseline;font-size:.96rem}
+.encuestas .enc-docentes-minimal .enc-label strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.encuestas .enc-docentes-minimal .enc-track{height:7px;background:transparent}
+.encuestas .enc-docentes-minimal .enc-fill{background:#c9b9dd}
+.encuestas .enc-docentes-minimal .enc-bar:hover .enc-fill,.encuestas .enc-docentes-minimal .enc-bar[aria-pressed=true] .enc-fill{background:var(--purple-medium)}
+.encuestas .enc-docentes-minimal .enc-bar[aria-pressed=true] .enc-label{font-weight:650}
+.encuestas .enc-docentes-minimal .enc-detail{background:transparent;border-radius:0;border-top:1px solid var(--border);padding:22px 0 0;margin-top:22px}
+.encuestas .enc-docentes-minimal .enc-detail::before{content:'VOCES DE LOS DOCENTES';display:block;color:var(--purple-medium);font-size:.75rem;letter-spacing:.1em;font-weight:700;margin-bottom:10px}
+.encuestas .enc-docentes-minimal blockquote{background:transparent;border-left:2px solid #c9b9dd;padding:4px 0 4px 16px;font-style:italic;line-height:1.65}
+.encuestas .enc-docentes-minimal .enc-controls button{background:transparent;border:0;padding:8px 0}
+.encuestas .enc-docentes-minimal .enc-controls button:hover{text-decoration:underline}
+
+
+
+/* ==========================================
+   ESTUDIANTES - NUBE DE CONCEPTOS
+   ========================================== */
+
+.enc-recuerdos {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.enc-recuerdos .enc-wordcloud {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 24px auto;
+    overflow: visible;
+    background: transparent;
+}
+
+.enc-wordcloud text {
+    cursor: default;
+    transition: opacity 0.2s ease;
+}
+
+.enc-wordcloud:hover text {
+    opacity: 0.65;
+}
+
+.enc-wordcloud text:hover,
+.enc-wordcloud text:focus {
+    opacity: 1;
+}
+
+.enc-recuerdos .enc-note {
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .enc-recuerdos .enc-wordcloud {
+        margin: 16px auto;
+    }
+
+    .enc-recuerdos .enc-note {
+        font-size: 0.8rem;
+    }
+}
+
+
+
+
+
+/* Introducciones y continuidad editorial de las encuestas */
+.encuestas .enc-section + .enc-section {margin-top:80px;padding-top:40px;border-top:1px solid var(--border)}
+.encuestas .enc-introduccion {font-size:1rem;line-height:1.75;color:#514958;margin:12px 0 18px}
+.encuestas .enc-pregunta-original {font-size:.92rem;line-height:1.65;color:var(--text-soft);font-style:italic;margin:12px 0 20px}
+/* Cambio de perspectiva: estilos aislados */
+.encuestas .enc-reflexion {max-width:1100px;margin-inline:auto;background:transparent;box-shadow:none}
+.encuestas .enc-reflexion .enc-hallazgo {margin:30px 0 24px}
+.encuestas .enc-reflexion .enc-hallazgo strong {display:block;font-size:clamp(2.6rem,5vw,4rem);line-height:1.1;color:var(--purple-dark);letter-spacing:-.04em}
+.encuestas .enc-reflexion .enc-hallazgo p {margin:10px 0;color:#514958;line-height:1.6}
+.encuestas .enc-reflexion .enc-stack {height:22px;border-radius:4px;margin:24px 0 18px}
+.encuestas .enc-reflexion .enc-stack span {display:block;height:100%}
+.encuestas .enc-reflexion .enc-legend {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.encuestas .enc-reflexion .enc-legend-item {display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:#625b6a}
+.encuestas .enc-reflexion .enc-legend-dot {width:10px;height:10px;border-radius:2px;flex-shrink:0;margin-top:5px}
+.encuestas .enc-reflexion .enc-legend-item strong {display:block;margin-top:5px;color:var(--purple-dark);font-size:1.05rem}
+.encuestas .enc-reflexion .enc-miradas {margin-top:48px;padding-top:30px;border-top:1px solid var(--border)}
+.encuestas .enc-reflexion .enc-miradas-titulo {font-size:1.6rem}
+.encuestas .enc-reflexion .enc-miradas-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0}
+.encuestas .enc-reflexion .enc-mirada {display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 6px;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;text-align:center}
+.encuestas .enc-reflexion .enc-mirada svg {width:82px;height:82px;opacity:.8}
+.encuestas .enc-reflexion .enc-mirada-valor {font-size:1.8rem;color:var(--purple-dark)}
+.encuestas .enc-reflexion .enc-mirada-nombre {font-size:.96rem;line-height:1.4}
+.encuestas .enc-reflexion .enc-mirada:hover,.encuestas .enc-reflexion .enc-mirada[aria-pressed=true] {background:transparent;border-bottom-color:var(--purple-medium)}
+.encuestas .enc-reflexion .enc-mirada[aria-pressed=true] svg {opacity:1}
+.encuestas .enc-reflexion .enc-mirada[aria-pressed=true] .enc-mirada-nombre {font-weight:700}
+.encuestas .enc-reflexion .enc-miradas-unknown {padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.encuestas .enc-reflexion .enc-mirada-no-especificada {display:flex;justify-content:space-between;gap:12px;width:100%;background:transparent;border:0;border-radius:0;padding:4px 0}
+.encuestas .enc-reflexion .enc-mirada-no-especificada[aria-pressed=true] {font-weight:700;text-decoration:underline}
+.encuestas .enc-reflexion .enc-miradas-detail {margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.encuestas .enc-reflexion .enc-bars {gap:14px;margin:18px 0}
+.encuestas .enc-reflexion .enc-bar {border:0;background:transparent;padding:3px 0;border-radius:0;gap:7px}
+.encuestas .enc-reflexion .enc-bar:hover,.encuestas .enc-reflexion .enc-bar[aria-pressed=true] {background:transparent}
+.encuestas .enc-reflexion .enc-label strong {white-space:nowrap}
+.encuestas .enc-reflexion .enc-track {height:7px;background:transparent}
+.encuestas .enc-reflexion .enc-fill {background:#c9b9dd}
+.encuestas .enc-reflexion .enc-bar:hover .enc-fill,.encuestas .enc-reflexion .enc-bar[aria-pressed=true] .enc-fill {background:var(--purple-medium)}
+.encuestas .enc-reflexion .enc-bar[aria-pressed=true] .enc-label {font-weight:650}
+.encuestas .enc-reflexion .enc-ver-todas {background:transparent;border:0;padding:4px 0;text-decoration:underline;font-size:.9rem}
+.encuestas .enc-reflexion .enc-voces-estudiantes {background:transparent;border-radius:0;border-top:1px solid var(--border);padding:22px 0 0;margin-top:22px}
+.encuestas .enc-reflexion .enc-voces-estudiantes::before {content:'VOCES DE LOS ESTUDIANTES';display:block;color:var(--purple-medium);font-size:.75rem;letter-spacing:.1em;font-weight:700;margin-bottom:12px}
+.encuestas .enc-reflexion blockquote {background:transparent;border-left:2px solid #c9b9dd;padding:4px 0 4px 16px;font-style:italic;line-height:1.65}
+.encuestas .enc-reflexion .enc-controls button {background:transparent;border:0;padding:8px 0}
+@media(max-width:700px){
+ .encuestas .enc-section + .enc-section {margin-top:48px;padding-top:28px}
+ .encuestas .enc-reflexion .enc-legend {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .encuestas .enc-reflexion .enc-miradas-grid {gap:8px}
+ .encuestas .enc-reflexion .enc-mirada svg {width:55px;height:55px}
+ .encuestas .enc-reflexion .enc-mirada-valor {font-size:1.4rem}
+ .encuestas .enc-reflexion .enc-mirada-nombre {font-size:.8rem;overflow-wrap:anywhere}
+}
+
+
+
+
