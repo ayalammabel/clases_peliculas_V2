@@ -475,3 +475,392 @@ function renderCartografiaV2() {
             renderCartografiaV2();
         });
 }
+
+// ==========================================
+// GRÁFICOS ESTADÍSTICOS CON ECHARTS
+// ==========================================
+
+const cv2Charts = [];
+
+function cv2DisposeCharts() {
+
+    cv2Charts.forEach(item => {
+
+        item.observer?.disconnect();
+        item.chart.dispose();
+
+    });
+
+    cv2Charts.length = 0;
+}
+
+function cv2Echart(section, color) {
+
+    if (!section || typeof echarts === 'undefined') {
+        return;
+    }
+
+    const buttons = Array.from(
+        section.querySelectorAll('.cv2-row')
+    );
+
+    if (!buttons.length) return;
+
+    // Recuperar los datos ya calculados
+
+    const data = buttons.map(button => {
+
+        const yes = button.querySelector('.cv2-yes');
+
+        const p = parseFloat(yes.style.width) || 0;
+
+        const code =
+            button.dataset.dim || button.dataset.sub;
+
+        const category =
+            cv2Data.dimensiones.find(d => d.id === code) ||
+            cv2Data.subdimensiones.find(s => s.id === code);
+
+        return {
+            name: category.nombre,
+            yes: p,
+            no: Math.round((100 - p) * 100) / 100,
+            selected: button.classList.contains('is-selected'),
+            button: button
+        };
+
+    });
+
+    // Crear contenedor del gráfico
+
+    const container = document.createElement('div');
+
+    container.className = 'cv2-echart';
+
+    container.style.height =
+        Math.max(220, data.length * 66 + 65) + 'px';
+
+    buttons[0].before(container);
+
+    const selectedColor = color;
+
+    // Inicializar ECharts
+
+    const chart = echarts.init(
+        container,
+        null,
+        { renderer: 'svg' }
+    );
+
+    try {
+
+        chart.setOption({
+
+            animation: true,
+
+            animationDuration: 350,
+
+            textStyle: {
+                fontFamily:
+                    'system-ui, Arial, sans-serif',
+                fontSize: 12,
+                color: '#453D50'
+            },
+
+            grid: {
+                top: 15,
+                bottom: 38,
+                left: 10,
+                right: 18,
+                containLabel: true
+            },
+
+            tooltip: {
+                trigger: 'axis',
+
+                axisPointer: {
+                    type: 'shadow',
+                    shadowStyle: {
+                        color: 'rgba(121,85,157,0.07)'
+                    }
+                },
+
+                confine: true,
+
+                formatter: function(params) {
+
+                    const item = data[params[0].dataIndex];
+
+                    return `
+                        <strong>
+                            ${escapeHTML(item.name)}
+                        </strong>
+                        <br>
+                        Identificada: ${cv2Pct(item.yes)}
+                        <br>
+                        No identificada: ${cv2Pct(item.no)}
+                    `;
+                }
+            },
+
+            xAxis: {
+
+                type: 'value',
+
+                min: 0,
+
+                max: 100,
+
+                interval: 25,
+
+                axisLabel: {
+                    formatter: '{value}%',
+                    color: '#756D80',
+                    fontSize: 11
+                },
+
+                axisLine: {
+                    show: true,
+                    lineStyle: {
+                        color: '#CFC9D6'
+                    }
+                },
+
+                axisTick: {
+                    show: false
+                },
+
+                splitLine: {
+                    show: true,
+                    lineStyle: {
+                        color: '#E2DEE7',
+                        type: 'dashed'
+                    }
+                }
+            },
+
+            yAxis: {
+
+                type: 'category',
+
+                inverse: true,
+
+                data: data.map(d => d.name),
+
+                axisTick: {
+                    show: false
+                },
+
+                axisLine: {
+                    show: false
+                },
+
+                axisLabel: {
+
+                    interval: 0,
+
+                    width: Math.max(
+                        105,
+                        Math.min(
+                            175,
+                            container.clientWidth * 0.35
+                        )
+                    ),
+
+                    overflow: 'break',
+
+                    lineHeight: 15,
+
+                    fontSize: 11,
+
+                    margin: 10,
+
+                    color: '#453D50',
+
+                    formatter: function(value, index) {
+
+                        const item = data[index];
+
+                        // Mostrar porcentajes pequeños
+                        // junto al nombre de la categoría
+
+                        if (item.yes < 20) {
+
+                            return value + '\n' +
+                                cv2Pct(item.yes);
+                        }
+
+                        if (item.no < 20) {
+
+                            return value + '\n' +
+                                'No: ' + cv2Pct(item.no);
+                        }
+
+                        return value;
+                    }
+                }
+            },
+
+            series: [
+
+                // PORCENTAJE IDENTIFICADO
+
+                {
+                    name: 'Identificada',
+
+                    type: 'bar',
+
+                    stack: 'total',
+
+                    barMaxWidth: 30,
+
+                    data: data.map(d => ({
+
+                        value: d.yes,
+
+                        itemStyle: {
+                            color: selectedColor,
+                            opacity: d.selected ? 1 : 0.85
+                        }
+                    })),
+
+                    label: {
+
+                        show: true,
+
+                        position: 'inside',
+
+                        fontSize: 11,
+
+                        fontWeight: 600,
+
+                        color: color === '#EAC64D'
+                            ? '#453718'
+                            : '#FFFFFF',
+
+                        formatter: function(p) {
+
+                            return p.value >= 20
+                                ? cv2Pct(p.value)
+                                : '';
+                        }
+                    }
+                },
+
+                // PORCENTAJE NO IDENTIFICADO
+
+                {
+                    name: 'No identificada',
+
+                    type: 'bar',
+
+                    stack: 'total',
+
+                    barMaxWidth: 30,
+
+                    itemStyle: {
+                        color: '#E4E1E8'
+                    },
+
+                    data: data.map(d => d.no),
+
+                    label: {
+
+                        show: true,
+
+                        position: 'inside',
+
+                        fontSize: 11,
+
+                        color: '#453D50',
+
+                        formatter: function(p) {
+
+                            return p.value >= 20
+                                ? cv2Pct(p.value)
+                                : '';
+                        }
+                    }
+                }
+            ]
+        });
+
+        // Selección de dimensiones y subdimensiones
+
+        chart.on('click', function(params) {
+
+            if (
+                params.componentType === 'series' &&
+                data[params.dataIndex]
+            ) {
+
+                data[params.dataIndex].button.click();
+
+            }
+        });
+
+        // Ocultar las barras anteriores
+        // únicamente cuando ECharts funcione
+
+        buttons.forEach(button => {
+
+            button.style.display = 'none';
+
+        });
+
+        const axis = section.querySelector('.cv2-axis');
+
+        if (axis) {
+            axis.style.display = 'none';
+        }
+
+        // Adaptación al ancho disponible
+
+        const observer = new ResizeObserver(() => {
+
+            chart.resize();
+
+        });
+
+        observer.observe(container);
+
+        cv2Charts.push({
+            chart,
+            observer
+        });
+
+    } catch (error) {
+
+        chart.dispose();
+
+        container.remove();
+
+        console.error(
+            'Error en ECharts:',
+            error
+        );
+    }
+}
+
+// ==========================================
+// REUTILIZAR LA VISUALIZACIÓN EXISTENTE
+// ==========================================
+
+const renderCartografiaOriginal = renderCartografiaV2;
+
+renderCartografiaV2 = function() {
+
+    cv2DisposeCharts();
+
+    renderCartografiaOriginal();
+
+    cv2Echart(
+        document.querySelector('.cv2-main'),
+        '#79559D'
+    );
+
+    cv2Echart(
+        document.querySelector('.cv2-detail'),
+        '#EAC64D'
+    );
+};
