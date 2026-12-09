@@ -737,8 +737,19 @@ function cv2Echart(section, color) {
                         value: d.yes,
 
                         itemStyle: {
-                            color: color,
-                            opacity: d.selected ? 1 : 0.85
+                            color: d.selected
+                                ? (color === '#EAC64D' ? '#E1B62D' : '#55347D')
+                                : color,
+                        
+                            opacity: d.selected || !data.some(x => x.selected)
+                                ? 1
+                                : 0.55,
+                        
+                            borderColor: d.selected
+                                ? (color === '#EAC64D' ? '#B38B16' : '#40225F')
+                                : 'transparent',
+                        
+                            borderWidth: d.selected ? 1.5 : 0
                         },
 
                         label: {
