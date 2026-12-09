@@ -23,3 +23,4 @@
 #panel-recorrido .cv2-detail .cv2-legend span:first-child i{background:#eac64d}
 #panel-recorrido .cv2-reset{border:1px solid #ddd2e9;background:#fff;border-radius:6px;padding:6px 10px;color:#55347d;cursor:pointer}
 @media(max-width:650px){#panel-recorrido .cv2-indicadores{grid-template-columns:repeat(2,minmax(0,1fr))}#panel-recorrido .cv2-row{grid-template-columns:1fr;gap:6px}#panel-recorrido .cv2-axis{margin-left:5px}#panel-recorrido .cv2-bar>span{font-size:.72rem}}
+.cv2-draft{font-size:.8rem;color:#635474;font-weight:600;text-align:right}.docentes-heading>p:last-child{margin-top:12px;color:#625b6c}
