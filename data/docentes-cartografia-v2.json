@@ -1,36 +1,40 @@
 {
   "dimensiones": [
     {
-      "id": "C01",
-      "nombre": "Condiciones de participación"
-    },
-    {
-      "id": "C02",
-      "nombre": "Apropiación pedagógica"
-    },
-    {
-      "id": "C03",
-      "nombre": "Acompañamiento y continuidad"
-    },
-    {
       "id": "D01",
-      "nombre": "Apropiación y conocimientos"
+      "nombre": "Apropiación y conocimientos",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
     },
     {
       "id": "D02",
-      "nombre": "Actitudes frente al cine y lo cinematográfico"
+      "nombre": "Actitudes frente al cine y lo cinematográfico",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
     },
     {
       "id": "D03",
-      "nombre": "Emociones y experiencias"
+      "nombre": "Emociones y experiencias",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
     },
     {
       "id": "D04",
-      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano"
+      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
     },
     {
       "id": "D05",
-      "nombre": "Aportes a la vida social y cultural"
+      "nombre": "Aportes a la vida social y cultural",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D06",
+      "nombre": "Otras",
+      "tipo": "complementaria",
+      "titulo_detalle": "Categorías complementarias"
     }
   ],
   "subdimensiones": [
@@ -77,7 +81,7 @@
     {
       "id": "S09",
       "dimension": "D03",
-      "nombre": "Identificación y signpersonal"
+      "nombre": "Identificación y significado personal"
     },
     {
       "id": "S10",
@@ -118,6 +122,21 @@
       "id": "S17",
       "dimension": "D05",
       "nombre": "Participación cultural"
+    },
+    {
+      "id": "S18",
+      "dimension": "D06",
+      "nombre": "Condiciones de participación"
+    },
+    {
+      "id": "S19",
+      "dimension": "D06",
+      "nombre": "Apropiación pedagógica"
+    },
+    {
+      "id": "S20",
+      "dimension": "D06",
+      "nombre": "Acompañamiento y continuidad"
     }
   ],
   "aportes": [
@@ -153,9 +172,11 @@
       "momento": "Antes",
       "texto": "La dificultad que tuvo nuestra institución en un inicio fueron los desplazamientos, ya que nuestra institución se encuentra ubicada en el barrio Usminia de la localidad de Usme. Fue necesario solicitar apoyo de transporte y establecer planes logísticos.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 5,
@@ -178,9 +199,11 @@
       "momento": "Antes",
       "texto": "Uno de los factores que dificultó la participación fue la falta de transporte por parte de la institución. Tiempos de encuentro. Se tuvieron los permisos por parte de la institución para la participación.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 7,
@@ -226,9 +249,11 @@
       "momento": "Antes",
       "texto": "Se fue comentando a los estudiantes del proyecto con la Cinemateca para abrir los ojos. Se llevaron a cabo graficos, dibujos con ellos. A los docentes se les pidió que les capacito sobre las dinamicas durante todo un día.",
       "dimensiones": [
-        "C03"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 11,
@@ -289,9 +314,11 @@
       "momento": "Antes",
       "texto": "La única dificultad fue la de concretar las fechas, pues los cursos van a otras sedes y el jueves es el único día que 9.º, 10.º y 11.º están en la sede Centro. Sin embargo, no fue un problema mayor. Se logró dar una solución a esto.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 16,
@@ -422,9 +449,11 @@
       "momento": "Antes",
       "texto": "Antes de cada sesión, incluyendo la primera, se realizó el trabajo recomendado con las cartillas.",
       "dimensiones": [
-        "C03"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 26,
@@ -446,15 +475,17 @@
       "momento": "Antes",
       "texto": "El transporte. Estamos en un lugar [ilegible], no siempre es sencillo.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 28,
       "docente": 1,
       "momento": "Durante",
-      "texto": "Las dinámicas prebvias a la película generaron expectativas y prepararon a los estudiantes para prestar atención al desarrollo de la produccion cinematografica.",
+      "texto": "Las dinámicas prebvias a la película generaron expectativas y prepararon a los estudiantes para prestar atención al desarrollo de la produccion cinematografica. ",
       "dimensiones": [
         "D02",
         "D03"
@@ -468,7 +499,7 @@
       "id": 29,
       "docente": 1,
       "momento": "Durante",
-      "texto": "Para todas resultó muy motivante el conocimiento del espacio como la Cinemateca, ya que muchas no la conocían (es más, ni siquiera sabían de su existencia). También el nombre del proyecto generó gran expectativa, ya que el cine pocas veces se involucra en sus procesos de aprendizaje. Cuando se vieron las peliculas los estudiantes tuvieron un momento de shock ya que no era la clase de peliculas que ellos estan acostumbrados a ver. La mayoria se sintieron identificados con las historias y otros quedaron muy aflijidos por lo que sucedía con los personajes.",
+      "texto": "Para todas resultó muy motivante el conocimiento del espacio como la Cinemateca, ya que muchas no la conocían (es más, ni siquiera sabían de su existencia). También el nombre del proyecto generó gran expectativa, ya que el cine pocas veces se involucra en sus procesos de aprendizaje. Cuando se vieron las peliculas los estudiantes tuvieron un momento de  shock ya que no era la clase de peliculas que ellos estan acostumbrados a ver. La mayoria se sintieron identificados con las historias y otros quedaron muy aflijidos por lo que sucedía con los personajes.",
       "dimensiones": [
         "D01",
         "D02",
@@ -620,7 +651,7 @@
       "id": 39,
       "docente": 7,
       "momento": "Durante",
-      "texto": "llamo mucho la atención las películas y cortos que observaron. Por medio de los talleres pude socializar las tematicas. Positivo los juegos que se refalizarón en los procesos.",
+      "texto": "llamo mucho la atención  las películas y cortos que observaron. Por medio de los talleres pude socializar las tematicas. Positivo los juegos que se refalizarón en los procesos.",
       "dimensiones": [
         "D02",
         "D03",
@@ -638,9 +669,11 @@
       "momento": "Durante",
       "texto": "Las dificultades se centraron en lograr cumplir con el número de estudiantes que se plantearon, porque no es posible garantizar transporte para estudiantes y docentes en horarios diferentes de lo habitual.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 41,
@@ -810,9 +843,11 @@
       "momento": "Durante",
       "texto": "Complicaciones en términos de transporte y refrigerio.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 54,
@@ -904,9 +939,11 @@
       "momento": "Después",
       "texto": "Se retomaron algunas cosas de forma esporádica, con algunos, no en grupo.",
       "dimensiones": [
-        "C03"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 61,
@@ -914,9 +951,11 @@
       "momento": "Después",
       "texto": "Sí, individuales. Teniendo los temas que abordaron las películas.",
       "dimensiones": [
-        "C03"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 62,
@@ -948,9 +987,11 @@
       "momento": "Después",
       "texto": "Referido a particularidades, no pudimos asistir a la función #2.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 65,
@@ -1023,9 +1064,11 @@
       "momento": "Después",
       "texto": "Quedó pendiente Recorrido cultural.",
       "dimensiones": [
-        "C03"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 71,
@@ -1033,9 +1076,11 @@
       "momento": "Después",
       "texto": "Los temas de las películas siempre son temas comunes en las diferentes áreas, por el aspecto social y artístico del colegio.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 72,
@@ -1080,8 +1125,12 @@
       "docente": 11,
       "momento": "Después",
       "texto": "Retomar la película. Poro",
-      "dimensiones": [],
-      "subdimensiones": []
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S20"
+      ]
     },
     {
       "id": 76,
@@ -1155,9 +1204,11 @@
       "momento": "Después",
       "texto": "Siendo docente de matemáticas me habría gustado utilizar algo del material en clases.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 82,
@@ -1179,9 +1230,11 @@
       "momento": "Después",
       "texto": "Los estudiantes tienen acceso a espacios que no conocen de su localidad.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 84,
@@ -1189,9 +1242,11 @@
       "momento": "Después",
       "texto": "Identificación de estudiantes con potencial.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 85,
@@ -1303,9 +1358,11 @@
       "momento": "Permanece",
       "texto": "El cine como mediador pedagógico.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 94,
@@ -1313,9 +1370,11 @@
       "momento": "Permanece",
       "texto": "Sí se enriqueció la práctica pedagógica.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 95,
@@ -1323,9 +1382,11 @@
       "momento": "Permanece",
       "texto": "No he usado hasta el momento el cine.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 96,
@@ -1333,9 +1394,11 @@
       "momento": "Permanece",
       "texto": "Facilitaría el transporte.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 97,
@@ -1417,9 +1480,11 @@
       "momento": "Permanece",
       "texto": "Se implementó más el apoyo audiovisual para algunos temas de clase.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 104,
@@ -1505,9 +1570,11 @@
       "momento": "Permanece",
       "texto": "Más acceso y facilidad al cine colombiano.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     },
     {
       "id": 111,
@@ -1530,9 +1597,11 @@
       "momento": "Permanece",
       "texto": "Enriquece la práctica pedagógica porque aborda muchos temas del contexto social y cercano de los estudiantes.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 113,
@@ -1552,9 +1621,11 @@
       "momento": "Permanece",
       "texto": "Se queda la intención de usar el cine como herramienta pedagógica.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 115,
@@ -1562,9 +1633,11 @@
       "momento": "Permanece",
       "texto": "Es necesario revisar las formas en que se pueden ligar ciertos audiovisuales con los contenidos disciplinares.",
       "dimensiones": [
-        "C02"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S19"
+      ]
     },
     {
       "id": 116,
@@ -1572,9 +1645,11 @@
       "momento": "Permanece",
       "texto": "Convenios con el fin de facilitar las condiciones de transporte y alimentación.",
       "dimensiones": [
-        "C01"
+        "D06"
       ],
-      "subdimensiones": []
+      "subdimensiones": [
+        "S18"
+      ]
     }
   ]
 }
