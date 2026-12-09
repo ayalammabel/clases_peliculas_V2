@@ -310,3 +310,55 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   AJUSTES DE NAVEGACIÓN Y CONTEXTO
+========================================= */
+
+/* Instrucción para explorar los resultados */
+
+#panel-recorrido .cv2-instruction {
+    font-size: 0.85rem;
+    color: #756D80;
+    margin: 6px 0 14px;
+    line-height: 1.5;
+}
+
+/* Categoría activa en los testimonios */
+
+#panel-recorrido .cv2-quote-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 16px;
+}
+
+#panel-recorrido .cv2-quote-context span {
+    display: inline-block;
+    background: #F0EAF7;
+    color: #59377D;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    line-height: 1.5;
+}
+
+/* Navegación del recorrido más compacta */
+
+#panel-recorrido .story-nav-wrapper {
+    padding: 12px 20px 14px;
+    margin: 18px 0 20px;
+}
+
+#panel-recorrido .story-nav-label {
+    margin-bottom: 6px;
+}
+
+#panel-recorrido .journey-navigation button::before {
+    margin: 6px auto 5px;
+}
+
+#panel-recorrido .journey-navigation::before {
+    top: 14px;
+}
