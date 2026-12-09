@@ -468,7 +468,7 @@ function renderCartografiaV2() {
     root.querySelector('.story-testimonio-next')
         ?.addEventListener('click', () => {
 
-            cv2Quote++;
+            cv2Quote += 3;
 
             renderCartografiaV2();
         });
