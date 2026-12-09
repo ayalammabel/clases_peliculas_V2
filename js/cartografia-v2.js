@@ -515,7 +515,7 @@ function cv2Echart(section, color) {
         return {
             name: category.nombre,
             yes: p,
-            no: Math.round((100 - p) * 100) / 100,
+            no: Math.round((100 - p) * 10) / 10,
             selected: button.classList.contains('is-selected'),
             button: button
         };
