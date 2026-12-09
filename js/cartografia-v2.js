@@ -275,16 +275,6 @@ function renderCartografiaV2() {
 
                 ${axis}
 
-                <p class="cv2-note">
-                    Clasificación múltiple: cada barra
-                    representa el 100% de los aportes
-                    del momento. Los aportes pueden estar
-                    asociados a más de una dimensión.
-                    Las tres categorías adicionales se
-                    aplicaron a aportes inicialmente
-                    no clasificados.
-                </p>
-
             </section>
 
             <!-- GRÁFICO DERECHO -->
