@@ -53,8 +53,8 @@ async function initializeCartografiaV2() {
 function cv2Pct(p) {
 
     return p.toLocaleString('es-CO', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
     }) + '%';
 }
 
