@@ -506,7 +506,7 @@ function cv2Echart(section, color) {
 
     if (!buttons.length) return;
 
-    // Recuperar los datos ya calculados
+    // Recuperar los datos calculados
 
     const data = buttons.map(button => {
 
@@ -531,7 +531,7 @@ function cv2Echart(section, color) {
 
     });
 
-    // Orden descendente por porcentaje identificado
+    // Ordenar de mayor a menor porcentaje
 
     data.sort((a, b) => b.yes - a.yes);
 
@@ -542,13 +542,9 @@ function cv2Echart(section, color) {
     container.className = 'cv2-echart';
 
     container.style.height =
-        Math.max(220, data.length * 66 + 65) + 'px';
+        Math.max(150, data.length * 66 + 65) + 'px';
 
     buttons[0].before(container);
-
-    const selectedColor = color;
-
-    // Inicializar ECharts
 
     const chart = echarts.init(
         container,
@@ -565,8 +561,7 @@ function cv2Echart(section, color) {
             animationDuration: 350,
 
             textStyle: {
-                fontFamily:
-                    'system-ui, Arial, sans-serif',
+                fontFamily: 'system-ui, Arial, sans-serif',
                 fontSize: 12,
                 color: '#453D50'
             },
@@ -580,6 +575,7 @@ function cv2Echart(section, color) {
             },
 
             tooltip: {
+
                 trigger: 'axis',
 
                 axisPointer: {
@@ -607,14 +603,14 @@ function cv2Echart(section, color) {
                 }
             },
 
+            // EJE HORIZONTAL
+
             xAxis: {
 
                 type: 'value',
 
                 min: 0,
-
                 max: 100,
-
                 interval: 25,
 
                 axisLabel: {
@@ -642,6 +638,8 @@ function cv2Echart(section, color) {
                     }
                 }
             },
+
+            // EJE VERTICAL
 
             yAxis: {
 
@@ -679,31 +677,11 @@ function cv2Echart(section, color) {
 
                     margin: 10,
 
-                    color: '#453D50',
-
-                    formatter: function(value, index) {
-
-                        const item = data[index];
-
-                        // Mostrar porcentajes pequeños
-                        // junto al nombre de la categoría
-
-                        if (item.yes < 20) {
-
-                            return value + '\n' +
-                                cv2Pct(item.yes);
-                        }
-
-                        if (item.no < 20) {
-
-                            return value + '\n' +
-                                'No: ' + cv2Pct(item.no);
-                        }
-
-                        return value;
-                    }
+                    color: '#453D50'
                 }
             },
+
+            // BARRAS APILADAS
 
             series: [
 
@@ -723,32 +701,33 @@ function cv2Echart(section, color) {
                         value: d.yes,
 
                         itemStyle: {
-                            color: selectedColor,
+                            color: color,
                             opacity: d.selected ? 1 : 0.85
+                        },
+
+                        label: {
+
+                            show: true,
+
+                            position: d.yes < 20
+                                ? 'right'
+                                : 'inside',
+
+                            distance: 5,
+
+                            fontSize: 11,
+
+                            fontWeight: 600,
+
+                            color: d.yes < 20
+                                ? '#55347D'
+                                : color === '#EAC64D'
+                                    ? '#453718'
+                                    : '#FFFFFF',
+
+                            formatter: cv2Pct(d.yes)
                         }
-                    })),
-
-                    label: {
-
-                        show: true,
-
-                        position: 'inside',
-
-                        fontSize: 11,
-
-                        fontWeight: 600,
-
-                        color: color === '#EAC64D'
-                            ? '#453718'
-                            : '#FFFFFF',
-
-                        formatter: function(p) {
-
-                            return p.value >= 20
-                                ? cv2Pct(p.value)
-                                : '';
-                        }
-                    }
+                    }))
                 },
 
                 // PORCENTAJE NO IDENTIFICADO
@@ -766,30 +745,32 @@ function cv2Echart(section, color) {
                         color: '#E4E1E8'
                     },
 
-                    data: data.map(d => d.no),
+                    data: data.map(d => ({
 
-                    label: {
+                        value: d.no,
 
-                        show: true,
+                        label: {
 
-                        position: 'inside',
+                            show: true,
 
-                        fontSize: 11,
+                            position: d.no < 20
+                                ? 'left'
+                                : 'inside',
 
-                        color: '#453D50',
+                            distance: 5,
 
-                        formatter: function(p) {
+                            fontSize: 11,
 
-                            return p.value >= 20
-                                ? cv2Pct(p.value)
-                                : '';
+                            color: '#453D50',
+
+                            formatter: cv2Pct(d.no)
                         }
-                    }
+                    }))
                 }
             ]
         });
 
-        // Selección de dimensiones y subdimensiones
+        // Seleccionar dimensión o subdimensión
 
         chart.on('click', function(params) {
 
@@ -803,8 +784,7 @@ function cv2Echart(section, color) {
             }
         });
 
-        // Ocultar las barras anteriores
-        // únicamente cuando ECharts funcione
+        // Ocultar gráficos anteriores
 
         buttons.forEach(button => {
 
@@ -818,7 +798,7 @@ function cv2Echart(section, color) {
             axis.style.display = 'none';
         }
 
-        // Adaptación al ancho disponible
+        // Adaptar al tamaño de pantalla
 
         const observer = new ResizeObserver(() => {
 
