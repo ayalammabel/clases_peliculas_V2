@@ -201,7 +201,12 @@ function renderCartografiaV2() {
         Math.max(0, quotes.length - 1)
     );
 
-    const quote = quotes[cv2Quote];
+    const quotesPerPage = 3;
+
+    const visibleQuotes = quotes.slice(
+        cv2Quote,
+        cv2Quote + quotesPerPage
+    );
 
     // Leyenda
 
