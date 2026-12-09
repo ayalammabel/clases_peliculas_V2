@@ -240,6 +240,10 @@ function renderCartografiaV2() {
                 ${moment.key}
             </p>
 
+            <p>
+                ${escapeHTML(moment.intro)}
+            </p>
+
             <h2>Resultados por momento</h2>
 
         </header>
