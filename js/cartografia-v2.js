@@ -352,7 +352,13 @@ function renderCartografiaV2() {
                         )
                     ).join('') +
 
-                    axis
+                    axis + `
+                        <p class="cv2-note">
+                            El porcentaje se calcula dividiendo el número de
+                            aportes asociados a cada subdimensión entre el
+                            total de aportes de la dimensión seleccionada.
+                        </p>
+                    `
 
                     : '<p class="cv2-note">Consulta los testimonios asociados.</p>'
 
