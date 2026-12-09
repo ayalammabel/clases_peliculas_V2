@@ -341,57 +341,69 @@ function renderCartografiaV2() {
                         : ''
                     }
 
-                    ${quote
-
+                    ${visibleQuotes.length
+                    
                         ? `
-
-                            <blockquote class="story-testimonio-quote">
-
-                                <p class="story-testimonio-texto">
-                                    “${escapeHTML(quote.texto)}”
-                                </p>
-
-                                <footer class="story-testimonio-id">
-                                    Docente ${quote.docente}
-                                    · Aporte ${quote.id}
-                                </footer>
-
-                            </blockquote>
-
+                    
+                            <div class="cv2-quotes-grid">
+                    
+                                ${visibleQuotes.map(item => `
+                    
+                                    <blockquote class="cv2-quote-card">
+                    
+                                        <span
+                                            class="cv2-quote-mark"
+                                            aria-hidden="true"
+                                        >“</span>
+                    
+                                        <p>
+                                            ${escapeHTML(item.texto)}
+                                        </p>
+                    
+                                    </blockquote>
+                    
+                                `).join('')}
+                    
+                            </div>
+                    
                             <div class="story-testimonio-controls">
-
+                    
                                 <button
                                     class="story-testimonio-prev"
                                     type="button"
-                                    ${cv2Quote === 0
-                                        ? 'disabled'
-                                        : ''}
+                                    aria-label="Testimonios anteriores"
+                                    ${cv2Quote === 0 ? 'disabled' : ''}
                                 >
                                     ←
                                 </button>
-
+                    
                                 <span class="story-testimonio-counter">
-                                    ${cv2Quote + 1} de ${quotes.length}
+                    
+                                    ${cv2Quote + 1}–${Math.min(
+                                        cv2Quote + quotesPerPage,
+                                        quotes.length
+                                    )} de ${quotes.length}
+                    
                                 </span>
-
+                    
                                 <button
                                     class="story-testimonio-next"
                                     type="button"
-                                    ${cv2Quote === quotes.length - 1
+                                    aria-label="Testimonios siguientes"
+                                    ${cv2Quote + quotesPerPage >= quotes.length
                                         ? 'disabled'
                                         : ''}
                                 >
                                     →
                                 </button>
-
+                    
                             </div>
-
+                    
                         `
-
+                    
                         : '<p>No hay testimonios asociados.</p>'
-
+                    
                     }
-
                 </div>
 
             </section>
