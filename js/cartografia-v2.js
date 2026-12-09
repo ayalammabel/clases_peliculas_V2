@@ -683,7 +683,25 @@ function cv2Echart(section, color) {
 
                 inverse: true,
 
-                data: data.map(d => d.name),
+                data: data.map(d => ({
+                    value: d.name,
+                
+                    textStyle: {
+                        fontWeight: d.selected ? 700 : 400,
+                
+                        color: d.selected
+                            ? (color === '#EAC64D' ? '#856514' : '#55347D')
+                            : '#453D50',
+                
+                        backgroundColor: d.selected
+                            ? (color === '#EAC64D' ? '#FFF5D6' : '#F0E8F6')
+                            : 'transparent',
+                
+                        borderRadius: 4,
+                
+                        padding: d.selected ? [4, 6] : 0
+                    }
+                })),
 
                 axisTick: {
                     show: false
