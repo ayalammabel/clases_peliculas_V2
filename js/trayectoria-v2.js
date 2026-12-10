@@ -659,7 +659,7 @@
 
             <section class="tv2-test">
 
-                <h3>Testimonios de docentes</h3>
+                <h3>Testimonios de '+(esMediadores?'mediadores':'docentes')+'</h3>
 
                 <p>
                     ${esc(title + (subtitle ? ' · ' + subtitle : ''))}
