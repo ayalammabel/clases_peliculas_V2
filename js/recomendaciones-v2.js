@@ -751,66 +751,91 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function resizeAndDraw() {
 
-        if (root.clientWidth === 0) return;
-
-        if (!window.echarts) {
-
-            console.error('ECharts no está disponible.');
-
-            return;
-
+        if (!window.echarts) return;
+        const panel = document.getElementById(
+            'instrumento-recomendaciones');
+    
+        if (!panel || panel.hidden) return;
+        const dimEl = document.getElementById(
+            'rv2-dim-chart'
+        );
+    
+        const subEl = document.getElementById(
+            'rv2-subdim-chart'
+        );
+    
+        if (!dimEl || !subEl) return;
+        if (dimEl.clientWidth === 0) return;
+        if (dimensionChart) {
+            dimensionChart.dispose();
+            dimensionChart = null;
         }
-
+    
+        if (subdimensionChart) {
+            subdimensionChart.dispose();
+            subdimensionChart = null;
+        }
+    
         drawDimensions();
-
+    
         drawSubdimensions();
-
+    
         renderTestimonies();
-
+    
     }
 
     render();
 
-    const observer = new ResizeObserver(() => {
-
-        if (root.clientWidth > 0) {
-
-            if (!dimensionChart) {
-
-                resizeAndDraw();
-
-            } else {
-
-                dimensionChart.resize();
-
-                subdimensionChart?.resize();
-
-            }
-
-        }
-
-    });
-
-    observer.observe(root);
-
+    const btnRecomendaciones = document.getElementById(
+        'btn-recomendaciones'
+    );
+    
+    if (btnRecomendaciones) {
+    
+        btnRecomendaciones.addEventListener('click', () => {
+    
+            requestAnimationFrame(() => {
+    
+                requestAnimationFrame(() => {
+    
+                    resizeAndDraw();
+    
+                });
+    
+            });
+    
+            setTimeout(() => {
+    
+                if (!dimensionChart || !subdimensionChart) {
+                    resizeAndDraw();
+                }
+    
+            }, 250);
+    
+        });
+    
+    }
+    
     window.addEventListener('resize', () => {
-
-        if (root.clientWidth > 0) {
-
-            if (!dimensionChart) {
-
-                resizeAndDraw();
-
-            } else {
-
-                dimensionChart.resize();
-
-                subdimensionChart?.resize();
-
-            }
-
+    
+        const panel = document.getElementById(
+            'instrumento-recomendaciones'
+        );
+    
+        if (!panel || panel.hidden) return;
+    
+        if (dimensionChart) {
+    
+            dimensionChart.resize();
+    
+            subdimensionChart?.resize();
+    
+        } else {
+    
+            resizeAndDraw();
+    
         }
-
+    
     });
-
-});
+    
+    });
