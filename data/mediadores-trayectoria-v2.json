@@ -1,0 +1,2675 @@
+{
+  "dimensiones": [
+    {
+      "id": "D01",
+      "nombre": "Apropiación y conocimientos",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D02",
+      "nombre": "Actitudes frente al cine y lo cinematográfico",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D03",
+      "nombre": "Emociones y experiencias",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D04",
+      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D05",
+      "nombre": "Aportes a la vida social y cultural",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D06",
+      "nombre": "Otras",
+      "tipo": "complementaria",
+      "titulo_detalle": "Categorías complementarias"
+    }
+  ],
+  "subdimensiones": [
+    {
+      "id": "S01",
+      "dimension": "D01",
+      "nombre": "Conocimiento"
+    },
+    {
+      "id": "S02",
+      "dimension": "D01",
+      "nombre": "Lenguaje audiovisual"
+    },
+    {
+      "id": "S03",
+      "dimension": "D01",
+      "nombre": "Interpretación y lectura crítica"
+    },
+    {
+      "id": "S04",
+      "dimension": "D02",
+      "nombre": "Valoración e interés"
+    },
+    {
+      "id": "S05",
+      "dimension": "D02",
+      "nombre": "Disposición a participar y compartir"
+    },
+    {
+      "id": "S06",
+      "dimension": "D02",
+      "nombre": "Apertura a la reflexión social"
+    },
+    {
+      "id": "S07",
+      "dimension": "D03",
+      "nombre": "Reacciones emocionales"
+    },
+    {
+      "id": "S08",
+      "dimension": "D03",
+      "nombre": "Experiencia de participación"
+    },
+    {
+      "id": "S09",
+      "dimension": "D03",
+      "nombre": "Identificación y significado personal"
+    },
+    {
+      "id": "S10",
+      "dimension": "D04",
+      "nombre": "Consumo y uso de espacios"
+    },
+    {
+      "id": "S11",
+      "dimension": "D04",
+      "nombre": "Trayectoria de vinculación"
+    },
+    {
+      "id": "S12",
+      "dimension": "D04",
+      "nombre": "Búsqueda y exploración de contenidos"
+    },
+    {
+      "id": "S13",
+      "dimension": "D04",
+      "nombre": "Intercambio y participación alrededor del cine"
+    },
+    {
+      "id": "S14",
+      "dimension": "D05",
+      "nombre": "Comprensión y reconocimiento de otras realidades"
+    },
+    {
+      "id": "S15",
+      "dimension": "D05",
+      "nombre": "Diálogo y convivencia"
+    },
+    {
+      "id": "S16",
+      "dimension": "D05",
+      "nombre": "Creatividad e inspiración"
+    },
+    {
+      "id": "S17",
+      "dimension": "D05",
+      "nombre": "Participación cultural"
+    },
+    {
+      "id": "S18",
+      "dimension": "D06",
+      "nombre": "Condiciones de participación"
+    },
+    {
+      "id": "S19",
+      "dimension": "D06",
+      "nombre": "Apropiación pedagógica"
+    },
+    {
+      "id": "S20",
+      "dimension": "D06",
+      "nombre": "Acompañamiento y continuidad"
+    }
+  ],
+  "componentes": [
+    "Punto de partida",
+    "Descubrimientos",
+    "Lo que moviliza",
+    "Lo que transforma",
+    "Lo que permanece",
+    "Mantener",
+    "Transformar",
+    "Explorar"
+  ],
+  "aportes": [
+    {
+      "id": 1,
+      "grupo": "G01",
+      "componente": "Punto de partida",
+      "texto": "Una mediación/es que partieron desde experiencias previas, expectativas, imaginarios culturales; que se ven reflejados en el proceso. Otra como primera experiencia.",
+      "dimensiones": [
+        "D04"
+      ],
+      "subdimensiones": [
+        "S11"
+      ]
+    },
+    {
+      "id": 2,
+      "grupo": "G02",
+      "componente": "Punto de partida",
+      "texto": "En los cineclubes en los que pude participar: visión de roles, debates. 22. Nula, yo hago mediación en literatura. 23. A través de la democratización del cine. 21. En red, grabándolo y archivándolo.",
+      "dimensiones": [
+        "D04",
+        "D05"
+      ],
+      "subdimensiones": [
+        "S11",
+        "S13",
+        "S17"
+      ]
+    },
+    {
+      "id": 3,
+      "grupo": "G01",
+      "componente": "Descubrimientos",
+      "texto": "Tanto la manera de abordar con los públicos, la accesibilidad al mismo, herramientas particularmente pedagógicas — esta línea de cine.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "id": 4,
+      "grupo": "G02",
+      "componente": "Descubrimientos",
+      "texto": "Que no hay una mirada crítica desde que aprendemos o empezamos a verlo. 28. Tener paciencia y me di cuenta de que yo adolescente sí tenía interés por el cine colombiano, y es positivo para ellos. 22. Reafirmar que la lengua como metodología de aprendizaje. 23. Nueva forma de pedagogía.",
+      "dimensiones": [
+        "D01",
+        "D02",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S03",
+        "S04",
+        "S19"
+      ]
+    },
+    {
+      "id": 5,
+      "grupo": "G01",
+      "componente": "Lo que moviliza",
+      "texto": "SATISFACCIÓN → INTERACCIÓN con ellos. Acumulación a dichos públicos. Agradecimiento por un nuevo espacio. Importancia, accesibilidad. Accesibilidad a la cultura dentro de algo que sea la cultura en general/abierto.",
+      "dimensiones": [
+        "D03",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S07",
+        "S08",
+        "S18"
+      ]
+    },
+    {
+      "id": 6,
+      "grupo": "G02",
+      "componente": "Lo que moviliza",
+      "texto": "¿Existe el mediador? La creación del dispositivo. 28. ¿De qué otras formas se puede llegar a los diferentes públicos? 22. ¿Cuál es la posición en el cine? 21. El cine sí se puede hacer. 22. Ciudadano cultural. 28. Identidad cultural.",
+      "dimensiones": [
+        "D03",
+        "D05",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S09",
+        "S16",
+        "S17",
+        "S19"
+      ]
+    },
+    {
+      "id": 7,
+      "grupo": "G01",
+      "componente": "Lo que transforma",
+      "texto": "Entender la relación que tiene el audiovisual/cine con otros. Interacción con el público y el contexto con los demás. → Reactivo, creativo y reflexivo. Adaptarse a ese contexto de los estudiantes.",
+      "dimensiones": [
+        "D03",
+        "D05",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S08",
+        "S14",
+        "S19"
+      ]
+    },
+    {
+      "id": 8,
+      "grupo": "G02",
+      "componente": "Lo que transforma",
+      "texto": "He aumentado mi biblioteca de películas colombianas y del [ilegible] con mayor grado. Ha mejorado mi caja de dispositivos. 22. Entender cómo todas las cosas se conectan. 28. Aprender sobre otras aristas del cine y cómo ayudan a la cultura ciudadana. 23. A entender que el cine no solo tiene como función su realización sino su distribución.",
+      "dimensiones": [
+        "D01",
+        "D04",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S01",
+        "S12",
+        "S19"
+      ]
+    },
+    {
+      "id": 9,
+      "grupo": "G02",
+      "componente": "Lo que permanece",
+      "texto": "Tomarse la vida como un juego. 22. Es muy lindo cuando las energías se conectan. 28. La paciencia es una gran virtud.",
+      "dimensiones": [
+        "D03"
+      ],
+      "subdimensiones": [
+        "S08",
+        "S09"
+      ]
+    },
+    {
+      "id": 10,
+      "grupo": "G01",
+      "componente": "Mantener",
+      "texto": "La visión que la mediación es un trabajo importante para la formación de públicos y en el sector cultural.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S20"
+      ]
+    },
+    {
+      "id": 11,
+      "grupo": "G02",
+      "componente": "Mantener",
+      "texto": "El proyecto. Mantener la dinámica lúdica. Mantener la libertad de expresión. Los espacios. Nota adicional al final de la página: pensar la mediación como un trabajo muy importante dentro de lo audiovisual → reconocimiento.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": 12,
+      "grupo": "G01",
+      "componente": "Transformar",
+      "texto": "Ver las preguntas de los contenidos frente a puntuales. Explorar el acompañamiento.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": 13,
+      "grupo": "G02",
+      "componente": "Transformar",
+      "texto": "El catálogo de películas. Más presupuesto en equipos de mediación.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18"
+      ]
+    },
+    {
+      "id": 14,
+      "grupo": "G01",
+      "componente": "Explorar",
+      "texto": "Cine comunitario y más cercano a la forma y la experiencia. Acompañamiento + recursos para los colegios.",
+      "dimensiones": [
+        "D04",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S12",
+        "S18",
+        "S20"
+      ]
+    },
+    {
+      "id": 15,
+      "grupo": "G02",
+      "componente": "Explorar",
+      "texto": "Otras temáticas/formatos. Dispositivos. Las pelis de los chicos.",
+      "dimensiones": [
+        "D04",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S12",
+        "S19"
+      ]
+    }
+  ],
+  "resultados_dimensiones": [
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 1,
+      "total_transcripciones": 1,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0
+    }
+  ],
+  "resultados_subdimensiones": [
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Punto de partida",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Descubrimientos",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Lo que moviliza",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que transforma",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 1,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 1,
+      "total_transcripciones": 1,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 1,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Lo que permanece",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 0,
+      "total_transcripciones": 1,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Mantener",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Transformar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S01",
+      "subdimension": "Conocimiento",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S02",
+      "subdimension": "Lenguaje audiovisual",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D01",
+      "dimension": "Apropiación y conocimientos",
+      "id_subdimension": "S03",
+      "subdimension": "Interpretación y lectura crítica",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S04",
+      "subdimension": "Valoración e interés",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S05",
+      "subdimension": "Disposición a participar y compartir",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D02",
+      "dimension": "Actitudes frente al cine y lo cinematográfico",
+      "id_subdimension": "S06",
+      "subdimension": "Apertura a la reflexión social",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S07",
+      "subdimension": "Reacciones emocionales",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S08",
+      "subdimension": "Experiencia de participación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D03",
+      "dimension": "Emociones y experiencias",
+      "id_subdimension": "S09",
+      "subdimension": "Identificación y significado personal",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S10",
+      "subdimension": "Consumo y uso de espacios",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S11",
+      "subdimension": "Trayectoria de vinculación",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S12",
+      "subdimension": "Búsqueda y exploración de contenidos",
+      "frecuencia": 2,
+      "total_transcripciones": 2,
+      "porcentaje": 100.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 100.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D04",
+      "dimension": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "id_subdimension": "S13",
+      "subdimension": "Intercambio y participación alrededor del cine",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S14",
+      "subdimension": "Comprensión y reconocimiento de otras realidades",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S15",
+      "subdimension": "Diálogo y convivencia",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S16",
+      "subdimension": "Creatividad e inspiración",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D05",
+      "dimension": "Aportes a la vida social y cultural",
+      "id_subdimension": "S17",
+      "subdimension": "Participación cultural",
+      "frecuencia": 0,
+      "total_transcripciones": 2,
+      "porcentaje": 0.0,
+      "total_aportes_dimension": 0,
+      "porcentaje_dentro_dimension": 0.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S18",
+      "subdimension": "Condiciones de participación",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S19",
+      "subdimension": "Apropiación pedagógica",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    },
+    {
+      "componente": "Explorar",
+      "id_dimension": "D06",
+      "dimension": "Otras",
+      "id_subdimension": "S20",
+      "subdimension": "Acompañamiento y continuidad",
+      "frecuencia": 1,
+      "total_transcripciones": 2,
+      "porcentaje": 50.0,
+      "total_aportes_dimension": 2,
+      "porcentaje_dentro_dimension": 50.0
+    }
+  ]
+}
