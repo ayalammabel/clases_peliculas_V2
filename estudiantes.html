@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        Clases de Película | Estudiantes
+    </title>
+
+    <!-- ESTILOS GENERALES -->
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- ESTILOS DE VISUALIZACIÓN -->
+
+    <link rel="stylesheet" href="css/recomendaciones-v2.css">
+
+    <link rel="stylesheet" href="css/estudiantes-v2.css">
+
+    <style>
+
+        .instrumentos-nav {
+            display: flex;
+            gap: 12px;
+            margin: 28px 0;
+            flex-wrap: wrap;
+        }
+
+        .instrumento-btn {
+            padding: 12px 24px;
+            border: 1px solid #dcd4e5;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #503477;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .instrumento-btn:hover {
+            background: #f1edf5;
+        }
+
+        .instrumento-btn.is-active {
+            background: #503477;
+            color: #ffffff;
+            border-color: #503477;
+        }
+
+        .instrumento-btn:focus-visible {
+            outline: 2px solid #76549a;
+            outline-offset: 3px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+
+            .instrumentos-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .instrumento-btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <div class="brand">
+
+                <span
+                    class="brand-mark"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="brand-name">
+                    Clases de Película
+                </span>
+
+            </div>
+
+            <nav
+                class="main-nav"
+                aria-label="Navegación principal"
+            >
+
+                <a
+                    href="index.html"
+                    class="nav-link"
+                    style="text-decoration:none;"
+                >
+                    Docentes
+                </a>
+
+                <a
+                    href="mediadores.html"
+                    class="nav-link"
+                    style="text-decoration:none;"
+                >
+                    Mediadores
+                </a>
+
+                <a
+                    href="estudiantes.html"
+                    class="nav-link active"
+                    aria-current="page"
+                    style="text-decoration:none;"
+                >
+                    Estudiantes
+                </a>
+
+            </nav>
+
+            <span class="cv2-draft">
+                Borrador de análisis · V2
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="app-main">
+
+        <section
+            id="view-estudiantes"
+            class="app-view active"
+        >
+
+            <div class="content-container">
+
+                <!-- ENCABEZADO DE ESTUDIANTES -->
+
+                <div class="page-heading docentes-heading">
+
+                    <p class="section-label">
+                        Estudiantes
+                    </p>
+
+                    <h1 id="instrumento-titulo">
+                        Recuerdos de la experiencia
+                    </h1>
+
+                    <p id="instrumento-descripcion">
+                        Exploración de los aprendizajes, emociones
+                        y experiencias que permanecen en la
+                        memoria de los estudiantes.
+                    </p>
+
+                </div>
+
+
+                <!-- SELECTOR DE INSTRUMENTOS -->
+
+                <nav
+                    class="instrumentos-nav"
+                    aria-label="Instrumentos de estudiantes"
+                >
+
+                    <button
+                        type="button"
+                        id="btn-recuerdos"
+                        class="instrumento-btn is-active"
+                        data-estudiantes-instrumento="recuerdos"
+                        aria-pressed="true"
+                    >
+                        Recuerdos de la experiencia
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-reflexiones"
+                        class="instrumento-btn"
+                        data-estudiantes-instrumento="reflexiones"
+                        aria-pressed="false"
+                    >
+                        Nuevas miradas y reflexiones
+                    </button>
+
+                </nav>
+
+
+                <!-- CONTENEDOR DINÁMICO DE RESULTADOS -->
+
+                <section
+                    id="estudiantes-v2"
+                    aria-label="Resultados del análisis de estudiantes"
+                >
+
+                    <p class="rv2-empty">
+                        Cargando resultados...
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ARCHIVO JAVASCRIPT -->
+
+    <script
+        src="js/estudiantes-v2.js"
+        defer
+    ></script>
+
+</body>
+
+</html>
