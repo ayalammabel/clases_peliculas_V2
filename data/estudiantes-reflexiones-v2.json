@@ -1,0 +1,572 @@
+{
+  "actor": "Estudiantes",
+  "instrumento": "Nuevas miradas y reflexiones",
+  "pregunta": "28. ¿Esta experiencia le hizo pensar de manera diferente sobre alguna realidad o experiencia distinta a la suya? ¿Qué?",
+  "indicadores": {
+    "estudiantes": 48,
+    "aportes": 21,
+    "respuestas_excluidas": 27,
+    "dimensiones": 6,
+    "subdimensiones": 20
+  },
+  "metodologia": {
+    "unidad_analisis": "Respuesta individual del estudiante",
+    "base_general": 48,
+    "base_dimensiones": 21,
+    "criterio_inclusion": "Respuestas que permiten identificar una reflexión, realidad o experiencia específica asociada con las dimensiones de la investigación.",
+    "criterio_exclusion": "Respuestas negativas, ambiguas, afirmativas sin contenido temático específico o con información insuficiente para su clasificación.",
+    "calculo_dimensiones": "Número de respuestas únicas asociadas a cada dimensión dividido entre el total de respuestas con contenido temático identificado.",
+    "calculo_subdimensiones": "Número de respuestas únicas asociadas a cada subdimensión dividido entre el total de respuestas de la dimensión correspondiente.",
+    "clasificacion_multiple": true,
+    "nota": "La exclusión del análisis temático no implica ausencia de aportes del programa. Una respuesta puede estar asociada a varias dimensiones y subdimensiones."
+  },
+  "tipos_respuesta": [
+    {
+      "id": "T01",
+      "nombre": "Reflexión con contenido temático identificado",
+      "frecuencia": 21,
+      "porcentaje": 43.75
+    },
+    {
+      "id": "T02",
+      "nombre": "Respuesta afirmativa sin tema específico",
+      "frecuencia": 8,
+      "porcentaje": 16.67
+    },
+    {
+      "id": "T03",
+      "nombre": "Respuesta negativa",
+      "frecuencia": 7,
+      "porcentaje": 14.58
+    },
+    {
+      "id": "T04",
+      "nombre": "Respuesta parcial o ambigua",
+      "frecuencia": 4,
+      "porcentaje": 8.33
+    },
+    {
+      "id": "T05",
+      "nombre": "Información insuficiente",
+      "frecuencia": 8,
+      "porcentaje": 16.67
+    }
+  ],
+  "dimensiones": [
+    {
+      "id": "D01",
+      "nombre": "Apropiación y conocimientos",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D02",
+      "nombre": "Actitudes frente al cine y lo cinematográfico",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D03",
+      "nombre": "Emociones y experiencias",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D04",
+      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D05",
+      "nombre": "Aportes a la vida social y cultural",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D06",
+      "nombre": "Otras",
+      "tipo": "complementaria",
+      "titulo_detalle": "Categorías complementarias"
+    }
+  ],
+  "subdimensiones": [
+    {
+      "id": "S01",
+      "dimension": "D01",
+      "nombre": "Conocimiento"
+    },
+    {
+      "id": "S02",
+      "dimension": "D01",
+      "nombre": "Lenguaje audiovisual"
+    },
+    {
+      "id": "S03",
+      "dimension": "D01",
+      "nombre": "Interpretación y lectura crítica"
+    },
+    {
+      "id": "S04",
+      "dimension": "D02",
+      "nombre": "Valoración e interés"
+    },
+    {
+      "id": "S05",
+      "dimension": "D02",
+      "nombre": "Disposición a participar y compartir"
+    },
+    {
+      "id": "S06",
+      "dimension": "D02",
+      "nombre": "Apertura a la reflexión social"
+    },
+    {
+      "id": "S07",
+      "dimension": "D03",
+      "nombre": "Reacciones emocionales"
+    },
+    {
+      "id": "S08",
+      "dimension": "D03",
+      "nombre": "Experiencia de participación"
+    },
+    {
+      "id": "S09",
+      "dimension": "D03",
+      "nombre": "Identificación y significado personal"
+    },
+    {
+      "id": "S10",
+      "dimension": "D04",
+      "nombre": "Consumo y uso de espacios"
+    },
+    {
+      "id": "S11",
+      "dimension": "D04",
+      "nombre": "Trayectoria de vinculación"
+    },
+    {
+      "id": "S12",
+      "dimension": "D04",
+      "nombre": "Búsqueda y exploración de contenidos"
+    },
+    {
+      "id": "S13",
+      "dimension": "D04",
+      "nombre": "Intercambio y participación alrededor del cine"
+    },
+    {
+      "id": "S14",
+      "dimension": "D05",
+      "nombre": "Comprensión y reconocimiento de otras realidades"
+    },
+    {
+      "id": "S15",
+      "dimension": "D05",
+      "nombre": "Diálogo y convivencia"
+    },
+    {
+      "id": "S16",
+      "dimension": "D05",
+      "nombre": "Creatividad e inspiración"
+    },
+    {
+      "id": "S17",
+      "dimension": "D05",
+      "nombre": "Participación cultural"
+    },
+    {
+      "id": "S18",
+      "dimension": "D06",
+      "nombre": "Condiciones de participación"
+    },
+    {
+      "id": "S19",
+      "dimension": "D06",
+      "nombre": "Apropiación pedagógica"
+    },
+    {
+      "id": "S20",
+      "dimension": "D06",
+      "nombre": "Acompañamiento y continuidad"
+    }
+  ],
+  "transcripciones": [
+    {
+      "id_transcripcion": 1,
+      "transcripcion": "No se",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 2,
+      "transcripcion": "Más o menos",
+      "incluida": false,
+      "tipo_respuesta": "T04"
+    },
+    {
+      "id_transcripcion": 4,
+      "transcripcion": "Si. Los diferentes estilos de vida de las personas con respecto a mi vida.",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 5,
+      "transcripcion": "No recuerdo",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 6,
+      "transcripcion": "SI",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 7,
+      "transcripcion": "Me recordó todas las dificultades que viven los jóvenes aquí en Colombia, las películas que he visto encarnan experiencias muy reales que me hacen reflexionar sobre el poco interés que le temos a estos temas y al cine Colombiano en general",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 8,
+      "transcripcion": "Si, de las personas que les afecta el conflicto armado y deben desplazarse de sus lugares de origen y sufrir depreció y muchas cosas",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 9,
+      "transcripcion": "Si, como actuamos en base a lo que hemos vivido y lo valiente y conciente que es oponerte a solo ser alguien que vive y piensa única y exclusivamente como lo criaron",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 10,
+      "transcripcion": "No",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 12,
+      "transcripcion": ".",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 13,
+      "transcripcion": "Si",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 14,
+      "transcripcion": "la vida de muchas personas",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 15,
+      "transcripcion": "si, sobre el privilegio que tenemos respecto a otros niños de nuestra misma edad en diferentes departamentos del país",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 16,
+      "transcripcion": "Si, me hizo pensar de una manera distinta, el como vivían la personas le pelicula y como tenían que guerrear su día a día",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 18,
+      "transcripcion": "pues casi no",
+      "incluida": false,
+      "tipo_respuesta": "T04"
+    },
+    {
+      "id_transcripcion": 19,
+      "transcripcion": "No",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 20,
+      "transcripcion": "Si",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 21,
+      "transcripcion": "Tal vez",
+      "incluida": false,
+      "tipo_respuesta": "T04"
+    },
+    {
+      "id_transcripcion": 23,
+      "transcripcion": "Si, en estas clases se abordaban temas que hacian que te replantearas el como tratabas a los demas y refuerza la empatia.💗",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 24,
+      "transcripcion": "Los tema que abordan las películas que muestran una realidad cruel que puede estar pasando en el país actualmente",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 25,
+      "transcripcion": "No",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 26,
+      "transcripcion": "Que no dejamos de ser niños",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 27,
+      "transcripcion": "No, sin embargo, siento que sí pueden tener una gran influencia en despertar la empatía en los demás. Pero, por mi parte, ya eran temas y realidades de los que era consciente.",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 28,
+      "transcripcion": "si, sobre aspectos como la riqueza, el clasismo el racismo y lo q se vive a diario en varias partes de nuestro pais",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 29,
+      "transcripcion": "La situación de otros personas",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 30,
+      "transcripcion": "Aura",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 31,
+      "transcripcion": "Casi todas las películas me hicieron ampliar mi visión sobre el país, ya que, aunque ya era consciente de que ciertos grupos de personas vivían en condiciones precarias, no había podido simpatizar 100% con ellas, debido a que es algo que se tiende a ignorar por la sociedad, no obstante, despues de ver las películas logre sentir esa incomodidad marginal que las tendencias actuales buscan disipar, logre entender desde la mirada ajena realidades que pensé no llegar a conocer, las películas son muy transparentes en cuanto a lo que conforma la cultura colombiana, nos acostumbramos tanto a la comedia, que olvidamos que la corrupción, el narcotrafico, la trata de personas, etc.. También son entes que habitan entre nosotros y han sido (Desafortunadamente) parte de la historia que construye la identidad de nuestro país.",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 32,
+      "transcripcion": "No",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 33,
+      "transcripcion": "No",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 34,
+      "transcripcion": "No",
+      "incluida": false,
+      "tipo_respuesta": "T03"
+    },
+    {
+      "id_transcripcion": 36,
+      "transcripcion": "Nosé",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 37,
+      "transcripcion": "Un poco, sobre como vivo",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 38,
+      "transcripcion": "Nada",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 39,
+      "transcripcion": "Si porque nosotros la realidad de distinto puntos de Colombia",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 40,
+      "transcripcion": "Si, la forma en la que veo mi vida",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 41,
+      "transcripcion": "Nada",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 42,
+      "transcripcion": "No me acuerdo",
+      "incluida": false,
+      "tipo_respuesta": "T05"
+    },
+    {
+      "id_transcripcion": 43,
+      "transcripcion": "Si, con las películas cambien un poco de cómo ver las cosas",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 44,
+      "transcripcion": "si",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 45,
+      "transcripcion": "si nos enseña a valorar mas",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 46,
+      "transcripcion": "Un poco me hizo reflexionar sobre mi vida",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 47,
+      "transcripcion": "si",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 48,
+      "transcripcion": "Me mostró lo duro y crudo que es la vida de guerrilla",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 50,
+      "transcripcion": "No mucho",
+      "incluida": false,
+      "tipo_respuesta": "T04"
+    },
+    {
+      "id_transcripcion": 52,
+      "transcripcion": "Si, me parece que las películas te dejan una reflexión",
+      "incluida": false,
+      "tipo_respuesta": "T02"
+    },
+    {
+      "id_transcripcion": 53,
+      "transcripcion": "Si ent odo lo que puedo llegar a ser desagradecida",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 55,
+      "transcripcion": "Que en nuestro país es muy violento",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    },
+    {
+      "id_transcripcion": 57,
+      "transcripcion": "Los reclusorios",
+      "incluida": true,
+      "tipo_respuesta": "T01"
+    }
+  ],
+  "clasificaciones": [
+    {"id_transcripcion": 4, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 7, "id_dimension": "D02", "id_subdimension": "S06"},
+    {"id_transcripcion": 7, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 8, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 9, "id_dimension": "D02", "id_subdimension": "S06"},
+    {"id_transcripcion": 14, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 15, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 16, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 23, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 23, "id_dimension": "D05", "id_subdimension": "S15"},
+    {"id_transcripcion": 24, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 26, "id_dimension": "D03", "id_subdimension": "S09"},
+    {"id_transcripcion": 28, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 29, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 31, "id_dimension": "D02", "id_subdimension": "S06"},
+    {"id_transcripcion": 31, "id_dimension": "D03", "id_subdimension": "S07"},
+    {"id_transcripcion": 31, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 37, "id_dimension": "D03", "id_subdimension": "S09"},
+    {"id_transcripcion": 39, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 40, "id_dimension": "D03", "id_subdimension": "S09"},
+    {"id_transcripcion": 46, "id_dimension": "D03", "id_subdimension": "S09"},
+    {"id_transcripcion": 48, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 53, "id_dimension": "D03", "id_subdimension": "S09"},
+    {"id_transcripcion": 55, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 57, "id_dimension": "D05", "id_subdimension": "S14"}
+  ],
+  "resultados_dimensiones": [
+    {
+      "id_dimension": "D01",
+      "frecuencia": 0,
+      "total_transcripciones": 21,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D02",
+      "frecuencia": 3,
+      "total_transcripciones": 21,
+      "porcentaje": 14.29
+    },
+    {
+      "id_dimension": "D03",
+      "frecuencia": 6,
+      "total_transcripciones": 21,
+      "porcentaje": 28.57
+    },
+    {
+      "id_dimension": "D04",
+      "frecuencia": 0,
+      "total_transcripciones": 21,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D05",
+      "frecuencia": 15,
+      "total_transcripciones": 21,
+      "porcentaje": 71.43
+    },
+    {
+      "id_dimension": "D06",
+      "frecuencia": 0,
+      "total_transcripciones": 21,
+      "porcentaje": 0
+    }
+  ],
+  "resultados_subdimensiones": [
+    {"id_dimension": "D01", "id_subdimension": "S01", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D01", "id_subdimension": "S02", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D01", "id_subdimension": "S03", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D02", "id_subdimension": "S04", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
+    {"id_dimension": "D02", "id_subdimension": "S05", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
+    {"id_dimension": "D02", "id_subdimension": "S06", "frecuencia": 3, "total_dimension": 3, "porcentaje": 100},
+    {"id_dimension": "D03", "id_subdimension": "S07", "frecuencia": 1, "total_dimension": 6, "porcentaje": 16.67},
+    {"id_dimension": "D03", "id_subdimension": "S08", "frecuencia": 0, "total_dimension": 6, "porcentaje": 0},
+    {"id_dimension": "D03", "id_subdimension": "S09", "frecuencia": 5, "total_dimension": 6, "porcentaje": 83.33},
+    {"id_dimension": "D04", "id_subdimension": "S10", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D04", "id_subdimension": "S11", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D04", "id_subdimension": "S12", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D04", "id_subdimension": "S13", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D05", "id_subdimension": "S14", "frecuencia": 15, "total_dimension": 15, "porcentaje": 100},
+    {"id_dimension": "D05", "id_subdimension": "S15", "frecuencia": 1, "total_dimension": 15, "porcentaje": 6.67},
+    {"id_dimension": "D05", "id_subdimension": "S16", "frecuencia": 0, "total_dimension": 15, "porcentaje": 0},
+    {"id_dimension": "D05", "id_subdimension": "S17", "frecuencia": 0, "total_dimension": 15, "porcentaje": 0},
+    {"id_dimension": "D06", "id_subdimension": "S18", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D06", "id_subdimension": "S19", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
+    {"id_dimension": "D06", "id_subdimension": "S20", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0}
+  ]
+}
