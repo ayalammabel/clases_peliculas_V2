@@ -4,6 +4,9 @@
 
     if (!root) return;
 
+    const esMediadores = root.dataset.actor === 'mediadores';
+    const corte = esMediadores ? 5 : 6;
+
     const esc = x => String(x).replace(/[&<>"']/g, c => ({
         '&': '&amp;',
         '<': '&lt;',
