@@ -52,8 +52,8 @@
     function nav() {
 
         const groups = [
-            ['Trayectoria de la experiencia', data.componentes.slice(0, 6), 0],
-            ['Proyecciones de la experiencia', data.componentes.slice(6), 6]
+            ['Trayectoria de la experiencia', data.componentes.slice(0,corte), 0],
+            ['Proyecciones de la experiencia', data.componentes.slice(corte), corte]
         ];
 
         return `
