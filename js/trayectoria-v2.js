@@ -30,7 +30,9 @@
 
     try {
 
-        const r = await fetch('data/docentes-trayectoria-v2.json');
+        const r = await fetch(esMediadores
+                              ? 'data/mediadores-trayectoria-v2.json'
+                              : 'data/docentes-trayectoria-v2.json');
 
         if (!r.ok) throw Error(r.status);
 
