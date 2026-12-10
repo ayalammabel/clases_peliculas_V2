@@ -82,14 +82,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     function getDimensions() {
 
         return data.resultados_dimensiones
+    
+            .filter(d => Number(d.frecuencia) > 0)
+    
             .map(d => ({
                 ...d,
                 nombre: getDimensionName(d.id_dimension)
             }))
+    
             .sort((a, b) =>
                 b.porcentaje - a.porcentaje
             );
-
+    
     }
 
     function getSubdimensions() {
