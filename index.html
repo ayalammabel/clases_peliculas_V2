@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Clases de Película | Resultados cualitativos</title>
 
     <link rel="stylesheet" href="css/styles.css">
@@ -41,6 +41,10 @@
             border-color: #503477;
         }
 
+        .main-nav .nav-link {
+            text-decoration: none;
+        }
+
         [hidden] {
             display: none !important;
         }
@@ -49,18 +53,42 @@
 
 <body>
 
+    <!-- ENCABEZADO GENERAL -->
+
     <header class="site-header">
         <div class="header-container">
+
             <div class="brand">
                 <span class="brand-mark" aria-hidden="true"></span>
                 <span class="brand-name">Clases de Película</span>
             </div>
 
+            <!-- NAVEGACIÓN PRINCIPAL -->
+
+            <nav class="main-nav" aria-label="Navegación principal">
+
+                <a href="index.html"
+                   class="nav-link active"
+                   aria-current="page">
+                    Docentes
+                </a>
+
+                <a href="mediadores.html"
+                   class="nav-link">
+                    Mediadores
+                </a>
+
+            </nav>
+
             <span class="cv2-draft">
                 Borrador de análisis · V2
             </span>
+
         </div>
     </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
 
     <main class="app-main">
 
@@ -68,9 +96,10 @@
 
             <div class="content-container">
 
-                <!-- ENCABEZADO GENERAL -->
+                <!-- ENCABEZADO DE DOCENTES -->
 
                 <div class="page-heading docentes-heading">
+
                     <p class="section-label">Docentes</p>
 
                     <h1 id="instrumento-titulo">
@@ -80,10 +109,9 @@
                     <p id="instrumento-descripcion">
                         Exploración de las experiencias de participación desde las dimensiones de la investigación.
                     </p>
+
                 </div>
 
-                                    </p>
-                </div>
 
                 <!-- SELECTOR DE INSTRUMENTOS -->
 
@@ -93,8 +121,7 @@
                         type="button"
                         id="btn-cartografia"
                         class="instrumento-btn is-active"
-                        aria-pressed="true"
-                    >
+                        aria-pressed="true">
                         Cartografía del recorrido
                     </button>
 
@@ -102,22 +129,21 @@
                         type="button"
                         id="btn-trayectoria"
                         class="instrumento-btn"
-                        aria-pressed="false"
-                    >
+                        aria-pressed="false">
                         Mapa de trayectoria
                     </button>
 
                 </nav>
 
-                <!-- INSTRUMENTO 1: CARTOGRAFÍA -->
+
+                <!-- CARTOGRAFÍA DEL RECORRIDO -->
 
                 <div id="instrumento-cartografia">
 
                     <section
                         id="panel-recorrido"
                         class="exercise-panel story-exercise active"
-                        data-exercise-panel="recorrido"
-                    >
+                        data-exercise-panel="recorrido">
 
                         <div class="story-nav-wrapper">
 
@@ -128,27 +154,28 @@
                             <div
                                 id="recorrido-navigation"
                                 class="journey-navigation story-journey-navigation"
-                                aria-label="Momentos del recorrido pedagógico"
-                            ></div>
+                                aria-label="Momentos del recorrido pedagógico">
+                            </div>
 
                         </div>
 
                         <div
                             id="cartografia-v2-indicadores"
-                            class="cv2-indicadores"
-                        ></div>
+                            class="cv2-indicadores">
+                        </div>
 
                         <article
                             id="story-chapter"
                             class="cv2-panel"
-                            aria-live="polite"
-                        ></article>
+                            aria-live="polite">
+                        </article>
 
                     </section>
 
                 </div>
 
-                <!-- INSTRUMENTO 2: MAPA DE TRAYECTORIA -->
+
+                <!-- MAPA DE TRAYECTORIA -->
 
                 <div id="instrumento-trayectoria" hidden>
 
@@ -162,19 +189,22 @@
 
     </main>
 
-    <!-- LIBRERÍAS Y ARCHIVOS JAVASCRIPT -->
+
+    <!-- LIBRERÍA DE GRÁFICOS -->
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
 
+    <!-- ARCHIVOS JAVASCRIPT -->
+
     <script src="js/app.js" defer></script>
-
     <script src="js/cartografia-v2.js" defer></script>
-
     <script src="js/trayectoria-v2.js" defer></script>
+
 
     <!-- NAVEGACIÓN ENTRE INSTRUMENTOS -->
 
     <script>
+
         const btnCartografia = document.getElementById('btn-cartografia');
         const btnTrayectoria = document.getElementById('btn-trayectoria');
 
@@ -216,6 +246,7 @@
             requestAnimationFrame(() => {
                 window.dispatchEvent(new Event('resize'));
             });
+
         }
 
         btnCartografia.addEventListener('click', () => {
@@ -225,8 +256,8 @@
         btnTrayectoria.addEventListener('click', () => {
             seleccionarInstrumento('trayectoria');
         });
+
     </script>
 
 </body>
 </html>
-
