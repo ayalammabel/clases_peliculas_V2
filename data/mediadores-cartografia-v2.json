@@ -1,0 +1,453 @@
+{
+  "dimensiones": [
+    {
+      "id": "D01",
+      "nombre": "Apropiación y conocimientos",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D02",
+      "nombre": "Actitudes frente al cine y lo cinematográfico",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D03",
+      "nombre": "Emociones y experiencias",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D04",
+      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D05",
+      "nombre": "Aportes a la vida social y cultural",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D06",
+      "nombre": "Otras",
+      "tipo": "complementaria",
+      "titulo_detalle": "Categorías complementarias"
+    }
+  ],
+  "subdimensiones": [
+    {
+      "id": "S01",
+      "dimension": "D01",
+      "nombre": "Conocimiento"
+    },
+    {
+      "id": "S02",
+      "dimension": "D01",
+      "nombre": "Lenguaje audiovisual"
+    },
+    {
+      "id": "S03",
+      "dimension": "D01",
+      "nombre": "Interpretación y lectura crítica"
+    },
+    {
+      "id": "S04",
+      "dimension": "D02",
+      "nombre": "Valoración e interés"
+    },
+    {
+      "id": "S05",
+      "dimension": "D02",
+      "nombre": "Disposición a participar y compartir"
+    },
+    {
+      "id": "S06",
+      "dimension": "D02",
+      "nombre": "Apertura a la reflexión social"
+    },
+    {
+      "id": "S07",
+      "dimension": "D03",
+      "nombre": "Reacciones emocionales"
+    },
+    {
+      "id": "S08",
+      "dimension": "D03",
+      "nombre": "Experiencia de participación"
+    },
+    {
+      "id": "S09",
+      "dimension": "D03",
+      "nombre": "Identificación y significado personal"
+    },
+    {
+      "id": "S10",
+      "dimension": "D04",
+      "nombre": "Consumo y uso de espacios"
+    },
+    {
+      "id": "S11",
+      "dimension": "D04",
+      "nombre": "Trayectoria de vinculación"
+    },
+    {
+      "id": "S12",
+      "dimension": "D04",
+      "nombre": "Búsqueda y exploración de contenidos"
+    },
+    {
+      "id": "S13",
+      "dimension": "D04",
+      "nombre": "Intercambio y participación alrededor del cine"
+    },
+    {
+      "id": "S14",
+      "dimension": "D05",
+      "nombre": "Comprensión y reconocimiento de otras realidades"
+    },
+    {
+      "id": "S15",
+      "dimension": "D05",
+      "nombre": "Diálogo y convivencia"
+    },
+    {
+      "id": "S16",
+      "dimension": "D05",
+      "nombre": "Creatividad e inspiración"
+    },
+    {
+      "id": "S17",
+      "dimension": "D05",
+      "nombre": "Participación cultural"
+    },
+    {
+      "id": "S18",
+      "dimension": "D06",
+      "nombre": "Condiciones de participación"
+    },
+    {
+      "id": "S19",
+      "dimension": "D06",
+      "nombre": "Apropiación pedagógica"
+    },
+    {
+      "id": "S20",
+      "dimension": "D06",
+      "nombre": "Acompañamiento y continuidad"
+    }
+  ],
+  "aportes": [
+    {
+      "id": 1,
+      "mediador": 21,
+      "momento": "1er contacto",
+      "texto": "Nos dirigimos directo a los profes para que los estudiantes ya nos ubiquen como los “encargados” de la actividad del día.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18"
+      ]
+    },
+    {
+      "id": 2,
+      "mediador": 22,
+      "momento": "1er contacto",
+      "texto": "Observar a los ojos y sonreír honestamente.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18"
+      ]
+    },
+    {
+      "id": 3,
+      "mediador": 23,
+      "momento": "1er contacto",
+      "texto": "En una experiencia, varios estudiantes me contaban que vinieron a la Cinemateca.• Me saludan y me dicen: “Te extrañé, profe”.",
+      "dimensiones": [
+        "D04",
+        "D03"
+      ],
+      "subdimensiones": [
+        "S11",
+        "S07"
+      ]
+    },
+    {
+      "id": 4,
+      "mediador": 24,
+      "momento": "1er contacto",
+      "texto": "Un “rompe hielo”, que sirve como distractor/análisis de lo que se puede realizar.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 5,
+      "mediador": 25,
+      "momento": "1er contacto",
+      "texto": "Una ruptura de hielo donde lxs estudiantes pudieran sentirse más cercanos a nosotros y ver que es un espacio muy diferente al colegio.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "id": 6,
+      "mediador": 26,
+      "momento": "1er contacto",
+      "texto": "Analizar el comportamiento inicial de las estudiantes y analizar patrones, quiénes eran lxs más inquietos y los más calmados; iniciar con rompehielos para ver cómo respondían.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 7,
+      "mediador": 21,
+      "momento": "Antes",
+      "texto": "• Creamos algunas hojas creativas en plataformas como “Padlet” para usar el día del encuentro.• Preparamos algunas mediaciones en grupo (de mediadores), pensándolas a partir de experiencias previas.• Hicimos contenido digital con algunas profes para que lxs chicxs trajeran alguna actividad de dibujo previas al encuentro.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 8,
+      "mediador": 22,
+      "momento": "Antes",
+      "texto": "1. Revisar material audiovisual.2. Revisar material/cartillas.3. Metodología creación.4. Analizar la metodología, sentirla, reflexionar, dudarla.5. Encuentro con les compas mediadores, volver a revisar la metodología.6. Ajustes previos.7. Avivar el alma para la sesión.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 9,
+      "mediador": 23,
+      "momento": "Antes",
+      "texto": "• Buscar despertar la curiosidad.• Intencionar el espacio como un lugar seguro.• Poner el soundtrack de la película.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "id": 10,
+      "mediador": 24,
+      "momento": "Antes",
+      "texto": "• Revisar qué tipo de lugar/disposición se va a realizar y con los alumnos, tipo de trabajo.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18"
+      ]
+    },
+    {
+      "id": 11,
+      "mediador": 25,
+      "momento": "Antes",
+      "texto": "• Conocer a las y los chicos junto con sus tutores y profesores para conocer sus intereses más allá de la actividad.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 12,
+      "mediador": 26,
+      "momento": "Antes",
+      "texto": "Antes del encuentro:• Prepararme bien antes de cada mediación, repasar los temas de la peli y, de ser necesario, repetirme la peli varias veces.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 13,
+      "mediador": 21,
+      "momento": "Durante",
+      "texto": "• Mucha bulla, hecha a propósito entre lxs estudiantes y todos los de la sala para “apropiarnos” de ella. Gritamos, como ejercicio.• Hubo un encuentro en el que tocó ponernos a hacer la tarea entre tod\\@s (estudiante y mediadorxs) porque el profe no les había dicho.• Anotación: “Perspectiva a los cambios”.",
+      "dimensiones": [
+        "D03",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S08",
+        "S19"
+      ]
+    },
+    {
+      "id": 14,
+      "mediador": 22,
+      "momento": "Durante",
+      "texto": "• Improvisar, no por no saber qué hacer. Improvisar para fluir.• Ser perceptiva a los cambios.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S19"
+      ]
+    },
+    {
+      "id": 15,
+      "mediador": 23,
+      "momento": "Durante",
+      "texto": "• Varias personas habían sobre experiencias dolorosas en su vida y nos hablaban de cómo hacían una película sobre ello, utilizando el cine como herramienta de transformación.",
+      "dimensiones": [
+        "D03",
+        "D05"
+      ],
+      "subdimensiones": [
+        "S09",
+        "S16"
+      ]
+    },
+    {
+      "id": 16,
+      "mediador": 24,
+      "momento": "Durante",
+      "texto": "Durante:• Destacar lo realizado, entendido por los alumnos, sus percepciones y el contexto de la obra, entendida en su realidad.",
+      "dimensiones": [
+        "D01",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S03",
+        "S19"
+      ]
+    },
+    {
+      "id": 17,
+      "mediador": 25,
+      "momento": "Durante",
+      "texto": "• Generar conversación donde lxs estudiantes se puedan tomar el espacio con su participación.",
+      "dimensiones": [
+        "D03",
+        "D05",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S08",
+        "S15",
+        "S19"
+      ]
+    },
+    {
+      "id": 18,
+      "mediador": 21,
+      "momento": "Inmediato",
+      "texto": "• Tomar una foto de todo el grupo y dejar las “tareas” claras.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S20"
+      ]
+    },
+    {
+      "id": 19,
+      "mediador": 22,
+      "momento": "Inmediato",
+      "texto": "• Revisar si hay basura.• Tomar agüita.• Llenar el Forms con la información de la sesión.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S18",
+        "S20"
+      ]
+    },
+    {
+      "id": 20,
+      "mediador": 23,
+      "momento": "Inmediato",
+      "texto": "• Me preguntan lxs estudiantes sobre una película que mencioné en la sesión, para saber dónde se encuentra.",
+      "dimensiones": [
+        "D02",
+        "D04"
+      ],
+      "subdimensiones": [
+        "S04",
+        "S12"
+      ]
+    },
+    {
+      "id": 21,
+      "mediador": 24,
+      "momento": "Inmediato",
+      "texto": "• Anotar los procesos, dinámicas, para ser puestas en práctica en las demás sesiones.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S20"
+      ]
+    },
+    {
+      "id": 22,
+      "mediador": 25,
+      "momento": "Inmediato",
+      "texto": "• Conocer sus opiniones, saber cómo se sintieron respecto a las actividades y la película, sobre todo saber si algo en ellxs cambió.",
+      "dimensiones": [
+        "D06"
+      ],
+      "subdimensiones": [
+        "S20"
+      ]
+    },
+    {
+      "id": 23,
+      "mediador": 21,
+      "momento": "Largo plazo",
+      "texto": "• Ver pelis recomendadas por lxs mismxs estudiantes.• Pensarse específicamente las actividades venideras acorde a lxs estudiantes que ya conocimos previamente. Conocimos su aura.",
+      "dimensiones": [
+        "D04",
+        "D06"
+      ],
+      "subdimensiones": [
+        "S12",
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": 24,
+      "mediador": 22,
+      "momento": "Largo plazo",
+      "texto": "• Sentir melancolía cuando lxs chiquis no regresan porque los castigan.• Darse cuenta que lxs chiquis con los que más conectas son de la localidad donde creciste.• Añorar haber tenido estas experiencias en el colegio.",
+      "dimensiones": [
+        "D03"
+      ],
+      "subdimensiones": [
+        "S07",
+        "S09"
+      ]
+    }
+  ]
+}
