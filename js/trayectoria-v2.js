@@ -577,34 +577,20 @@
         // INDICADORES
 
         const cards = [
-
-            [
-                new Set(a.flatMap(x => x.docentes)).size,
-                'Docentes participantes'
-            ],
-
+            ...(!esMediadores ? [
+                [
+                    new Set(a.flatMap(x => x.docentes || [])).size,
+                    'Docentes participantes'
+                ]
+            ] : []),
             [
                 new Set(a.map(x => x.grupo)).size,
                 'Grupos'
             ],
-
-            [
-                a.length,
-                'Aportes colectivos'
-            ],
-
-            [
-                data.dimensiones.length,
-                'Dimensiones'
-            ],
-
-            [
-                data.subdimensiones.length,
-                'Subdimensiones'
-            ]
-
+            [a.length, 'Aportes colectivos'],
+            [data.dimensiones.length, 'Dimensiones'],
+            [data.subdimensiones.length, 'Subdimensiones']
         ];
-
         root.innerHTML = `
 
             ${nav()}
