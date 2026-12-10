@@ -97,21 +97,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function getSubdimensions() {
-
+    
         return data.resultados_subdimensiones
+    
             .filter(s =>
                 s.id_dimension === selectedDimension
+                && Number(s.frecuencia) > 0
             )
+    
             .map(s => ({
                 ...s,
                 nombre: getSubdimensionName(
                     s.id_subdimension
                 )
             }))
+    
             .sort((a, b) =>
                 b.porcentaje - a.porcentaje
             );
-
+    
     }
 
     const dimensions = getDimensions();
