@@ -20,8 +20,8 @@ async function initializeCartografiaV2() {
                 'Docentes con aportes'
             ],
             [rows.length, 'Aportes analizados'],
-            [5, 'Dimensiones'],
-            [17, 'Subdimensiones']
+            [cv2Data.dimensiones.length, 'Dimensiones'],
+            [cv2Data.subdimensiones.length, 'Subdimensiones']
         ];
 
         document.getElementById(
@@ -144,11 +144,11 @@ function renderCartografiaV2() {
             'Aportes analizados'
         ],
         [
-            5,
+            cv2Data.dimensiones.length,
             'Dimensiones'
         ],
         [
-            17,
+            cv2Data.subdimensiones.length,
             'Subdimensiones'
         ]
     ];
