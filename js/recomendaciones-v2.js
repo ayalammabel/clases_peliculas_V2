@@ -234,247 +234,301 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     }
 
-    function chartOptions(rows, color, selectedId, idKey) {
 
-        return {
+        function drawChart(el, rows, color, selectedId, idKey, onSelect) {
 
-            animationDuration: 350,
+        const width = 620;
+        const left = 235;
+        const right = 30;
+        const top = 60;
+        const rowHeight = 78;
 
-            textStyle: {
-                fontFamily: 'inherit',
-                color: COLORS.text
-            },
+        const plotWidth = width - left - right;
+        const plotHeight = rows.length * rowHeight;
+        const height = top + plotHeight + 45;
 
-            legend: {
+        const ticks = [0, 25, 50, 75, 100];
 
-                top: 5,
+        function wrapText(value, maxLength = 29) {
 
-                icon: 'circle',
+            const words = value.split(' ');
+            const lines = [];
 
-                data: [
-                    'Identificada',
-                    'No identificada'
-                ]
+            let line = '';
 
-            },
+            words.forEach(word => {
 
-            tooltip: {
+                if ((line + ' ' + word).trim().length > maxLength) {
 
-                trigger: 'axis',
+                    if (line) lines.push(line);
 
-                axisPointer: {
-                    type: 'shadow'
-                },
+                    line = word;
 
-                formatter: params => {
+                } else {
 
-                    const row = rows[params[0].dataIndex];
-
-                    const total =
-                        row.total_transcripciones
-                        ?? row.total_dimension
-                        ?? 0;
-
-                    return `
-                        <strong>${esc(row.nombre)}</strong>
-                        <br>
-                        Identificada: ${formatPct(row.porcentaje)}
-                        <br>
-                        No identificada: ${formatPct(100 - row.porcentaje)}
-                        <br>
-                        Recomendaciones: ${row.frecuencia} de ${total}
-                    `;
+                    line = (line + ' ' + word).trim();
 
                 }
 
-            },
+            });
 
-            grid: {
+            if (line) lines.push(line);
 
-                top: 55,
-                bottom: 35,
-                left: 12,
-                right: 28,
+            return lines;
 
-                containLabel: true
+        }
 
-            },
+        const grid = ticks.map(tick => {
 
-            xAxis: {
+            const x = left + plotWidth * tick / 100;
 
-                type: 'value',
+            return `
+                <line
+                    x1="${x}"
+                    y1="${top}"
+                    x2="${x}"
+                    y2="${top + plotHeight}"
+                    stroke="#dedbe3"
+                    stroke-dasharray="5 4"
+                />
 
-                min: 0,
-                max: 100,
-                interval: 25,
+                <text
+                    x="${x}"
+                    y="${top + plotHeight + 25}"
+                    text-anchor="middle"
+                    fill="#777080"
+                    font-size="12"
+                >
+                    ${tick}%
+                </text>
+            `;
 
-                axisLabel: {
+        }).join('');
 
-                    color: COLORS.muted,
-                    formatter: '{value}%'
+        const bars = rows.map((row, i) => {
 
-                },
+            const percentage = Math.max(
+                0,
+                Math.min(100, Number(row.porcentaje))
+            );
 
-                splitLine: {
+            const remaining = 100 - percentage;
 
-                    lineStyle: {
-                        type: 'dashed',
-                        color: '#dedbe3'
-                    }
+            const y = top + i * rowHeight;
+
+            const barY = y + 22;
+            const barHeight = 30;
+
+            const identifiedWidth =
+                plotWidth * percentage / 100;
+
+            const remainingWidth =
+                plotWidth * remaining / 100;
+
+            const active =
+                row[idKey] === selectedId;
+
+            const barColor =
+                active && color === COLORS.purple
+                    ? COLORS.purpleDark
+                    : color;
+
+            const lines = wrapText(row.nombre);
+
+            const labelY =
+                y + rowHeight / 2 -
+                (lines.length - 1) * 7;
+
+            const label = lines.map((line, j) => `
+
+                <tspan
+                    x="${left - 12}"
+                    dy="${j === 0 ? 0 : 15}"
+                >
+                    ${esc(line)}
+                </tspan>
+
+            `).join('');
+
+            const total =
+                row.total_transcripciones
+                ?? row.total_dimension
+                ?? 0;
+
+            return `
+
+                <g
+                    data-chart-id="${esc(row[idKey])}"
+                    role="button"
+                    tabindex="0"
+                    aria-pressed="${active}"
+                    aria-label="${esc(row.nombre)}: ${formatPct(percentage)}"
+                    style="cursor:pointer;"
+                >
+
+                    <title>
+                        ${esc(row.nombre)}:
+                        ${row.frecuencia} de ${total}
+                        (${formatPct(percentage)})
+                    </title>
+
+                    <rect
+                        x="0"
+                        y="${y + 3}"
+                        width="${width}"
+                        height="${rowHeight - 6}"
+                        fill="transparent"
+                    />
+
+                    ${active ? `
+                        <rect
+                            x="2"
+                            y="${y + 5}"
+                            width="${left - 8}"
+                            height="${rowHeight - 10}"
+                            rx="5"
+                            fill="#eee8f5"
+                        />
+                    ` : ''}
+
+                    <text
+                        x="${left - 12}"
+                        y="${labelY}"
+                        text-anchor="end"
+                        fill="#503477"
+                        font-size="12"
+                        font-weight="${active ? 700 : 400}"
+                    >
+                        ${label}
+                    </text>
+
+                    <rect
+                        x="${left}"
+                        y="${barY}"
+                        width="${identifiedWidth}"
+                        height="${barHeight}"
+                        fill="${barColor}"
+                    />
+
+                    <rect
+                        x="${left + identifiedWidth}"
+                        y="${barY}"
+                        width="${remainingWidth}"
+                        height="${barHeight}"
+                        fill="#e1dfe5"
+                    />
+
+                    ${percentage >= 10 ? `
+                        <text
+                            x="${left + identifiedWidth / 2}"
+                            y="${barY + 19}"
+                            text-anchor="middle"
+                            font-size="12"
+                            font-weight="700"
+                            fill="${color === COLORS.yellow
+                                ? '#463613'
+                                : '#ffffff'}"
+                        >
+                            ${formatPct(percentage)}
+                        </text>
+                    ` : ''}
+
+                    ${remaining >= 10 ? `
+                        <text
+                            x="${left + identifiedWidth + remainingWidth / 2}"
+                            y="${barY + 19}"
+                            text-anchor="middle"
+                            font-size="12"
+                            fill="#524d59"
+                        >
+                            ${formatPct(remaining)}
+                        </text>
+                    ` : ''}
+
+                </g>
+
+            `;
+
+        }).join('');
+
+        el.style.height = 'auto';
+
+        el.innerHTML = `
+
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 ${width} ${height}"
+                width="100%"
+                style="display:block;height:auto;overflow:visible;font-family:Arial,sans-serif;"
+                aria-label="Gráfico de porcentajes"
+            >
+
+                <circle
+                    cx="220"
+                    cy="25"
+                    r="6"
+                    fill="${color}"
+                />
+
+                <text
+                    x="232"
+                    y="29"
+                    font-size="13"
+                    fill="#625c6b"
+                >
+                    Identificada
+                </text>
+
+                <circle
+                    cx="350"
+                    cy="25"
+                    r="6"
+                    fill="#e1dfe5"
+                />
+
+                <text
+                    x="362"
+                    y="29"
+                    font-size="13"
+                    fill="#625c6b"
+                >
+                    No identificada
+                </text>
+
+                ${grid}
+
+                ${bars}
+
+            </svg>
+        `;
+
+        el.querySelectorAll('[data-chart-id]')
+            .forEach(item => {
+
+                function select() {
+
+                    onSelect(item.dataset.chartId);
 
                 }
 
-            },
+                item.addEventListener('click', select);
 
-            yAxis: {
+                item.addEventListener('keydown', event => {
 
-                type: 'category',
-                inverse: true,
+                    if (
+                        event.key === 'Enter'
+                        || event.key === ' '
+                    ) {
 
-                data: rows.map(r => r.nombre),
+                        event.preventDefault();
 
-                triggerEvent: true,
-
-                axisLine: {
-                    show: false
-                },
-
-                axisTick: {
-                    show: false
-                },
-
-                axisLabel: {
-
-                    width: 180,
-                    overflow: 'break',
-                    lineHeight: 17,
-                    margin: 12,
-                    color: COLORS.purpleDark,
-
-                    formatter: (value, index) => {
-
-                        const row = rows[index];
-
-                        if (row[idKey] === selectedId) {
-
-                            return `{selected|${value}}`;
-
-                        }
-
-                        return `{normal|${value}}`;
-
-                    },
-
-                    rich: {
-
-                        selected: {
-
-                            width: 175,
-                            fontWeight: 'bold',
-                            color: COLORS.purpleDark,
-                            backgroundColor: COLORS.purpleLight,
-                            padding: [7, 5],
-                            borderRadius: 4
-
-                        },
-
-                        normal: {
-
-                            width: 175,
-                            color: COLORS.text,
-                            fontSize: 12
-
-                        }
+                        select();
 
                     }
 
-                }
+                });
 
-            },
-
-            series: [
-
-                {
-
-                    name: 'Identificada',
-
-                    type: 'bar',
-                    stack: 'total',
-                    barMaxWidth: 34,
-
-                    data: rows.map(r => ({
-
-                        value: r.porcentaje,
-
-                        itemStyle: {
-
-                            color:
-                                color === COLORS.purple
-                                && r[idKey] === selectedId
-
-                                    ? COLORS.purpleDark
-                                    : color
-
-                        }
-
-                    })),
-
-                    label: {
-
-                        show: true,
-                        position: 'inside',
-
-                        color: color === COLORS.yellow
-                            ? '#463613'
-                            : '#ffffff',
-
-                        fontWeight: 'bold',
-
-                        formatter: p =>
-                            p.value >= 10
-                                ? formatPct(p.value)
-                                : ''
-
-                    }
-
-                },
-
-                {
-
-                    name: 'No identificada',
-
-                    type: 'bar',
-                    stack: 'total',
-                    barMaxWidth: 34,
-
-                    data: rows.map(
-                        r => 100 - r.porcentaje
-                    ),
-
-                    itemStyle: {
-
-                        color: COLORS.gray
-
-                    },
-
-                    label: {
-
-                        show: true,
-                        position: 'inside',
-                        color: '#524d59',
-
-                        formatter: p =>
-                            p.value >= 10
-                                ? formatPct(p.value)
-                                : ''
-
-                    }
-
-                }
-
-            ]
-
-        };
+            });
 
     }
 
@@ -488,57 +542,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const rows = getDimensions();
 
-        el.style.height = Math.max(
-            340,
-            rows.length * 75 + 100
-        ) + 'px';
+        drawChart(
+            el,
+            rows,
+            COLORS.purple,
+            selectedDimension,
+            'id_dimension',
+            id => {
 
-        if (!dimensionChart) {
+                selectedDimension = id;
 
-            dimensionChart = echarts.init(el);
+                selectedSubdimension = null;
 
-        }
+                drawDimensions();
 
-        dimensionChart.setOption(
+                drawSubdimensions();
 
-            chartOptions(
-                rows,
-                COLORS.purple,
-                selectedDimension,
-                'id_dimension'
-            ),
+                renderTestimonies();
 
-            true
-
+            }
         );
-
-        dimensionChart.off('click');
-
-        dimensionChart.on('click', params => {
-
-            const row = params.componentType === 'yAxis'
-
-                ? rows.find(r =>
-                    r.nombre === params.value
-                )
-
-                : rows[params.dataIndex];
-
-            if (!row) return;
-
-            selectedDimension = row.id_dimension;
-
-            selectedSubdimension = null;
-
-            drawDimensions();
-
-            drawSubdimensions();
-
-            renderTestimonies();
-
-        });
-
-        dimensionChart.resize();
 
     }
 
@@ -566,14 +589,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (!hasResponses) {
 
-            if (subdimensionChart) {
-
-                subdimensionChart.dispose();
-
-                subdimensionChart = null;
-
-            }
-
             el.style.height = 'auto';
 
             el.innerHTML = `
@@ -587,65 +602,28 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         }
 
-        if (!subdimensionChart) {
+        drawChart(
+            el,
+            rows,
+            COLORS.yellow,
+            selectedSubdimension,
+            'id_subdimension',
+            id => {
 
-            el.innerHTML = '';
+                selectedSubdimension =
+                    selectedSubdimension === id
+                        ? null
+                        : id;
 
-        }
+                drawSubdimensions();
 
-        el.style.height = Math.max(
-            270,
-            rows.length * 75 + 100
-        ) + 'px';
+                renderTestimonies();
 
-        if (!subdimensionChart) {
-
-            subdimensionChart = echarts.init(el);
-
-        }
-
-        subdimensionChart.setOption(
-
-            chartOptions(
-                rows,
-                COLORS.yellow,
-                selectedSubdimension,
-                'id_subdimension'
-            ),
-
-            true
-
+            }
         );
 
-        subdimensionChart.off('click');
-
-        subdimensionChart.on('click', params => {
-
-            const row = params.componentType === 'yAxis'
-
-                ? rows.find(r =>
-                    r.nombre === params.value
-                )
-
-                : rows[params.dataIndex];
-
-            if (!row) return;
-
-            selectedSubdimension =
-                selectedSubdimension === row.id_subdimension
-
-                    ? null
-                    : row.id_subdimension;
-
-            drawSubdimensions();
-
-            renderTestimonies();
-
-        });
-
-        subdimensionChart.resize();
-
     }
+    
 
     function renderTestimonies() {
 
