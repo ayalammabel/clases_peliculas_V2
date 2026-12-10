@@ -1,0 +1,141 @@
+{
+  "actor": "Docentes",
+  "instrumento": "Aportes a la formación",
+  "pregunta": "Desde su experiencia, ¿cuál considera que es el principal aporte de Clases de Película a la formación académica y ciudadana de los estudiantes? En este caso, la formación ciudadana se refiere a los aportes relacionados con la relación de los estudiantes con otras personas y con su entorno social.",
+  "indicadores": {
+    "docentes": 9,
+    "aportes": 9,
+    "dimensiones": 6,
+    "subdimensiones": 20
+  },
+  "dimensiones": [
+    {"id": "D01", "nombre": "Apropiación y conocimientos", "tipo": "principal"},
+    {"id": "D02", "nombre": "Actitudes frente al cine y lo cinematográfico", "tipo": "principal"},
+    {"id": "D03", "nombre": "Emociones y experiencias", "tipo": "principal"},
+    {"id": "D04", "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano", "tipo": "principal"},
+    {"id": "D05", "nombre": "Aportes a la vida social y cultural", "tipo": "principal"},
+    {"id": "D06", "nombre": "Otras", "tipo": "complementaria"}
+  ],
+  "subdimensiones": [
+    {"id": "S01", "dimension": "D01", "nombre": "Conocimiento"},
+    {"id": "S02", "dimension": "D01", "nombre": "Lenguaje audiovisual"},
+    {"id": "S03", "dimension": "D01", "nombre": "Interpretación y lectura crítica"},
+    {"id": "S04", "dimension": "D02", "nombre": "Valoración e interés"},
+    {"id": "S05", "dimension": "D02", "nombre": "Disposición a participar y compartir"},
+    {"id": "S06", "dimension": "D02", "nombre": "Apertura a la reflexión social"},
+    {"id": "S07", "dimension": "D03", "nombre": "Reacciones emocionales"},
+    {"id": "S08", "dimension": "D03", "nombre": "Experiencia de participación"},
+    {"id": "S09", "dimension": "D03", "nombre": "Identificación y significado personal"},
+    {"id": "S10", "dimension": "D04", "nombre": "Consumo y uso de espacios"},
+    {"id": "S11", "dimension": "D04", "nombre": "Trayectoria de vinculación"},
+    {"id": "S12", "dimension": "D04", "nombre": "Búsqueda y exploración de contenidos"},
+    {"id": "S13", "dimension": "D04", "nombre": "Intercambio y participación alrededor del cine"},
+    {"id": "S14", "dimension": "D05", "nombre": "Comprensión y reconocimiento de otras realidades"},
+    {"id": "S15", "dimension": "D05", "nombre": "Diálogo y convivencia"},
+    {"id": "S16", "dimension": "D05", "nombre": "Creatividad e inspiración"},
+    {"id": "S17", "dimension": "D05", "nombre": "Participación cultural"},
+    {"id": "S18", "dimension": "D06", "nombre": "Condiciones de participación"},
+    {"id": "S19", "dimension": "D06", "nombre": "Apropiación pedagógica"},
+    {"id": "S20", "dimension": "D06", "nombre": "Acompañamiento y continuidad"}
+  ],
+  "transcripciones": [
+    {
+      "id_transcripcion": 1,
+      "transcripcion": "Desarrollo de habilidades de pensamiento desde material audiovisual y sentido crítico ante diversas realidades sociales"
+    },
+    {
+      "id_transcripcion": 2,
+      "transcripcion": "El principal aporte es el desarrollo del pensamiento crítico y la empatía: en lo académico, enseña a analizar, interpretar y cuestionar discursos visuales; y en lo ciudadano, expone a los estudiantes a realidades y dilemas éticos diversos, fomentando el respeto, el diálogo y la reflexión sobre su papel en la sociedad."
+    },
+    {
+      "id_transcripcion": 3,
+      "transcripcion": "Es una actividad muy organizada y bastante planeada, cuenta con buenos recursos que bien trabajados cumple con los objetivos planeados e invita a plantear nuevos objetivos. Adicional la experiencia es enriquecedora y deja en los estudiantes reflexiones."
+    },
+    {
+      "id_transcripcion": 4,
+      "transcripcion": "La posibilidad de imaginar realidades cercanas, pero no vividas, de reconocerse en el otro real o ficticio, para lograr aprendizajes internos."
+    },
+    {
+      "id_transcripcion": 5,
+      "transcripcion": "Conocer la espacios culturales, lectura de otros textos como el cine y los encuentros entre pares."
+    },
+    {
+      "id_transcripcion": 6,
+      "transcripcion": "Me gusta la experiencia en general, el desplazamiento, el espacio, las charlas, la disposición y comunicación con quienes organizan."
+    },
+    {
+      "id_transcripcion": 7,
+      "transcripcion": "En primera medida, el relacionamiento y reconocimiento del otro, la apertura a visiones distintas a las propias. Ligado a lo anterior, el desarrollo de habilidades comunicativas y del pensamiento crítico como el análisis y la argumentación."
+    },
+    {
+      "id_transcripcion": 8,
+      "transcripcion": "Clases de Película fortalece la lectura crítica de las realidades sociales y culturales a través del cine. En el ámbito académico, permite relacionar los contenidos escolares con otras narrativas, ampliar referentes culturales y desarrollar habilidades de interpretación y argumentación. En la formación ciudadana, promueve la empatía, el reconocimiento de la diversidad, el respeto por otras perspectivas y la reflexión sobre las relaciones humanas y las problemáticas del entorno."
+    },
+    {
+      "id_transcripcion": 9,
+      "transcripcion": "Considero que lá experiência permite. Los estudiante exercer su derecho a la cultura y poder acceder al cine y a la cinemateca espacios que a veces no son muy visitados por la poblacion de estudiantes del MAnuelita Saenz, fortalece la apertura a la escucha de otros jóvenes de la ciudad y comprender su rol de ciudadanos."
+    }
+  ],
+  "clasificaciones": [
+    {"id_transcripcion": 1, "id_dimension": "D01", "id_subdimension": "S03"},
+    {"id_transcripcion": 1, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 2, "id_dimension": "D01", "id_subdimension": "S03"},
+    {"id_transcripcion": 2, "id_dimension": "D02", "id_subdimension": "S06"},
+    {"id_transcripcion": 2, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 2, "id_dimension": "D05", "id_subdimension": "S15"},
+    {"id_transcripcion": 3, "id_dimension": "D03", "id_subdimension": "S08"},
+    {"id_transcripcion": 3, "id_dimension": "D06", "id_subdimension": "S18"},
+    {"id_transcripcion": 3, "id_dimension": "D06", "id_subdimension": "S19"},
+    {"id_transcripcion": 4, "id_dimension": "D03", "id_subdimension": "S09"},
+    {"id_transcripcion": 4, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 5, "id_dimension": "D01", "id_subdimension": "S03"},
+    {"id_transcripcion": 5, "id_dimension": "D04", "id_subdimension": "S10"},
+    {"id_transcripcion": 5, "id_dimension": "D05", "id_subdimension": "S15"},
+    {"id_transcripcion": 6, "id_dimension": "D03", "id_subdimension": "S08"},
+    {"id_transcripcion": 6, "id_dimension": "D06", "id_subdimension": "S18"},
+    {"id_transcripcion": 7, "id_dimension": "D01", "id_subdimension": "S03"},
+    {"id_transcripcion": 7, "id_dimension": "D02", "id_subdimension": "S06"},
+    {"id_transcripcion": 7, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 7, "id_dimension": "D05", "id_subdimension": "S15"},
+    {"id_transcripcion": 8, "id_dimension": "D01", "id_subdimension": "S03"},
+    {"id_transcripcion": 8, "id_dimension": "D02", "id_subdimension": "S06"},
+    {"id_transcripcion": 8, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 8, "id_dimension": "D05", "id_subdimension": "S15"},
+    {"id_transcripcion": 8, "id_dimension": "D06", "id_subdimension": "S19"},
+    {"id_transcripcion": 9, "id_dimension": "D04", "id_subdimension": "S10"},
+    {"id_transcripcion": 9, "id_dimension": "D05", "id_subdimension": "S14"},
+    {"id_transcripcion": 9, "id_dimension": "D05", "id_subdimension": "S15"},
+    {"id_transcripcion": 9, "id_dimension": "D05", "id_subdimension": "S17"},
+    {"id_transcripcion": 9, "id_dimension": "D06", "id_subdimension": "S18"}
+  ],
+  "resultados_dimensiones": [
+    {"id_dimension": "D01", "frecuencia": 5, "total_transcripciones": 9, "porcentaje": 55.56},
+    {"id_dimension": "D02", "frecuencia": 3, "total_transcripciones": 9, "porcentaje": 33.33},
+    {"id_dimension": "D03", "frecuencia": 3, "total_transcripciones": 9, "porcentaje": 33.33},
+    {"id_dimension": "D04", "frecuencia": 2, "total_transcripciones": 9, "porcentaje": 22.22},
+    {"id_dimension": "D05", "frecuencia": 7, "total_transcripciones": 9, "porcentaje": 77.78},
+    {"id_dimension": "D06", "frecuencia": 4, "total_transcripciones": 9, "porcentaje": 44.44}
+  ],
+  "resultados_subdimensiones": [
+    {"id_dimension": "D01", "id_subdimension": "S01", "frecuencia": 0, "total_dimension": 5, "porcentaje": 0},
+    {"id_dimension": "D01", "id_subdimension": "S02", "frecuencia": 0, "total_dimension": 5, "porcentaje": 0},
+    {"id_dimension": "D01", "id_subdimension": "S03", "frecuencia": 5, "total_dimension": 5, "porcentaje": 100},
+    {"id_dimension": "D02", "id_subdimension": "S04", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
+    {"id_dimension": "D02", "id_subdimension": "S05", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
+    {"id_dimension": "D02", "id_subdimension": "S06", "frecuencia": 3, "total_dimension": 3, "porcentaje": 100},
+    {"id_dimension": "D03", "id_subdimension": "S07", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
+    {"id_dimension": "D03", "id_subdimension": "S08", "frecuencia": 2, "total_dimension": 3, "porcentaje": 66.67},
+    {"id_dimension": "D03", "id_subdimension": "S09", "frecuencia": 1, "total_dimension": 3, "porcentaje": 33.33},
+    {"id_dimension": "D04", "id_subdimension": "S10", "frecuencia": 2, "total_dimension": 2, "porcentaje": 100},
+    {"id_dimension": "D04", "id_subdimension": "S11", "frecuencia": 0, "total_dimension": 2, "porcentaje": 0},
+    {"id_dimension": "D04", "id_subdimension": "S12", "frecuencia": 0, "total_dimension": 2, "porcentaje": 0},
+    {"id_dimension": "D04", "id_subdimension": "S13", "frecuencia": 0, "total_dimension": 2, "porcentaje": 0},
+    {"id_dimension": "D05", "id_subdimension": "S14", "frecuencia": 6, "total_dimension": 7, "porcentaje": 85.71},
+    {"id_dimension": "D05", "id_subdimension": "S15", "frecuencia": 5, "total_dimension": 7, "porcentaje": 71.43},
+    {"id_dimension": "D05", "id_subdimension": "S16", "frecuencia": 0, "total_dimension": 7, "porcentaje": 0},
+    {"id_dimension": "D05", "id_subdimension": "S17", "frecuencia": 1, "total_dimension": 7, "porcentaje": 14.29},
+    {"id_dimension": "D06", "id_subdimension": "S18", "frecuencia": 3, "total_dimension": 4, "porcentaje": 75},
+    {"id_dimension": "D06", "id_subdimension": "S19", "frecuencia": 2, "total_dimension": 4, "porcentaje": 50},
+    {"id_dimension": "D06", "id_subdimension": "S20", "frecuencia": 0, "total_dimension": 4, "porcentaje": 0}
+  ]
+}
