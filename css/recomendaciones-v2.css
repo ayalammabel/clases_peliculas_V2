@@ -1,0 +1,312 @@
+/* =====================================================
+   RECOMENDACIONES DE DOCENTES · V2
+===================================================== */
+
+#recomendaciones-v2 {
+    width: 100%;
+    min-width: 0;
+    padding-top: 24px;
+    color: #302b36;
+}
+
+/* =====================================================
+   INDICADORES
+===================================================== */
+
+.rv2-indicators {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.rv2-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 105px;
+    padding: 18px 12px;
+    background: #ffffff;
+    border: 1px solid #e2dfe5;
+    border-radius: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.rv2-indicator strong {
+    color: #503477;
+    font-size: 34px;
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.rv2-indicator span {
+    color: #625c6b;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   PREGUNTA DEL INSTRUMENTO
+===================================================== */
+
+.rv2-question {
+    margin: 28px 0 30px;
+}
+
+.rv2-question .rv2-label {
+    margin: 0 0 16px;
+    color: #503477;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.rv2-question p:not(.rv2-label) {
+    margin: 0;
+    color: #625c6b;
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+/* =====================================================
+   ENCABEZADO DE RESULTADOS
+===================================================== */
+
+.rv2-results-title {
+    margin: 24px 0 18px;
+    color: #302b36;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rv2-instruction {
+    margin: 0 0 24px;
+    color: #777080;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   CONTENEDORES DE GRÁFICOS
+===================================================== */
+
+.rv2-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 20px;
+}
+
+.rv2-card {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2dfe5;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.rv2-card h3 {
+    margin: 18px 0 24px;
+    color: #503477;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rv2-card h4 {
+    margin: 0 0 16px;
+    color: #302b36;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   GRÁFICOS ECHARTS
+===================================================== */
+
+.rv2-chart {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 340px;
+    box-sizing: border-box;
+}
+
+.rv2-note {
+    margin: 20px 0 6px;
+    color: #777080;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* =====================================================
+   TESTIMONIOS Y RECOMENDACIONES
+===================================================== */
+
+.rv2-testimonies {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.rv2-testimonies h3 {
+    margin-bottom: 20px;
+}
+
+.rv2-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    background: #f3eff7;
+    border: 1px solid #e6dfee;
+    border-radius: 8px;
+}
+
+.rv2-filter p {
+    margin: 0;
+    color: #503477;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.rv2-filter span {
+    color: #777080;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#rv2-testimony-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+}
+
+.rv2-testimony {
+    padding: 20px;
+    background: #faf9fc;
+    border: 1px solid #e8e2ed;
+    border-left: 4px solid #765397;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.rv2-testimony-id {
+    display: block;
+    margin-bottom: 12px;
+    color: #765397;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.rv2-testimony p {
+    margin: 0;
+    color: #413b48;
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   ESTADOS SIN RESULTADOS
+===================================================== */
+
+.rv2-empty {
+    grid-column: 1 / -1;
+    margin: 20px 0;
+    padding: 24px 18px;
+    color: #777080;
+    background: #f7f6f9;
+    border: 1px dashed #dcd5e5;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =====================================================
+   DISEÑO RESPONSIVO · TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .rv2-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv2-card {
+        padding: 20px;
+    }
+
+}
+
+/* =====================================================
+   DISEÑO RESPONSIVO · MÓVIL
+===================================================== */
+
+@media (max-width: 700px) {
+
+    #recomendaciones-v2 {
+        padding-top: 16px;
+    }
+
+    .rv2-indicators {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rv2-indicator {
+        min-height: 90px;
+        padding: 14px 8px;
+    }
+
+    .rv2-indicator strong {
+        font-size: 28px;
+    }
+
+    .rv2-indicator span {
+        font-size: 12px;
+    }
+
+    .rv2-card {
+        padding: 16px;
+    }
+
+    .rv2-card h3 {
+        font-size: 19px;
+    }
+
+    .rv2-results-title {
+        font-size: 23px;
+    }
+
+    .rv2-question p:not(.rv2-label) {
+        font-size: 15px;
+    }
+
+    #rv2-testimony-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv2-filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
