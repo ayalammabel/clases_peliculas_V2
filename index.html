@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
     <title>Clases de Película | Resultados cualitativos</title>
+
+    <!-- ESTILOS GENERALES -->
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/cartografia-v2.css">
     <link rel="stylesheet" href="css/trayectoria-v2.css">
+    <link rel="stylesheet" href="css/recomendaciones-v2.css">
 
     <style>
+
+        /* NAVEGACIÓN ENTRE INSTRUMENTOS */
+
         .instrumentos-nav {
             display: flex;
             gap: 12px;
@@ -48,33 +58,53 @@
         [hidden] {
             display: none !important;
         }
+
     </style>
+
 </head>
 
 <body>
 
-    <!-- ENCABEZADO GENERAL -->
+    <!-- =============================================
+         ENCABEZADO GENERAL DEL SITIO
+    ============================================== -->
 
     <header class="site-header">
+
         <div class="header-container">
 
             <div class="brand">
-                <span class="brand-mark" aria-hidden="true"></span>
-                <span class="brand-name">Clases de Película</span>
+
+                <span
+                    class="brand-mark"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="brand-name">
+                    Clases de Película
+                </span>
+
             </div>
 
             <!-- NAVEGACIÓN PRINCIPAL -->
 
-            <nav class="main-nav" aria-label="Navegación principal">
+            <nav
+                class="main-nav"
+                aria-label="Navegación principal"
+            >
 
-                <a href="index.html"
-                   class="nav-link active"
-                   aria-current="page">
+                <a
+                    href="index.html"
+                    class="nav-link active"
+                    aria-current="page"
+                >
                     Docentes
                 </a>
 
-                <a href="mediadores.html"
-                   class="nav-link">
+                <a
+                    href="mediadores.html"
+                    class="nav-link"
+                >
                     Mediadores
                 </a>
 
@@ -85,43 +115,57 @@
             </span>
 
         </div>
+
     </header>
 
-
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- =============================================
+         CONTENIDO PRINCIPAL
+    ============================================== -->
 
     <main class="app-main">
 
-        <section id="view-docentes" class="app-view active">
+        <section
+            id="view-docentes"
+            class="app-view active"
+        >
 
             <div class="content-container">
 
-                <!-- ENCABEZADO DE DOCENTES -->
+                <!-- ENCABEZADO DEL INSTRUMENTO -->
 
                 <div class="page-heading docentes-heading">
 
-                    <p class="section-label">Docentes</p>
+                    <p class="section-label">
+                        Docentes
+                    </p>
 
                     <h1 id="instrumento-titulo">
                         Cartografía del recorrido
                     </h1>
 
                     <p id="instrumento-descripcion">
-                        Exploración de las experiencias de participación desde las dimensiones de la investigación.
+                        Exploración de las experiencias de
+                        participación desde las dimensiones
+                        de la investigación.
                     </p>
 
                 </div>
 
+                <!-- =====================================
+                     SELECTOR DE INSTRUMENTOS
+                ====================================== -->
 
-                <!-- SELECTOR DE INSTRUMENTOS -->
-
-                <nav class="instrumentos-nav">
+                <nav
+                    class="instrumentos-nav"
+                    aria-label="Instrumentos de docentes"
+                >
 
                     <button
                         type="button"
                         id="btn-cartografia"
                         class="instrumento-btn is-active"
-                        aria-pressed="true">
+                        aria-pressed="true"
+                    >
                         Cartografía del recorrido
                     </button>
 
@@ -129,21 +173,33 @@
                         type="button"
                         id="btn-trayectoria"
                         class="instrumento-btn"
-                        aria-pressed="false">
+                        aria-pressed="false"
+                    >
                         Mapa de trayectoria
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-recomendaciones"
+                        class="instrumento-btn"
+                        aria-pressed="false"
+                    >
+                        Recomendaciones
                     </button>
 
                 </nav>
 
-
-                <!-- CARTOGRAFÍA DEL RECORRIDO -->
+                <!-- =====================================
+                     INSTRUMENTO 1: CARTOGRAFÍA
+                ====================================== -->
 
                 <div id="instrumento-cartografia">
 
                     <section
                         id="panel-recorrido"
                         class="exercise-panel story-exercise active"
-                        data-exercise-panel="recorrido">
+                        data-exercise-panel="recorrido"
+                    >
 
                         <div class="story-nav-wrapper">
 
@@ -154,32 +210,54 @@
                             <div
                                 id="recorrido-navigation"
                                 class="journey-navigation story-journey-navigation"
-                                aria-label="Momentos del recorrido pedagógico">
-                            </div>
+                                aria-label="Momentos del recorrido pedagógico"
+                            ></div>
 
                         </div>
 
                         <div
                             id="cartografia-v2-indicadores"
-                            class="cv2-indicadores">
-                        </div>
+                            class="cv2-indicadores"
+                        ></div>
 
                         <article
                             id="story-chapter"
                             class="cv2-panel"
-                            aria-live="polite">
-                        </article>
+                            aria-live="polite"
+                        ></article>
 
                     </section>
 
                 </div>
 
+                <!-- =====================================
+                     INSTRUMENTO 2: MAPA DE TRAYECTORIA
+                ====================================== -->
 
-                <!-- MAPA DE TRAYECTORIA -->
+                <div
+                    id="instrumento-trayectoria"
+                    hidden
+                >
 
-                <div id="instrumento-trayectoria" hidden>
+                    <section
+                        id="trayectoria-v2"
+                    ></section>
 
-                    <section id="trayectoria-v2"></section>
+                </div>
+
+                <!-- =====================================
+                     INSTRUMENTO 3: RECOMENDACIONES
+                ====================================== -->
+
+                <div
+                    id="instrumento-recomendaciones"
+                    hidden
+                >
+
+                    <section
+                        id="recomendaciones-v2"
+                        aria-live="polite"
+                    ></section>
 
                 </div>
 
@@ -189,75 +267,164 @@
 
     </main>
 
+    <!-- =============================================
+         LIBRERÍAS
+    ============================================== -->
 
-    <!-- LIBRERÍA DE GRÁFICOS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"
+        defer
+    ></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
-
-    <!-- ARCHIVOS JAVASCRIPT -->
+    <!-- =============================================
+         ARCHIVOS JAVASCRIPT
+    ============================================== -->
 
     <script src="js/app.js" defer></script>
+
     <script src="js/cartografia-v2.js" defer></script>
+
     <script src="js/trayectoria-v2.js" defer></script>
 
+    <script src="js/recomendaciones-v2.js" defer></script>
 
-    <!-- NAVEGACIÓN ENTRE INSTRUMENTOS -->
+    <!-- =============================================
+         NAVEGACIÓN ENTRE INSTRUMENTOS
+    ============================================== -->
 
     <script>
 
-        const btnCartografia = document.getElementById('btn-cartografia');
-        const btnTrayectoria = document.getElementById('btn-trayectoria');
+        (() => {
 
-        const panelCartografia = document.getElementById('instrumento-cartografia');
-        const panelTrayectoria = document.getElementById('instrumento-trayectoria');
+            const instrumentos = {
 
-        const titulo = document.getElementById('instrumento-titulo');
-        const descripcion = document.getElementById('instrumento-descripcion');
+                cartografia: {
 
-        function seleccionarInstrumento(instrumento) {
+                    boton: document.getElementById(
+                        'btn-cartografia'
+                    ),
 
-            const esCartografia = instrumento === 'cartografia';
+                    panel: document.getElementById(
+                        'instrumento-cartografia'
+                    ),
 
-            panelCartografia.hidden = !esCartografia;
-            panelTrayectoria.hidden = esCartografia;
+                    titulo: 'Cartografía del recorrido',
 
-            btnCartografia.classList.toggle('is-active', esCartografia);
-            btnTrayectoria.classList.toggle('is-active', !esCartografia);
+                    descripcion:
+                        'Exploración de las experiencias de participación desde las dimensiones de la investigación.'
 
-            btnCartografia.setAttribute('aria-pressed', esCartografia);
-            btnTrayectoria.setAttribute('aria-pressed', !esCartografia);
+                },
 
-            if (esCartografia) {
+                trayectoria: {
 
-                titulo.textContent = 'Cartografía del recorrido';
+                    boton: document.getElementById(
+                        'btn-trayectoria'
+                    ),
+
+                    panel: document.getElementById(
+                        'instrumento-trayectoria'
+                    ),
+
+                    titulo: 'Mapa de trayectoria',
+
+                    descripcion:
+                        'Exploración de las experiencias, aprendizajes y propuestas colectivas de los docentes.'
+
+                },
+
+                recomendaciones: {
+
+                    boton: document.getElementById(
+                        'btn-recomendaciones'
+                    ),
+
+                    panel: document.getElementById(
+                        'instrumento-recomendaciones'
+                    ),
+
+                    titulo: 'Recomendaciones de los docentes',
+
+                    descripcion:
+                        'Propuestas para fortalecer la experiencia pedagógica y cultural de Clases de Película y sus aportes a los estudiantes.'
+
+                }
+
+            };
+
+            const titulo = document.getElementById(
+                'instrumento-titulo'
+            );
+
+            const descripcion = document.getElementById(
+                'instrumento-descripcion'
+            );
+
+            function seleccionarInstrumento(nombre) {
+
+                const seleccionado = instrumentos[nombre];
+
+                if (!seleccionado) return;
+
+                Object.entries(instrumentos).forEach(
+                    ([clave, instrumento]) => {
+
+                        const activo = clave === nombre;
+
+                        instrumento.panel.hidden = !activo;
+
+                        instrumento.boton.classList.toggle(
+                            'is-active',
+                            activo
+                        );
+
+                        instrumento.boton.setAttribute(
+                            'aria-pressed',
+                            String(activo)
+                        );
+
+                    }
+                );
+
+                titulo.textContent = seleccionado.titulo;
 
                 descripcion.textContent =
-                    'Exploración de las experiencias de participación desde las dimensiones de la investigación.';
+                    seleccionado.descripcion;
 
-            } else {
+                /* ACTUALIZACIÓN DE LOS GRÁFICOS */
 
-                titulo.textContent = 'Mapa de trayectoria';
+                requestAnimationFrame(() => {
 
-                descripcion.textContent =
-                    'Exploración de las experiencias, aprendizajes y propuestas colectivas de los docentes.';
+                    window.dispatchEvent(
+                        new Event('resize')
+                    );
+
+                });
+
+                setTimeout(() => {
+
+                    window.dispatchEvent(
+                        new Event('resize')
+                    );
+
+                }, 150);
 
             }
 
-            requestAnimationFrame(() => {
-                window.dispatchEvent(new Event('resize'));
-            });
+            Object.entries(instrumentos).forEach(
+                ([nombre, instrumento]) => {
 
-        }
+                    instrumento.boton.addEventListener(
+                        'click',
+                        () => seleccionarInstrumento(nombre)
+                    );
 
-        btnCartografia.addEventListener('click', () => {
-            seleccionarInstrumento('cartografia');
-        });
+                }
+            );
 
-        btnTrayectoria.addEventListener('click', () => {
-            seleccionarInstrumento('trayectoria');
-        });
+        })();
 
     </script>
 
 </body>
+
 </html>
