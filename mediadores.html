@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clases de Película | Mediadores</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/trayectoria-v2.css">
+  <style>
+    .actor-nav {display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+    .actor-nav a,.actor-nav strong {padding:12px 24px;border-radius:8px;border:1px solid #dcd5e4;text-decoration:none;color:#503477;background:white}
+    .actor-nav strong {background:#503477;color:white}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Clases de Película</span></div>
+      <span>Borrador de análisis · V2</span>
+    </div>
+  </header>
+  <main class="app-main">
+    <section class="app-view active">
+      <div class="content-container">
+        <div class="page-heading docentes-heading">
+          <p class="section-label">Mediadores</p>
+          <h1>Cartografía del recorrido</h1>
+          <p>Exploración de las experiencias de mediación desde las dimensiones de la investigación.</p>
+          <nav class="actor-nav" aria-label="Actores de la investigación">
+            <a href="index.html">Docentes</a>
+            <strong aria-current="page">Mediadores</strong>
+          </nav>
+        </div>
+        <article id="trayectoria-v2" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
+  <script src="js/mediadores-v2.js" defer></script>
+</body>
+</html>
