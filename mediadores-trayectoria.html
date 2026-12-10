@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Clases de Película | Mediadores</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/trayectoria-v2.css">
+
+    <style>
+        .instrumentos-nav {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .instrumento-btn {
+            padding: 12px 24px;
+            border: 1px solid #dcd4e5;
+            border-radius: 8px;
+            background: #fff;
+            color: #503477;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .instrumento-btn:hover {
+            background: #f1edf5;
+        }
+
+        .instrumento-btn.is-active {
+            background: #503477;
+            color: white;
+            border-color: #503477;
+        }
+
+        .main-nav .nav-link {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">Clases de Película</span>
+            </div>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+
+                <a href="index.html" class="nav-link">
+                    Docentes
+                </a>
+
+                <a href="mediadores.html" class="nav-link active">
+                    Mediadores
+                </a>
+
+            </nav>
+
+            <span class="cv2-draft">
+                Borrador de análisis · V2
+            </span>
+
+        </div>
+
+    </header>
+
+    <main class="app-main">
+
+        <section class="app-view active">
+
+            <div class="content-container">
+
+                <div class="page-heading docentes-heading">
+
+                    <p class="section-label">Mediadores</p>
+
+                    <h1>Mapa de trayectoria</h1>
+
+                    <p>
+                        Exploración de las experiencias, aprendizajes
+                        y propuestas colectivas de los mediadores.
+                    </p>
+
+                    <nav class="instrumentos-nav">
+
+                        <a href="mediadores.html"
+                           class="instrumento-btn">
+                            Cartografía del recorrido
+                        </a>
+
+                        <a href="mediadores-trayectoria.html"
+                           class="instrumento-btn is-active"
+                           aria-current="page">
+                            Mapa de trayectoria
+                        </a>
+
+                    </nav>
+
+                </div>
+
+                <article
+                    id="trayectoria-v2"
+                    data-actor="mediadores"
+                    aria-live="polite">
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"
+        defer>
+    </script>
+
+    <script src="js/trayectoria-v2.js" defer></script>
+
+</body>
+</html>
