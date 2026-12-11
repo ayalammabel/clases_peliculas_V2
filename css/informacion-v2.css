@@ -1,0 +1,251 @@
+/* =====================================================
+   INFORMACIÓN V2
+   Marco de análisis cualitativo
+   Clases de Película
+   ===================================================== */
+
+
+/* CONTENEDOR GENERAL */
+
+#informacion-v2 {
+    width: 100%;
+    min-width: 0;
+    margin-top: 32px;
+    margin-bottom: 48px;
+}
+
+
+/* SELECTOR DE DIMENSIONES Y SUBDIMENSIONES */
+
+.iv2-nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 28px 0;
+}
+
+.iv2-btn {
+    padding: 12px 24px;
+    border: 1px solid #dcd4e5;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #503477;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.iv2-btn:hover {
+    background: #f1edf5;
+}
+
+.iv2-btn.is-active {
+    background: #503477;
+    border-color: #503477;
+    color: #ffffff;
+}
+
+.iv2-btn:focus-visible {
+    outline: 2px solid #76549a;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   DIMENSIONES
+   ===================================================== */
+
+.iv2-dimensiones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.iv2-dimension-card {
+    background: #ffffff;
+    border: 1px solid #dedbe2;
+    border-radius: 12px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.iv2-dimension-card h2 {
+    color: #503477;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+
+.iv2-dimension-card p {
+    color: #45404a;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* =====================================================
+   SUBDIMENSIONES
+   ===================================================== */
+
+.iv2-subdimensiones {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+/* GRUPO POR DIMENSIÓN */
+
+.iv2-grupo {
+    background: #ffffff;
+    border: 1px solid #dedbe2;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.iv2-grupo-titulo {
+    color: #503477;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5dfea;
+}
+
+
+/* CONTENEDOR DE SUBDIMENSIONES */
+
+.iv2-grupo-contenido {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* TARJETAS DE SUBDIMENSIONES */
+
+.iv2-subdimension {
+    background: #f5f2f8;
+    border: 1px solid #e8e1ee;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.iv2-subdimension h3 {
+    color: #503477;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.iv2-subdimension p {
+    color: #45404a;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+    margin: 0;
+}
+
+
+/* =====================================================
+   MENSAJES DE CARGA Y ERROR
+   ===================================================== */
+
+.iv2-mensaje {
+    background: #ffffff;
+    border: 1px dashed #dcd4e5;
+    border-radius: 10px;
+    color: #77717d;
+    padding: 28px;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =====================================================
+   DISEÑO RESPONSIVO
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .iv2-dimensiones {
+        grid-template-columns: 1fr;
+    }
+
+    .iv2-grupo-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .iv2-dimension-card,
+    .iv2-grupo {
+        padding: 24px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    #informacion-v2 {
+        margin-top: 24px;
+        margin-bottom: 32px;
+    }
+
+    .iv2-nav {
+        gap: 10px;
+    }
+
+    .iv2-btn {
+        padding: 11px 18px;
+        font-size: 14px;
+        flex: 1;
+    }
+
+    .iv2-dimensiones,
+    .iv2-subdimensiones {
+        gap: 16px;
+    }
+
+    .iv2-dimension-card,
+    .iv2-grupo {
+        padding: 20px;
+    }
+
+    .iv2-dimension-card h2,
+    .iv2-grupo-titulo {
+        font-size: 19px;
+    }
+
+    .iv2-subdimension {
+        padding: 16px;
+    }
+
+    .iv2-subdimension h3 {
+        font-size: 16px;
+    }
+
+    .iv2-dimension-card p,
+    .iv2-subdimension p {
+        font-size: 14px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .iv2-btn {
+        transition: none;
+    }
+
+}
