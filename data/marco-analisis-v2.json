@@ -1,0 +1,156 @@
+{
+  "dimensiones": [
+    {
+      "id": "D01",
+      "nombre": "Apropiación y conocimientos",
+      "descripcion": "Comprende los conocimientos que las personas desarrollan sobre el cine, las películas, el lenguaje audiovisual, el cine colombiano y los espacios donde circula. Incluye la capacidad para interpretar, reflexionar y construir sentidos a partir de las obras audiovisuales, así como la apropiación del cine como forma de comprender la realidad social y cultural."
+    },
+    {
+      "id": "D02",
+      "nombre": "Actitudes frente al cine y lo cinematográfico",
+      "descripcion": "Comprende las opiniones, valoraciones, intereses, motivaciones y disposiciones frente a la oferta cultural y el entorno del cine colombiano, incluyendo la asistencia a salas de exhibición y las experiencias de encuentro, reflexión y conversación alrededor de las obras audiovisuales."
+    },
+    {
+      "id": "D03",
+      "nombre": "Emociones y experiencias",
+      "descripcion": "Comprende las emociones, sensaciones, identificaciones y experiencias subjetivas que surgen durante y después de la proyección de una película, así como las formas de vivir la experiencia cinematográfica y relacionarse con los espacios, historias, personajes y realidades representadas en pantalla."
+    },
+    {
+      "id": "D04",
+      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "descripcion": "Comprende las acciones y comportamientos mediante los cuales las personas acceden, participan e interactúan con la oferta cultural y el entorno del cine colombiano. Incluye las formas de acceso, los espacios y la frecuencia de consumo audiovisual, la búsqueda de contenidos y las prácticas de participación e intercambio alrededor del cine."
+    },
+    {
+      "id": "D05",
+      "nombre": "Aportes a la vida social y cultural",
+      "descripcion": "Comprende los aprendizajes, reflexiones y aportes percibidos a partir de la participación en Clases de Película, especialmente en relación con la comprensión de otras realidades, el reconocimiento de la diversidad, el diálogo con otras personas y la vinculación con la vida cultural y social."
+    },
+    {
+      "id": "D06",
+      "nombre": "Otras",
+      "descripcion": "Agrupa aspectos complementarios de la experiencia que no se enmarcan directamente en las dimensiones principales de la investigación, pero que contribuyen a su comprensión, particularmente las condiciones de participación, la apropiación pedagógica y los procesos de acompañamiento y continuidad."
+    }
+  ],
+  "subdimensiones": [
+    {
+      "id": "S01",
+      "dimension": "D01",
+      "nombre": "Conocimiento",
+      "descripcion": "Conocimientos y referentes que las personas tienen sobre la oferta cultural y el entorno del cine colombiano, incluyendo películas, realizadores, espacios, actividades y circuitos de exhibición y mediación que favorecen el acceso, la circulación y el encuentro con el cine."
+    },
+    {
+      "id": "S02",
+      "dimension": "D01",
+      "nombre": "Lenguaje audiovisual",
+      "descripcion": "Comprensión de los elementos narrativos, visuales y sonoros que intervienen en la construcción de una obra audiovisual."
+    },
+    {
+      "id": "S03",
+      "dimension": "D01",
+      "nombre": "Interpretación y lectura crítica",
+      "descripcion": "Capacidad para comprender mensajes, significados, perspectivas y problemáticas presentes en las obras audiovisuales."
+    },
+    {
+      "id": "S04",
+      "dimension": "D02",
+      "nombre": "Valoración e interés",
+      "descripcion": "Opiniones, percepciones e intereses que las personas desarrollan frente a la oferta cultural y el entorno del cine colombiano, así como su disposición a seguir explorando películas, realizadores, géneros o temáticas después de la experiencia."
+    },
+    {
+      "id": "S05",
+      "dimension": "D02",
+      "nombre": "Disposición a participar y compartir",
+      "descripcion": "Interés en asistir nuevamente a funciones, actividades de mediación o eventos relacionados con el cine, así como el valor que las personas otorgan a vivir estas experiencias junto a otras personas."
+    },
+    {
+      "id": "S06",
+      "dimension": "D02",
+      "nombre": "Apertura a la reflexión social",
+      "descripcion": "Disposición a formular preguntas, reflexionar, escuchar otras perspectivas y conversar sobre temas sociales, culturales o personales abordados por las películas."
+    },
+    {
+      "id": "S07",
+      "dimension": "D03",
+      "nombre": "Reacciones emocionales",
+      "descripcion": "Emociones y sentimientos que despiertan las obras audiovisuales y las experiencias de mediación asociadas a la proyección."
+    },
+    {
+      "id": "S08",
+      "dimension": "D03",
+      "nombre": "Experiencia de participación",
+      "descripcion": "Sensaciones y valoraciones asociadas a la asistencia a una función, la proyección en pantalla grande y la experiencia de compartir el espacio con otros espectadores. Incluye las percepciones sobre el espacio, la mediación, la conversación y las condiciones en las que se desarrolla Clases de Película."
+    },
+    {
+      "id": "S09",
+      "dimension": "D03",
+      "nombre": "Identificación y significado personal",
+      "descripcion": "Formas en que las personas se reconocen, se sienten representadas o establecen vínculos con personajes, situaciones y contextos presentes en las películas, así como las huellas, reflexiones o resonancias que permanecen después de la proyección."
+    },
+    {
+      "id": "S10",
+      "dimension": "D04",
+      "nombre": "Consumo y uso de espacios",
+      "descripcion": "Frecuencia y formas en que las personas ven películas y otros contenidos audiovisuales, incluyendo los medios que utilizan, como plataformas digitales, televisión e internet; los espacios físicos a los que asisten, como salas de cine, Cinemateca, cineclubes y festivales; y las personas con quienes comparten la experiencia."
+    },
+    {
+      "id": "S11",
+      "dimension": "D04",
+      "nombre": "Trayectoria de vinculación",
+      "descripcion": "Formas en que las personas iniciaron su relación con el cine y su oferta cultural, incluyendo las personas, espacios, experiencias y motivaciones que influyeron en su acercamiento y en la continuidad de esta práctica."
+    },
+    {
+      "id": "S12",
+      "dimension": "D04",
+      "nombre": "Búsqueda y exploración de contenidos",
+      "descripcion": "Acciones realizadas para consultar carteleras, buscar información sobre películas o realizadores y descubrir contenidos, actividades o espacios cinematográficos."
+    },
+    {
+      "id": "S13",
+      "dimension": "D04",
+      "nombre": "Intercambio y participación alrededor del cine",
+      "descripcion": "Prácticas de conversación, mediación, recomendación y construcción compartida de interpretaciones y sentidos que acompañan la experiencia cinematográfica."
+    },
+    {
+      "id": "S14",
+      "dimension": "D05",
+      "nombre": "Comprensión y reconocimiento de otras realidades",
+      "descripcion": "Aportes percibidos de la experiencia cinematográfica para comprender, reflexionar y reconocer realidades, experiencias y perspectivas diferentes a las propias. El cine favorece el reconocimiento de la diversidad social, cultural y personal, así como procesos de aprendizaje, sensibilización y reflexión mediante el encuentro entre las realidades representadas y las vivencias de quienes participan."
+    },
+    {
+      "id": "S15",
+      "dimension": "D05",
+      "nombre": "Diálogo y convivencia",
+      "descripcion": "Contribuciones percibidas para intercambiar ideas, escuchar opiniones diferentes, conversar sobre los temas abordados por las películas y construir relaciones basadas en el respeto y la sana convivencia."
+    },
+    {
+      "id": "S16",
+      "dimension": "D05",
+      "nombre": "Creatividad e inspiración",
+      "descripcion": "Generación de nuevas ideas, preguntas, intereses o formas de expresión inspiradas en las películas, la oferta cultural y el entorno del cine colombiano, así como en las conversaciones surgidas durante la experiencia."
+    },
+    {
+      "id": "S17",
+      "dimension": "D05",
+      "nombre": "Participación cultural",
+      "descripcion": "Aportes percibidos de la experiencia cinematográfica al interés por participar en nuevas actividades culturales, espacios de encuentro o iniciativas relacionadas con la oferta cultural y el entorno del cine colombiano."
+    },
+    {
+      "id": "S18",
+      "dimension": "D06",
+      "nombre": "Condiciones de participación",
+      "descripcion": "Factores logísticos, institucionales y de acceso que facilitan o limitan la participación en el proyecto."
+    },
+    {
+      "id": "S19",
+      "dimension": "D06",
+      "nombre": "Apropiación pedagógica",
+      "descripcion": "Incorporación del cine y los recursos audiovisuales en las prácticas docentes, las metodologías de enseñanza y los contenidos curriculares."
+    },
+    {
+      "id": "S20",
+      "dimension": "D06",
+      "nombre": "Acompañamiento y continuidad",
+      "descripcion": "Procesos de preparación, acompañamiento, seguimiento y continuidad de las actividades asociadas al proyecto."
+    }
+  ]
+}
