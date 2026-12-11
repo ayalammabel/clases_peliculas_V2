@@ -1,0 +1,158 @@
+import pandas as pd
+import json
+from pathlib import Path
+from tkinter import Tk, filedialog
+
+# Seleccionar archivo Excel
+ventana = Tk()
+ventana.withdraw()
+ruta = filedialog.askopenfilename(
+    filetypes=[("Archivos Excel", "*.xlsx")]
+)
+ventana.destroy()
+
+if not ruta:
+    raise SystemExit("No se seleccionó ningún archivo.")
+
+ruta = Path(ruta)
+
+# Leer las cuatro hojas
+original = pd.read_excel(ruta, sheet_name="estudiantes_28_original")
+clasif = pd.read_excel(ruta, sheet_name="estudiantes_clasif_anecdotas")
+dim = pd.read_excel(ruta, sheet_name="estudiantes_dim_anecdotas")
+subdim = pd.read_excel(ruta, sheet_name="estudiantes_subdim_anecdotas")
+
+# Normalizar la tabla original
+original = original.iloc[:, :2].copy()
+original.columns = ["id_transcripcion", "transcripcion"]
+original = original.dropna(subset=["id_transcripcion"])
+original["id_transcripcion"] = original["id_transcripcion"].astype(int)
+
+# Normalizar la clasificación
+clasif = clasif.dropna(subset=["id_transcripcion"])
+clasif["id_transcripcion"] = clasif["id_transcripcion"].astype(int)
+
+base = len(original)
+
+ids_clasificados = set(
+    clasif.loc[
+        clasif["id_dimension"].isin(
+            ["D01", "D02", "D03", "D04", "D05", "D06"]
+        ),
+        "id_transcripcion"
+    ]
+)
+
+# Validar cobertura
+assert base == 612, "La base debe contener 612 respuestas."
+assert original["id_transcripcion"].is_unique
+assert set(original["id_transcripcion"]) == set(clasif["id_transcripcion"])
+assert len(clasif) == 794
+
+# Construir el JSON
+datos = {
+    "actor": "Estudiantes",
+    "instrumento": "Anécdotas de la experiencia",
+    "pregunta": "28. ¿Cuál es la anécdota que destacaría sobre su experiencia en Clases de Película?",
+    "indicadores": {
+        "estudiantes": base,
+        "aportes": len(ids_clasificados),
+        "dimensiones": 6,
+        "subdimensiones": 20
+    },
+    "metodologia": {
+        "unidad_analisis": "Respuesta individual del estudiante",
+        "base_general": base,
+        "base_dimensiones": base,
+        "clasificacion_multiple": True,
+        "nota": "Una respuesta puede estar asociada a varias dimensiones y subdimensiones. D07 y D08 son categorías complementarias sin subdimensiones."
+    },
+    "dimensiones": [],
+    "subdimensiones": [],
+    "transcripciones": [],
+    "clasificaciones": [],
+    "resultados_dimensiones": [],
+    "resultados_subdimensiones": []
+}
+
+# Dimensiones y sus resultados
+for _, fila in dim.iterrows():
+
+    codigo = fila["id_dimension"]
+    frecuencia = int(fila["frecuencia"])
+
+    datos["dimensiones"].append({
+        "id": codigo,
+        "nombre": fila["dimension"],
+        "tipo": "complementaria" if codigo in [
+            "D06", "D07", "D08"
+        ] else "principal",
+        "titulo_detalle": "Subdimensiones"
+    })
+
+    datos["resultados_dimensiones"].append({
+        "id_dimension": codigo,
+        "frecuencia": frecuencia,
+        "total_transcripciones": base,
+        "porcentaje": round(frecuencia / base * 100, 2)
+    })
+
+# Subdimensiones y sus resultados
+for _, fila in subdim.iterrows():
+
+    frecuencia = int(fila["frecuencia"])
+    total = int(fila["total_dimension"])
+
+    datos["subdimensiones"].append({
+        "id": fila["id_subdimension"],
+        "dimension": fila["id_dimension"],
+        "nombre": fila["subdimension"]
+    })
+
+    datos["resultados_subdimensiones"].append({
+        "id_dimension": fila["id_dimension"],
+        "id_subdimension": fila["id_subdimension"],
+        "frecuencia": frecuencia,
+        "total_dimension": total,
+        "porcentaje": round(
+            frecuencia / total * 100, 2
+        ) if total else 0
+    })
+
+# Respuestas originales
+for _, fila in original.iterrows():
+
+    identificador = int(fila["id_transcripcion"])
+
+    datos["transcripciones"].append({
+        "id_transcripcion": identificador,
+        "transcripcion": (
+            "" if pd.isna(fila["transcripcion"])
+            else str(fila["transcripcion"])
+        ),
+        "incluida": True
+    })
+
+# Clasificaciones
+for _, fila in clasif.iterrows():
+
+    datos["clasificaciones"].append({
+        "id_transcripcion": int(fila["id_transcripcion"]),
+        "id_dimension": fila["id_dimension"],
+        "id_subdimension": (
+            None if pd.isna(fila["id_subdimension"])
+            else fila["id_subdimension"]
+        )
+    })
+
+# Guardar archivo
+salida = ruta.parent / "estudiantes-anecdotas-v2.json"
+
+with open(salida, "w", encoding="utf-8") as archivo:
+    json.dump(datos, archivo, ensure_ascii=False, indent=2)
+
+print("JSON generado correctamente")
+print("Ruta:", salida)
+print("Respuestas:", len(datos["transcripciones"]))
+print("Clasificaciones:", len(datos["clasificaciones"]))
+print("Dimensiones identificadas en:", len(ids_clasificados), "respuestas")
