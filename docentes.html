@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Clases de Película | Resultados cualitativos</title>
+
+    <!-- ESTILOS GENERALES -->
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cartografia-v2.css">
+    <link rel="stylesheet" href="css/trayectoria-v2.css">
+    <link rel="stylesheet" href="css/recomendaciones-v2.css">
+
+    <style>
+
+        /* NAVEGACIÓN ENTRE INSTRUMENTOS */
+
+        .instrumentos-nav {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .instrumento-btn {
+            padding: 12px 24px;
+            border: 1px solid #dcd4e5;
+            border-radius: 8px;
+            background: #fff;
+            color: #503477;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .instrumento-btn:hover {
+            background: #f1edf5;
+        }
+
+        .instrumento-btn.is-active {
+            background: #503477;
+            color: white;
+            border-color: #503477;
+        }
+
+        .main-nav .nav-link {
+            text-decoration: none;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =============================================
+         ENCABEZADO GENERAL DEL SITIO
+    ============================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <div class="brand">
+
+                <span
+                    class="brand-mark"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="brand-name">
+                    Clases de Película
+                </span>
+
+            </div>
+
+            <!-- NAVEGACIÓN PRINCIPAL -->
+
+            <nav
+                class="main-nav"
+                aria-label="Navegación principal"
+            >
+
+                <a
+                    href="index.html"
+                    class="nav-link active"
+                    aria-current="page"
+                >
+                    Docentes
+                </a>
+
+                <a
+                    href="mediadores.html"
+                    class="nav-link"
+                >
+                    Mediadores
+                </a>
+
+                <a
+                    href="estudiantes.html"
+                    class="nav-link"
+                >
+                    Estudiantes
+                </a>
+
+                <a
+                    href="informacion.html"
+                    class="nav-link"
+                    style="text-decoration:none;"
+                >
+                    Información
+                </a>
+
+            </nav>
+
+            <img
+                src="assets/logo-bogota.png"
+                class="logo-bogota"
+                alt="Bogotá"
+            >
+
+        </div>
+
+    </header>
+
+    <!-- =============================================
+         CONTENIDO PRINCIPAL
+    ============================================== -->
+
+    <main class="app-main">
+
+        <section
+            id="view-docentes"
+            class="app-view active"
+        >
+
+            <div class="content-container">
+
+                <!-- ENCABEZADO DEL INSTRUMENTO -->
+
+                <div class="page-heading docentes-heading">
+
+                    <p class="section-label">
+                        Docentes
+                    </p>
+
+                    <h1 id="instrumento-titulo">
+                        Cartografía del recorrido
+                    </h1>
+
+                    <p id="instrumento-descripcion">
+                        Exploración de las experiencias de
+                        participación desde las dimensiones
+                        de la investigación.
+                    </p>
+
+                </div>
+
+                <!-- =====================================
+                     SELECTOR DE INSTRUMENTOS
+                ====================================== -->
+
+                <nav
+                    class="instrumentos-nav"
+                    aria-label="Instrumentos de docentes"
+                >
+
+                    <button
+                        type="button"
+                        id="btn-cartografia"
+                        class="instrumento-btn is-active"
+                        aria-pressed="true"
+                    >
+                        Cartografía del recorrido
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-trayectoria"
+                        class="instrumento-btn"
+                        aria-pressed="false"
+                    >
+                        Mapa de trayectoria
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-aportes"
+                        class="instrumento-btn"
+                        aria-pressed="false"
+                    >
+                        Aportes a la formación
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-recomendaciones"
+                        class="instrumento-btn"
+                        aria-pressed="false"
+                    >
+                        Recomendaciones
+                    </button>
+
+                </nav>
+
+                <!-- =====================================
+                     INSTRUMENTO 1: CARTOGRAFÍA
+                ====================================== -->
+
+                <div id="instrumento-cartografia">
+
+                    <section
+                        id="panel-recorrido"
+                        class="exercise-panel story-exercise active"
+                        data-exercise-panel="recorrido"
+                    >
+
+                        <div class="story-nav-wrapper">
+
+                            <p class="story-nav-label">
+                                Recorrido de la experiencia
+                            </p>
+
+                            <div
+                                id="recorrido-navigation"
+                                class="journey-navigation story-journey-navigation"
+                                aria-label="Momentos del recorrido pedagógico"
+                            ></div>
+
+                        </div>
+
+                        <div
+                            id="cartografia-v2-indicadores"
+                            class="cv2-indicadores"
+                        ></div>
+
+                        <article
+                            id="story-chapter"
+                            class="cv2-panel"
+                            aria-live="polite"
+                        ></article>
+
+                    </section>
+
+                </div>
+
+                <!-- =====================================
+                     INSTRUMENTO 2: MAPA DE TRAYECTORIA
+                ====================================== -->
+
+                <div
+                    id="instrumento-trayectoria"
+                    hidden
+                >
+
+                    <section
+                        id="trayectoria-v2"
+                    ></section>
+
+                </div>
+
+                <!-- =====================================
+                     INSTRUMENTO: APORTES A LA FORMACIÓN
+                ====================================== -->
+                
+                <div
+                    id="instrumento-aportes"
+                    hidden
+                >
+                
+                    <section
+                        id="aportes-v2"
+                        aria-live="polite"
+                    ></section>
+                
+                </div>
+
+                <!-- =====================================
+                     INSTRUMENTO 3: RECOMENDACIONES
+                ====================================== -->
+
+                <div
+                    id="instrumento-recomendaciones"
+                    hidden
+                >
+
+                    <section
+                        id="recomendaciones-v2"
+                        aria-live="polite"
+                    ></section>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="institutional-footer">
+        <div class="institutional-footer-container">
+            <img
+                src="assets/logo-observatorio.png"
+                class="logo-observatorio"
+                alt="Observatorio y Gestión del Conocimiento Cultural"
+            >
+            <div class="secretaria-logo">
+                <span>SECRETARÍA DE</span>
+                <strong>
+                    CULTURA, RECREACIÓN Y DEPORTE
+                </strong>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =============================================
+         LIBRERÍAS
+    ============================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"
+        defer
+    ></script>
+
+    <!-- =============================================
+         ARCHIVOS JAVASCRIPT
+    ============================================== -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/cartografia-v2.js" defer></script>
+
+    <script src="js/trayectoria-v2.js" defer></script>
+
+    <script src="js/recomendaciones-v2.js" defer></script>
+
+    <script src="js/aportes-v2.js" defer></script>
+
+    <!-- =============================================
+         NAVEGACIÓN ENTRE INSTRUMENTOS
+    ============================================== -->
+
+    <script>
+
+        (() => {
+
+            const instrumentos = {
+
+                cartografia: {
+
+                    boton: document.getElementById(
+                        'btn-cartografia'
+                    ),
+
+                    panel: document.getElementById(
+                        'instrumento-cartografia'
+                    ),
+
+                    titulo: 'Cartografía del recorrido',
+
+                    descripcion:
+                        'Exploración de las experiencias de participación desde las dimensiones de la investigación.'
+
+                },
+
+                trayectoria: {
+
+                    boton: document.getElementById(
+                        'btn-trayectoria'
+                    ),
+
+                    panel: document.getElementById(
+                        'instrumento-trayectoria'
+                    ),
+
+                    titulo: 'Mapa de trayectoria',
+
+                    descripcion:
+                        'Exploración de las experiencias, aprendizajes y propuestas colectivas de los docentes.'
+
+                },
+
+                aportes: {
+                
+                    boton: document.getElementById(
+                        'btn-aportes'
+                    ),
+                
+                    panel: document.getElementById(
+                        'instrumento-aportes'
+                    ),
+                
+                    titulo: 'Aportes a la formación',
+                
+                    descripcion:
+                        'Exploración de los aportes percibidos por los docentes en la formación académica y ciudadana de los estudiantes.'
+                
+                },
+
+                recomendaciones: {
+
+                    boton: document.getElementById(
+                        'btn-recomendaciones'
+                    ),
+
+                    panel: document.getElementById(
+                        'instrumento-recomendaciones'
+                    ),
+
+                    titulo: 'Recomendaciones de los docentes',
+
+                    descripcion:
+                        'Propuestas para fortalecer la experiencia pedagógica y cultural de Clases de Película y sus aportes a los estudiantes.'
+
+                }
+
+            };
+
+            const titulo = document.getElementById(
+                'instrumento-titulo'
+            );
+
+            const descripcion = document.getElementById(
+                'instrumento-descripcion'
+            );
+
+            function seleccionarInstrumento(nombre) {
+
+                const seleccionado = instrumentos[nombre];
+
+                if (!seleccionado) return;
+
+                Object.entries(instrumentos).forEach(
+                    ([clave, instrumento]) => {
+
+                        const activo = clave === nombre;
+
+                        instrumento.panel.hidden = !activo;
+
+                        instrumento.boton.classList.toggle(
+                            'is-active',
+                            activo
+                        );
+
+                        instrumento.boton.setAttribute(
+                            'aria-pressed',
+                            String(activo)
+                        );
+
+                    }
+                );
+
+                titulo.textContent = seleccionado.titulo;
+
+                descripcion.textContent =
+                    seleccionado.descripcion;
+
+                /* ACTUALIZACIÓN DE LOS GRÁFICOS */
+
+                requestAnimationFrame(() => {
+
+                    window.dispatchEvent(
+                        new Event('resize')
+                    );
+
+                });
+
+                setTimeout(() => {
+
+                    window.dispatchEvent(
+                        new Event('resize')
+                    );
+
+                }, 150);
+
+            }
+
+            Object.entries(instrumentos).forEach(
+                ([nombre, instrumento]) => {
+
+                    instrumento.boton.addEventListener(
+                        'click',
+                        () => seleccionarInstrumento(nombre)
+                    );
+
+                }
+            );
+
+        })();
+
+    </script>
+
+</body>
+
+</html>
