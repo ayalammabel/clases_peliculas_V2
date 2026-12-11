@@ -416,11 +416,12 @@
     }
 
     function crearGrafico(id, filas, tipo) {
-
+        filas = [...filas].sort(
+            (a, b) => Number(b.porcentaje) - Number(a.porcentaje)
+        );
         const contenedor = document.getElementById(id);
 
         if (!contenedor) return;
-
         if (!filas.length) {
 
             contenedor.innerHTML = `
