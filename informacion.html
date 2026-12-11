@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Clases de Película | Información</title>
+
+    <!-- ESTILOS GENERALES -->
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- ESTILOS DE INFORMACIÓN -->
+
+    <link rel="stylesheet" href="css/informacion-v2.css">
+
+    <style>
+
+        .main-nav .nav-link {
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO GENERAL DEL SITIO -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <div class="brand">
+
+                <span
+                    class="brand-mark"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="brand-name">
+                    Clases de Película
+                </span>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN PRINCIPAL -->
+
+            <nav
+                class="main-nav"
+                aria-label="Navegación principal"
+            >
+
+                <a
+                    href="index.html"
+                    class="nav-link"
+                >
+                    Docentes
+                </a>
+
+                <a
+                    href="mediadores.html"
+                    class="nav-link"
+                >
+                    Mediadores
+                </a>
+
+                <a
+                    href="estudiantes.html"
+                    class="nav-link"
+                >
+                    Estudiantes
+                </a>
+
+                <a
+                    href="informacion.html"
+                    class="nav-link active"
+                    aria-current="page"
+                >
+                    Información
+                </a>
+
+            </nav>
+
+
+            <span class="cv2-draft">
+                Borrador de análisis · V2
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="app-main">
+
+        <section
+            id="view-informacion"
+            class="app-view active"
+        >
+
+            <div class="content-container">
+
+
+                <!-- ENCABEZADO DE LA SECCIÓN -->
+
+                <div class="page-heading docentes-heading">
+
+                    <p class="section-label">
+                        Información
+                    </p>
+
+                    <h1>
+                        Marco de análisis cualitativo
+                    </h1>
+
+                    <p>
+                        Dimensiones y subdimensiones que orientan
+                        el análisis de las experiencias de docentes,
+                        mediadores y estudiantes en Clases de Película.
+                    </p>
+
+                </div>
+
+
+                <!-- SELECTOR DE CONTENIDOS -->
+
+                <nav
+                    class="iv2-nav"
+                    aria-label="Categorías de análisis"
+                >
+
+                    <button
+                        type="button"
+                        class="iv2-btn is-active"
+                        data-informacion-vista="dimensiones"
+                        aria-pressed="true"
+                        aria-controls="informacion-v2"
+                    >
+                        Dimensiones
+                    </button>
+
+                    <button
+                        type="button"
+                        class="iv2-btn"
+                        data-informacion-vista="subdimensiones"
+                        aria-pressed="false"
+                        aria-controls="informacion-v2"
+                    >
+                        Subdimensiones
+                    </button>
+
+                </nav>
+
+
+                <!-- CONTENEDOR DINÁMICO -->
+
+                <section
+                    id="informacion-v2"
+                    aria-label="Definiciones de las categorías de análisis"
+                    aria-live="polite"
+                >
+
+                    <p class="iv2-mensaje">
+                        Cargando información...
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script
+        src="js/informacion-v2.js"
+        defer
+    ></script>
+
+</body>
+
+</html>
