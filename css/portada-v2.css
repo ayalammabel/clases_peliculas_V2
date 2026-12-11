@@ -1,0 +1,295 @@
+/* =====================================================
+   PORTADA — CLASES DE PELÍCULA
+   ===================================================== */
+
+body.portada-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #f7f6f8;
+    margin: 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.portada-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.portada-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 65px 5%;
+    box-sizing: border-box;
+}
+
+/* TEXTOS DE LA PORTADA */
+
+.portada-etiqueta {
+    color: #503477;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 28px;
+}
+
+.portada-titulo {
+    color: #351754;
+    font-size: clamp(58px, 7.4vw, 120px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    margin: 0 0 32px;
+}
+
+.portada-descripcion {
+    color: #706b77;
+    font-size: clamp(18px, 1.6vw, 23px);
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 0 36px;
+}
+
+/* BOTÓN EXPLORAR RESULTADOS */
+
+.portada-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 26px;
+    background: #351754;
+    color: #ffffff;
+    border-radius: 32px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.portada-boton:hover {
+    background: #503477;
+    transform: translateY(-2px);
+}
+
+.portada-boton:focus-visible {
+    outline: 2px solid #76549a;
+    outline-offset: 4px;
+}
+
+/* COMPOSICIÓN DE CÍRCULOS */
+
+.portada-visual {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portada-circulo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    box-sizing: border-box;
+    border: 1px solid #d5cfdd;
+}
+
+.portada-circulo-exterior {
+    width: 100%;
+    height: 100%;
+}
+
+.portada-circulo-medio {
+    width: 76%;
+    height: 76%;
+}
+
+.portada-circulo-interior {
+    width: 50%;
+    height: 50%;
+    border-color: #e8c74f;
+}
+
+/* TEXTO CENTRAL DE LOS CÍRCULOS */
+
+.portada-conceptos {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: clamp(13px, 1.3vw, 18px);
+    font-weight: 700;
+    line-height: 1.65;
+}
+
+.portada-conceptos span {
+    display: block;
+}
+
+.portada-experiencia {
+    color: #351754;
+}
+
+.portada-aprendizaje {
+    color: #76549a;
+}
+
+.portada-transformacion {
+    color: #706b77;
+}
+
+/* IDENTIDAD INSTITUCIONAL */
+
+/* Mismos márgenes para encabezado y pie de página */
+
+.portada-page .header-container,
+.portada-page .institutional-footer-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 5%;
+    padding-right: 5%;
+    box-sizing: border-box;
+}
+
+.portada-page .logo-bogota {
+    width: 90px;
+    height: auto;
+}
+
+.portada-page .institutional-footer {
+    margin-top: 0;
+    padding: 18px 0;
+    background: #ffffff;
+    border-top: 1px solid #e5e3e7;
+}
+
+.portada-page .logo-observatorio {
+    width: 220px;
+    height: auto;
+}
+
+.portada-page .secretaria-logo {
+    color: #171717;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: right;
+}
+
+/* =====================================================
+   DISEÑO RESPONSIVO
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    .portada-container {
+        gap: 40px;
+    }
+
+    .portada-titulo {
+        font-size: clamp(54px, 7.5vw, 90px);
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .portada-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 50px 6%;
+    }
+
+    .portada-titulo {
+        font-size: clamp(60px, 10vw, 95px);
+    }
+
+    .portada-visual {
+        max-width: 380px;
+    }
+
+    .portada-conceptos {
+        font-size: 15px;
+    }
+
+    .portada-page .header-container {
+        flex-wrap: wrap;
+    }
+
+    .portada-page .main-nav {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .portada-container {
+        gap: 35px;
+        padding: 40px 6%;
+    }
+
+    .portada-titulo {
+        font-size: clamp(48px, 12vw, 72px);
+        margin-bottom: 24px;
+    }
+
+    .portada-descripcion {
+        font-size: 17px;
+    }
+
+    .portada-etiqueta {
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+
+    .portada-visual {
+        max-width: 290px;
+    }
+
+    .portada-conceptos {
+        font-size: 13px;
+    }
+
+    .portada-page .logo-bogota {
+        width: 68px;
+    }
+
+    .portada-page .logo-observatorio {
+        width: 180px;
+    }
+
+    .portada-page .secretaria-logo {
+        font-size: 12px;
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portada-boton {
+        transition: none;
+    }
+
+    .portada-boton:hover {
+        transform: none;
+    }
+
+}
