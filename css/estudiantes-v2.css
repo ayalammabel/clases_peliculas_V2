@@ -183,3 +183,92 @@
     }
 
 }
+
+/* ==========================================
+   RECUPERAR TARJETAS DE INDICADORES
+========================================== */
+
+#estudiantes-v2 .rv2-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 32px 0;
+}
+
+#estudiantes-v2 .rv2-indicador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 100px;
+    padding: 20px 14px;
+    background: #FFFFFF;
+    border: 1px solid #DEDBE3;
+    border-radius: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#estudiantes-v2 .rv2-indicador strong {
+    display: block;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 750;
+    color: #503477;
+}
+
+#estudiantes-v2 .rv2-indicador span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #68636F;
+}
+
+
+
+/* ==========================================
+   ESPACIADO DE LA PREGUNTA
+========================================== */
+
+#estudiantes-v2 .ev2-pregunta {
+    margin: 28px 0 32px;
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+========================================== */
+
+@media (max-width: 900px) {
+
+    #estudiantes-v2 .rv2-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #estudiantes-v2 .rv2-indicadores {
+        gap: 12px;
+    }
+
+    #estudiantes-v2 .rv2-indicador {
+        padding: 16px 10px;
+    }
+
+    #estudiantes-v2 .rv2-indicador strong {
+        font-size: 28px;
+    }
+
+    #estudiantes-v2 .ev2-perspectiva-destacado strong {
+        font-size: 30px;
+    }
+
+    #estudiantes-v2 .ev2-perspectiva-destacado p {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+}
