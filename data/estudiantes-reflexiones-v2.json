@@ -483,31 +483,131 @@
     }
   ],
   "clasificaciones": [
-    {"id_transcripcion": 4, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 7, "id_dimension": "D02", "id_subdimension": "S06"},
-    {"id_transcripcion": 7, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 8, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 9, "id_dimension": "D02", "id_subdimension": "S06"},
-    {"id_transcripcion": 14, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 15, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 16, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 23, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 23, "id_dimension": "D05", "id_subdimension": "S15"},
-    {"id_transcripcion": 24, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 26, "id_dimension": "D03", "id_subdimension": "S09"},
-    {"id_transcripcion": 28, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 29, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 31, "id_dimension": "D02", "id_subdimension": "S06"},
-    {"id_transcripcion": 31, "id_dimension": "D03", "id_subdimension": "S07"},
-    {"id_transcripcion": 31, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 37, "id_dimension": "D03", "id_subdimension": "S09"},
-    {"id_transcripcion": 39, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 40, "id_dimension": "D03", "id_subdimension": "S09"},
-    {"id_transcripcion": 46, "id_dimension": "D03", "id_subdimension": "S09"},
-    {"id_transcripcion": 48, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 53, "id_dimension": "D03", "id_subdimension": "S09"},
-    {"id_transcripcion": 55, "id_dimension": "D05", "id_subdimension": "S14"},
-    {"id_transcripcion": 57, "id_dimension": "D05", "id_subdimension": "S14"}
+    {
+      "id_transcripcion": 4,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 7,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 7,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 8,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 9,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 14,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 15,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 16,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 23,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 23,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 24,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 26,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 28,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 29,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 37,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 39,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 40,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 46,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 48,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 53,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 55,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 57,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    }
   ],
   "resultados_dimensiones": [
     {
@@ -548,25 +648,820 @@
     }
   ],
   "resultados_subdimensiones": [
-    {"id_dimension": "D01", "id_subdimension": "S01", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D01", "id_subdimension": "S02", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D01", "id_subdimension": "S03", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D02", "id_subdimension": "S04", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
-    {"id_dimension": "D02", "id_subdimension": "S05", "frecuencia": 0, "total_dimension": 3, "porcentaje": 0},
-    {"id_dimension": "D02", "id_subdimension": "S06", "frecuencia": 3, "total_dimension": 3, "porcentaje": 100},
-    {"id_dimension": "D03", "id_subdimension": "S07", "frecuencia": 1, "total_dimension": 6, "porcentaje": 16.67},
-    {"id_dimension": "D03", "id_subdimension": "S08", "frecuencia": 0, "total_dimension": 6, "porcentaje": 0},
-    {"id_dimension": "D03", "id_subdimension": "S09", "frecuencia": 5, "total_dimension": 6, "porcentaje": 83.33},
-    {"id_dimension": "D04", "id_subdimension": "S10", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D04", "id_subdimension": "S11", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D04", "id_subdimension": "S12", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D04", "id_subdimension": "S13", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D05", "id_subdimension": "S14", "frecuencia": 15, "total_dimension": 15, "porcentaje": 100},
-    {"id_dimension": "D05", "id_subdimension": "S15", "frecuencia": 1, "total_dimension": 15, "porcentaje": 6.67},
-    {"id_dimension": "D05", "id_subdimension": "S16", "frecuencia": 0, "total_dimension": 15, "porcentaje": 0},
-    {"id_dimension": "D05", "id_subdimension": "S17", "frecuencia": 0, "total_dimension": 15, "porcentaje": 0},
-    {"id_dimension": "D06", "id_subdimension": "S18", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D06", "id_subdimension": "S19", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0},
-    {"id_dimension": "D06", "id_subdimension": "S20", "frecuencia": 0, "total_dimension": 0, "porcentaje": 0}
+    {
+      "id_dimension": "D01",
+      "id_subdimension": "S01",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D01",
+      "id_subdimension": "S02",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D01",
+      "id_subdimension": "S03",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D02",
+      "id_subdimension": "S04",
+      "frecuencia": 0,
+      "total_dimension": 3,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D02",
+      "id_subdimension": "S05",
+      "frecuencia": 0,
+      "total_dimension": 3,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D02",
+      "id_subdimension": "S06",
+      "frecuencia": 3,
+      "total_dimension": 3,
+      "porcentaje": 100
+    },
+    {
+      "id_dimension": "D03",
+      "id_subdimension": "S07",
+      "frecuencia": 1,
+      "total_dimension": 6,
+      "porcentaje": 16.67
+    },
+    {
+      "id_dimension": "D03",
+      "id_subdimension": "S08",
+      "frecuencia": 0,
+      "total_dimension": 6,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D03",
+      "id_subdimension": "S09",
+      "frecuencia": 5,
+      "total_dimension": 6,
+      "porcentaje": 83.33
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S10",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S11",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S12",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S13",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S14",
+      "frecuencia": 15,
+      "total_dimension": 15,
+      "porcentaje": 100
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S15",
+      "frecuencia": 1,
+      "total_dimension": 15,
+      "porcentaje": 6.67
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S16",
+      "frecuencia": 0,
+      "total_dimension": 15,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S17",
+      "frecuencia": 0,
+      "total_dimension": 15,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D06",
+      "id_subdimension": "S18",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D06",
+      "id_subdimension": "S19",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    },
+    {
+      "id_dimension": "D06",
+      "id_subdimension": "S20",
+      "frecuencia": 0,
+      "total_dimension": 0,
+      "porcentaje": 0
+    }
+  ],
+  "clasificacion_perspectiva": [
+    {
+      "id_transcripcion": 1,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 2,
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva"
+    },
+    {
+      "id_transcripcion": 4,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 5,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 6,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 7,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 8,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 9,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 10,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 12,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 13,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 14,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 15,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 16,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 18,
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva"
+    },
+    {
+      "id_transcripcion": 19,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 20,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 21,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 23,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 24,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 25,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 26,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 27,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 28,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 29,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 30,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 32,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 33,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 34,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 36,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 37,
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva"
+    },
+    {
+      "id_transcripcion": 38,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 39,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 40,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 41,
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 42,
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado"
+    },
+    {
+      "id_transcripcion": 43,
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva"
+    },
+    {
+      "id_transcripcion": 44,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 45,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 46,
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva"
+    },
+    {
+      "id_transcripcion": 47,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 48,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 50,
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva"
+    },
+    {
+      "id_transcripcion": 52,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 53,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 55,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    },
+    {
+      "id_transcripcion": 57,
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva"
+    }
+  ],
+  "resultados_perspectiva": [
+    {
+      "id_perspectiva": "P01",
+      "perspectiva": "Cambio de perspectiva",
+      "frecuencia": 26,
+      "total_transcripciones": 48,
+      "porcentaje": 54.16666667
+    },
+    {
+      "id_perspectiva": "P02",
+      "perspectiva": "Cambio parcial de perspectiva",
+      "frecuencia": 6,
+      "total_transcripciones": 48,
+      "porcentaje": 12.5
+    },
+    {
+      "id_perspectiva": "P03",
+      "perspectiva": "Sin cambio de perspectiva",
+      "frecuencia": 9,
+      "total_transcripciones": 48,
+      "porcentaje": 18.75
+    },
+    {
+      "id_perspectiva": "P04",
+      "perspectiva": "No determinado",
+      "frecuencia": 7,
+      "total_transcripciones": 48,
+      "porcentaje": 14.58333333
+    }
+  ],
+  "clasificacion_mirada_principal": [
+    {
+      "id_transcripcion": 2,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 4,
+      "id_mirada": "M02",
+      "mirada": "La mirada hacia los otros"
+    },
+    {
+      "id_transcripcion": 6,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 7,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 8,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 9,
+      "id_mirada": "M01",
+      "mirada": "La mirada personal"
+    },
+    {
+      "id_transcripcion": 13,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 14,
+      "id_mirada": "M02",
+      "mirada": "La mirada hacia los otros"
+    },
+    {
+      "id_transcripcion": 15,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 16,
+      "id_mirada": "M02",
+      "mirada": "La mirada hacia los otros"
+    },
+    {
+      "id_transcripcion": 18,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 20,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 23,
+      "id_mirada": "M02",
+      "mirada": "La mirada hacia los otros"
+    },
+    {
+      "id_transcripcion": 24,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 26,
+      "id_mirada": "M01",
+      "mirada": "La mirada personal"
+    },
+    {
+      "id_transcripcion": 28,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 29,
+      "id_mirada": "M02",
+      "mirada": "La mirada hacia los otros"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 37,
+      "id_mirada": "M01",
+      "mirada": "La mirada personal"
+    },
+    {
+      "id_transcripcion": 39,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 40,
+      "id_mirada": "M01",
+      "mirada": "La mirada personal"
+    },
+    {
+      "id_transcripcion": 43,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 44,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 45,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 46,
+      "id_mirada": "M01",
+      "mirada": "La mirada personal"
+    },
+    {
+      "id_transcripcion": 47,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 48,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 50,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 52,
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado"
+    },
+    {
+      "id_transcripcion": 53,
+      "id_mirada": "M01",
+      "mirada": "La mirada personal"
+    },
+    {
+      "id_transcripcion": 55,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    },
+    {
+      "id_transcripcion": 57,
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo"
+    }
+  ],
+  "clasificacion_miradas": [
+    {
+      "id_transcripcion": 4,
+      "id_mirada": "M02",
+      "id_tematica": "TM03",
+      "tematica": "Reconocimiento de otras experiencias de vida"
+    },
+    {
+      "id_transcripcion": 7,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 8,
+      "id_mirada": "M03",
+      "id_tematica": "TM06",
+      "tematica": "Conflicto armado y desplazamiento"
+    },
+    {
+      "id_transcripcion": 9,
+      "id_mirada": "M01",
+      "id_tematica": "TM02",
+      "tematica": "Cuestionamiento de creencias"
+    },
+    {
+      "id_transcripcion": 14,
+      "id_mirada": "M02",
+      "id_tematica": "TM03",
+      "tematica": "Reconocimiento de otras experiencias de vida"
+    },
+    {
+      "id_transcripcion": 15,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 15,
+      "id_mirada": "M03",
+      "id_tematica": "TM07",
+      "tematica": "Desigualdades y privilegios"
+    },
+    {
+      "id_transcripcion": 16,
+      "id_mirada": "M02",
+      "id_tematica": "TM03",
+      "tematica": "Reconocimiento de otras experiencias de vida"
+    },
+    {
+      "id_transcripcion": 23,
+      "id_mirada": "M02",
+      "id_tematica": "TM04",
+      "tematica": "Empatía y relaciones interpersonales"
+    },
+    {
+      "id_transcripcion": 24,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 26,
+      "id_mirada": "M01",
+      "id_tematica": "TM02",
+      "tematica": "Cuestionamiento de creencias"
+    },
+    {
+      "id_transcripcion": 28,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 28,
+      "id_mirada": "M03",
+      "id_tematica": "TM07",
+      "tematica": "Desigualdades y privilegios"
+    },
+    {
+      "id_transcripcion": 29,
+      "id_mirada": "M02",
+      "id_tematica": "TM03",
+      "tematica": "Reconocimiento de otras experiencias de vida"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_mirada": "M02",
+      "id_tematica": "TM04",
+      "tematica": "Empatía y relaciones interpersonales"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_mirada": "M03",
+      "id_tematica": "TM07",
+      "tematica": "Desigualdades y privilegios"
+    },
+    {
+      "id_transcripcion": 37,
+      "id_mirada": "M01",
+      "id_tematica": "TM01",
+      "tematica": "Valoración de la propia vida"
+    },
+    {
+      "id_transcripcion": 39,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 40,
+      "id_mirada": "M01",
+      "id_tematica": "TM01",
+      "tematica": "Valoración de la propia vida"
+    },
+    {
+      "id_transcripcion": 46,
+      "id_mirada": "M01",
+      "id_tematica": "TM01",
+      "tematica": "Valoración de la propia vida"
+    },
+    {
+      "id_transcripcion": 48,
+      "id_mirada": "M03",
+      "id_tematica": "TM06",
+      "tematica": "Conflicto armado y desplazamiento"
+    },
+    {
+      "id_transcripcion": 53,
+      "id_mirada": "M01",
+      "id_tematica": "TM01",
+      "tematica": "Valoración de la propia vida"
+    },
+    {
+      "id_transcripcion": 55,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    },
+    {
+      "id_transcripcion": 57,
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales"
+    }
+  ],
+  "resultados_miradas": [
+    {
+      "id_mirada": "M01",
+      "mirada": "La mirada personal",
+      "frecuencia": 6,
+      "total_transcripciones": 32,
+      "porcentaje": 18.75
+    },
+    {
+      "id_mirada": "M02",
+      "mirada": "La mirada hacia los otros",
+      "frecuencia": 5,
+      "total_transcripciones": 32,
+      "porcentaje": 15.625
+    },
+    {
+      "id_mirada": "M03",
+      "mirada": "La mirada hacia el mundo",
+      "frecuencia": 10,
+      "total_transcripciones": 32,
+      "porcentaje": 31.25
+    },
+    {
+      "id_mirada": "M04",
+      "mirada": "Sin ámbito de reflexión especificado",
+      "frecuencia": 11,
+      "total_transcripciones": 32,
+      "porcentaje": 34.375
+    }
+  ],
+  "resultados_tematicas": [
+    {
+      "id_mirada": "M01",
+      "id_tematica": "TM01",
+      "tematica": "Valoración de la propia vida",
+      "frecuencia": 4,
+      "total_mirada": 6,
+      "porcentaje": 66.66666667
+    },
+    {
+      "id_mirada": "M01",
+      "id_tematica": "TM02",
+      "tematica": "Cuestionamiento de creencias",
+      "frecuencia": 2,
+      "total_mirada": 6,
+      "porcentaje": 33.33333333
+    },
+    {
+      "id_mirada": "M02",
+      "id_tematica": "TM03",
+      "tematica": "Reconocimiento de otras experiencias de vida",
+      "frecuencia": 4,
+      "total_mirada": 5,
+      "porcentaje": 80.0
+    },
+    {
+      "id_mirada": "M02",
+      "id_tematica": "TM04",
+      "tematica": "Empatía y relaciones interpersonales",
+      "frecuencia": 1,
+      "total_mirada": 5,
+      "porcentaje": 20.0
+    },
+    {
+      "id_mirada": "M03",
+      "id_tematica": "TM05",
+      "tematica": "Realidades sociales y territoriales",
+      "frecuencia": 8,
+      "total_mirada": 10,
+      "porcentaje": 80.0
+    },
+    {
+      "id_mirada": "M03",
+      "id_tematica": "TM06",
+      "tematica": "Conflicto armado y desplazamiento",
+      "frecuencia": 2,
+      "total_mirada": 10,
+      "porcentaje": 20.0
+    },
+    {
+      "id_mirada": "M03",
+      "id_tematica": "TM07",
+      "tematica": "Desigualdades y privilegios",
+      "frecuencia": 3,
+      "total_mirada": 10,
+      "porcentaje": 30.0
+    }
   ]
 }
+
