@@ -272,3 +272,9 @@
     }
 
 }
+
+/* Ocultar indicador destacado de cambio de perspectiva */
+
+#estudiantes-v2 .ev2-perspectiva-destacado {
+    display: none;
+}
