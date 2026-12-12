@@ -1,158 +1,7396 @@
-import pandas as pd
-import json
-from pathlib import Path
-from tkinter import Tk, filedialog
-
-# Seleccionar archivo Excel
-ventana = Tk()
-ventana.withdraw()
-ruta = filedialog.askopenfilename(
-    filetypes=[("Archivos Excel", "*.xlsx")]
-)
-ventana.destroy()
-
-if not ruta:
-    raise SystemExit("No se seleccionó ningún archivo.")
-
-ruta = Path(ruta)
-
-# Leer las cuatro hojas
-original = pd.read_excel(ruta, sheet_name="estudiantes_28_original")
-clasif = pd.read_excel(ruta, sheet_name="estudiantes_clasif_anecdotas")
-dim = pd.read_excel(ruta, sheet_name="estudiantes_dim_anecdotas")
-subdim = pd.read_excel(ruta, sheet_name="estudiantes_subdim_anecdotas")
-
-# Normalizar la tabla original
-original = original.iloc[:, :2].copy()
-original.columns = ["id_transcripcion", "transcripcion"]
-original = original.dropna(subset=["id_transcripcion"])
-original["id_transcripcion"] = original["id_transcripcion"].astype(int)
-
-# Normalizar la clasificación
-clasif = clasif.dropna(subset=["id_transcripcion"])
-clasif["id_transcripcion"] = clasif["id_transcripcion"].astype(int)
-
-base = len(original)
-
-ids_clasificados = set(
-    clasif.loc[
-        clasif["id_dimension"].isin(
-            ["D01", "D02", "D03", "D04", "D05", "D06"]
-        ),
-        "id_transcripcion"
-    ]
-)
-
-# Validar cobertura
-assert base == 612, "La base debe contener 612 respuestas."
-assert original["id_transcripcion"].is_unique
-assert set(original["id_transcripcion"]) == set(clasif["id_transcripcion"])
-assert len(clasif) == 794
-
-# Construir el JSON
-datos = {
-    "actor": "Estudiantes",
-    "instrumento": "Anécdotas de la experiencia",
-    "pregunta": "28. ¿Cuál es la anécdota que destacaría sobre su experiencia en Clases de Película?",
-    "indicadores": {
-        "estudiantes": base,
-        "aportes": len(ids_clasificados),
-        "dimensiones": 6,
-        "subdimensiones": 20
+{
+  "actor": "Estudiantes",
+  "instrumento": "Anécdotas de la experiencia",
+  "pregunta": "28. ¿Cuál es la anécdota que destacaría sobre su experiencia en Clases de Película?",
+  "indicadores": {
+    "estudiantes": 612,
+    "aportes": 384,
+    "dimensiones": 6,
+    "subdimensiones": 20
+  },
+  "metodologia": {
+    "unidad_analisis": "Respuesta individual del estudiante",
+    "base_general": 612,
+    "base_dimensiones": 612,
+    "clasificacion_multiple": true,
+    "nota": "Una respuesta puede estar asociada a varias dimensiones y subdimensiones. D07 y D08 son categorías complementarias sin subdimensiones."
+  },
+  "dimensiones": [
+    {
+      "id": "D01",
+      "nombre": "Apropiación y conocimientos",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
     },
-    "metodologia": {
-        "unidad_analisis": "Respuesta individual del estudiante",
-        "base_general": base,
-        "base_dimensiones": base,
-        "clasificacion_multiple": True,
-        "nota": "Una respuesta puede estar asociada a varias dimensiones y subdimensiones. D07 y D08 son categorías complementarias sin subdimensiones."
+    {
+      "id": "D02",
+      "nombre": "Actitudes frente al cine y lo cinematográfico",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
     },
-    "dimensiones": [],
-    "subdimensiones": [],
-    "transcripciones": [],
-    "clasificaciones": [],
-    "resultados_dimensiones": [],
-    "resultados_subdimensiones": []
+    {
+      "id": "D03",
+      "nombre": "Emociones y experiencias",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D04",
+      "nombre": "Prácticas y hábitos relacionados con la oferta cultural y entorno del cine colombiano",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D05",
+      "nombre": "Aportes a la vida social y cultural",
+      "tipo": "principal",
+      "titulo_detalle": "Subdimensiones"
+    },
+    {
+      "id": "D06",
+      "nombre": "Otras",
+      "tipo": "complementaria",
+      "titulo_detalle": "Categorías complementarias"
+    },
+    {
+      "id": "D07",
+      "nombre": "No sabe / No responde",
+      "tipo": "complementaria",
+      "titulo_detalle": "Sin subdimensiones"
+    },
+    {
+      "id": "D08",
+      "nombre": "Sin información suficiente",
+      "tipo": "complementaria",
+      "titulo_detalle": "Sin subdimensiones"
+    }
+  ],
+  "subdimensiones": [
+    {
+      "id": "S01",
+      "dimension": "D01",
+      "nombre": "Conocimiento"
+    },
+    {
+      "id": "S02",
+      "dimension": "D01",
+      "nombre": "Lenguaje audiovisual"
+    },
+    {
+      "id": "S03",
+      "dimension": "D01",
+      "nombre": "Interpretación y lectura crítica"
+    },
+    {
+      "id": "S04",
+      "dimension": "D02",
+      "nombre": "Valoración e interés"
+    },
+    {
+      "id": "S05",
+      "dimension": "D02",
+      "nombre": "Disposición a participar y compartir"
+    },
+    {
+      "id": "S06",
+      "dimension": "D02",
+      "nombre": "Apertura a la reflexión social"
+    },
+    {
+      "id": "S07",
+      "dimension": "D03",
+      "nombre": "Reacciones emocionales"
+    },
+    {
+      "id": "S08",
+      "dimension": "D03",
+      "nombre": "Experiencia de participación"
+    },
+    {
+      "id": "S09",
+      "dimension": "D03",
+      "nombre": "Identificación y significado personal"
+    },
+    {
+      "id": "S10",
+      "dimension": "D04",
+      "nombre": "Consumo y uso de espacios"
+    },
+    {
+      "id": "S11",
+      "dimension": "D04",
+      "nombre": "Trayectoria de vinculación"
+    },
+    {
+      "id": "S12",
+      "dimension": "D04",
+      "nombre": "Búsqueda y exploración de contenidos"
+    },
+    {
+      "id": "S13",
+      "dimension": "D04",
+      "nombre": "Intercambio y participación alrededor del cine"
+    },
+    {
+      "id": "S14",
+      "dimension": "D05",
+      "nombre": "Comprensión y reconocimiento de otras realidades"
+    },
+    {
+      "id": "S15",
+      "dimension": "D05",
+      "nombre": "Diálogo y convivencia"
+    },
+    {
+      "id": "S16",
+      "dimension": "D05",
+      "nombre": "Creatividad e inspiración"
+    },
+    {
+      "id": "S17",
+      "dimension": "D05",
+      "nombre": "Participación cultural"
+    },
+    {
+      "id": "S18",
+      "dimension": "D06",
+      "nombre": "Condiciones de participación"
+    },
+    {
+      "id": "S19",
+      "dimension": "D06",
+      "nombre": "Apropiación pedagógica"
+    },
+    {
+      "id": "S20",
+      "dimension": "D06",
+      "nombre": "Acompañamiento y continuidad"
+    }
+  ],
+  "transcripciones": [
+    {
+      "id_transcripcion": 1,
+      "transcripcion": "Aprender las clases de angulos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 2,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 3,
+      "transcripcion": "Divertido, social",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 4,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 5,
+      "transcripcion": "cuando empezo y pues pensé que no seria interesante pero viendo más y poniendo cuidado me di cuenta que es muuuy increible y pude aprender cosas buenas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 6,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 7,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 8,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 9,
+      "transcripcion": "Que hable y se rieron",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 10,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 11,
+      "transcripcion": "Todos los momentos han sido muy chéveres",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 12,
+      "transcripcion": "Me gusta mucho cómo interactúan con el público",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 13,
+      "transcripcion": "El compartir con demás personas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 14,
+      "transcripcion": "Me gustó mucho como nos explicaron",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 15,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 16,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 17,
+      "transcripcion": "Muy interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 18,
+      "transcripcion": "Muy chévere, la verdad me gustaría volver a estas actividades",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 19,
+      "transcripcion": "Es muy divertido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 20,
+      "transcripcion": "Que hable por primera vez xd",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 21,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 22,
+      "transcripcion": "Chévere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 23,
+      "transcripcion": "Las experiencias con los mediadores son buenas.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 24,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 25,
+      "transcripcion": "Las actividades que hacen y nos hacen reír",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 26,
+      "transcripcion": "La experiencia de ver una película con mis compañeros de colegio",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 27,
+      "transcripcion": "La realidad de lo q pasan muchas personas y lo difícil q la pasan",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 28,
+      "transcripcion": "Me gustan arto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 29,
+      "transcripcion": "Las explicaciones y las improvisaciones en escena",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 30,
+      "transcripcion": "Que fue muy interesante y activo la verdad fue súper agradable",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 31,
+      "transcripcion": "Una anécdota que destacaría fue cuando vimos una película en clase y después comentamos entre todos lo que habíamos entendido. Me gustó porque pudimos compartir opiniones diferentes.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 32,
+      "transcripcion": "Las calcas, siento que motivaban a diferentes personas a participar.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 33,
+      "transcripcion": "Me gustó mucho todas las situaciones que mostró cada cortometraje, son muy interesantes y dejan mucho que pensar y reflexionar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 34,
+      "transcripcion": "Cuando hacen actividades y dan risa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 35,
+      "transcripcion": "El método de enseñanza que manejan al momento de explicar algún elemento importante del cine",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 36,
+      "transcripcion": "Que es muy chevere y aprendonsobre muchas cosas llamativas me llevo eso.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 37,
+      "transcripcion": "Que como que soy niña de casa y nunca salgo a ningún lado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 38,
+      "transcripcion": "Las actividades dinámicas que aveces ponen los mediadores para explicarnos temas de películas o algunas otras recomendaciones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 39,
+      "transcripcion": "Fue divertida",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 40,
+      "transcripcion": "Las dinámicas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 41,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 42,
+      "transcripcion": "La primera presentación de todos y la crítica de la primera película (Virus Tropical)",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 43,
+      "transcripcion": "Todo estuvo divertido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 44,
+      "transcripcion": "La actuación improvisada y la sensación después de la película de la jauria",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 45,
+      "transcripcion": "Que se enseñaron las poses de cámara.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 46,
+      "transcripcion": "La reflexión de las oeliculaa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 47,
+      "transcripcion": "Los inicios y finales de cada sección, porque hay un momento para dar una introducción y para una reflexión",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 48,
+      "transcripcion": "Conocer cosas nuevas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 49,
+      "transcripcion": "Las reacciones del público ante los filmes proyectados",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 50,
+      "transcripcion": "Fue agradable el ámbiente y las películas y cortometrajes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 51,
+      "transcripcion": "Hacer los sonidos tiki tiki tiki",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 52,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 53,
+      "transcripcion": "Sería el cortometraje de dulce por que tiene buena anécdotas y son temas muy lindos que lo hacen reflexionar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 54,
+      "transcripcion": "Los reyes del mundo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 55,
+      "transcripcion": "La anécdota que descartaría sería que los acompañantes de la actividad son muy eficientes y pacientes con nosotros",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 56,
+      "transcripcion": "Que es un buen parche",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 57,
+      "transcripcion": "Aprender sobre los planos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 58,
+      "transcripcion": "Las charlas con los chicos de la cinemateca es algo bastante interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 59,
+      "transcripcion": "Ver la fotografia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 60,
+      "transcripcion": "Reflexionar después de haber visto la pelicula",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 61,
+      "transcripcion": "Los aprendizajes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 62,
+      "transcripcion": "Me hizo Reír muchísimo la improvisación del ceviche",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 63,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 64,
+      "transcripcion": "Si",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 65,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 66,
+      "transcripcion": "Farmear aura",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 67,
+      "transcripcion": "Que aprendí de la jauría",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 68,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 69,
+      "transcripcion": "Es muy chebre para analizar las película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 70,
+      "transcripcion": "La experiencia ganada a través de la clases",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 71,
+      "transcripcion": "Fui feliz en todo momento, amo a los interventores",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 72,
+      "transcripcion": "Batalla de aura",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 73,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 74,
+      "transcripcion": "Estas clases me ayudaron es aprender mas conceptos sobre cine y audiovisuales, cosa que me ayudara a futuro con mi carrera pensada",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 75,
+      "transcripcion": "La batalla de Aura JAJSJA :v",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 76,
+      "transcripcion": "Los reyes del mundo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 77,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 78,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 79,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 80,
+      "transcripcion": "Que deben de venir a ver películas acá",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 81,
+      "transcripcion": "La violencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 82,
+      "transcripcion": "Sobre los ángulos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 83,
+      "transcripcion": "No la entendí",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 84,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 85,
+      "transcripcion": "Nuevas películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 86,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 87,
+      "transcripcion": "La conversación en medio de la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 88,
+      "transcripcion": "Que es muy interactivo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 89,
+      "transcripcion": "es muy interactivo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 90,
+      "transcripcion": "Conocer un poco más del cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 91,
+      "transcripcion": "Que toca saber que contiene una pelicula",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 92,
+      "transcripcion": "Una experiencia nueva",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 93,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 94,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 95,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 96,
+      "transcripcion": "No conocía la cinemateca y luego vi q realmente pasaba muchas veces por aca",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 97,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 98,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 99,
+      "transcripcion": "El hecho de poder hablar libremente y expresarme durante la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 100,
+      "transcripcion": "Ver las películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 101,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 102,
+      "transcripcion": "Me gustan mucho las actividades",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 103,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 104,
+      "transcripcion": "Hablar sobre una película con la profesora",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 105,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 106,
+      "transcripcion": "La de los reyes del mundo en la parte final",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 107,
+      "transcripcion": "La hora",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 108,
+      "transcripcion": "La buena tarde que pase después de ver la película La fortaleza con mis compañeros de curso",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 109,
+      "transcripcion": "Se puede conocer más películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 110,
+      "transcripcion": "Que la mejor experiencia que se vive es cuando te representa algo de lo que vez",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 111,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 112,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 113,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 114,
+      "transcripcion": "Muy chebre",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 115,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 116,
+      "transcripcion": "Las realidades que muestran",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 117,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 118,
+      "transcripcion": "Que todo es muy dinámico y organizado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 119,
+      "transcripcion": "Conocer más sobre el cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 120,
+      "transcripcion": "Bien es muy buena ya que siempre ay actividades que son buenas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 121,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 122,
+      "transcripcion": "Que se siente como si uno estuviera en la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 123,
+      "transcripcion": "Mucho ruido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 124,
+      "transcripcion": "Muy buena ya que siempre suele ser muy organizado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 125,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 126,
+      "transcripcion": "Algo muy único ya que me ha echo explorar mucho para llegar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 127,
+      "transcripcion": "Que es una muy buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 129,
+      "transcripcion": "Destacó el hecho de que representaron la toma de niños para la trata de los mismos para la guerra y los secuestros generados por el ELN",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 130,
+      "transcripcion": "El ambiente",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 131,
+      "transcripcion": "Que es una experiencia buena ya que ayuda a conocer el talento que tenemos como país",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 132,
+      "transcripcion": "Cuando vimos búcaros esa me gusto mas pq es de fútbol y la vi toda",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 133,
+      "transcripcion": "Me rei mucho",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 134,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 135,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 136,
+      "transcripcion": "Me parece la buena",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 137,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 138,
+      "transcripcion": "Buena película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 139,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 140,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 141,
+      "transcripcion": "Las actividades interactivas propuestas por los muchachos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 142,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 143,
+      "transcripcion": "Algunas escenas dan un poco de risa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 144,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 145,
+      "transcripcion": "Que no todo es como uno lo piensa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 146,
+      "transcripcion": "el tingo tango",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 147,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 148,
+      "transcripcion": "La socialización",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 149,
+      "transcripcion": "El transporte y la madrugada",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 150,
+      "transcripcion": "Mas belleza",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 151,
+      "transcripcion": "El transporte y es levantarme más temprano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 152,
+      "transcripcion": "Efectos sonoros",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 153,
+      "transcripcion": "Llorar viendo una película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 154,
+      "transcripcion": "Cuando mataron a los papás de los niños",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 155,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 156,
+      "transcripcion": "Sobre la buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 157,
+      "transcripcion": "Que es demaciado buena , todo a la perfección",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 158,
+      "transcripcion": "Cuando me asuste en una escena inesperada de la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 159,
+      "transcripcion": "La primer vez que vine a ver Los Reyes del Mundo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 160,
+      "transcripcion": "Que son muy buenos enseñando",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 161,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 162,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 163,
+      "transcripcion": "Las muertes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 164,
+      "transcripcion": "Los sonidos que se recrearon con base a la película MONOS",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 165,
+      "transcripcion": "Sus relatos y historias",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 166,
+      "transcripcion": "Que podemos hablar libremente, reírnos, sorprendernos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 167,
+      "transcripcion": "Cuando nos enseñaron las clases de películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 168,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 169,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 170,
+      "transcripcion": "Entender distintas formas fotográficas de representar distintas emociones fue una experiencia que destacaría.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 171,
+      "transcripcion": "Una persona se le salio un gas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 172,
+      "transcripcion": "Cómo el cine Colombiano es igual de bueno e incluso mejor que otros que he visto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 173,
+      "transcripcion": "Que estuve callado y no me dormí",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 174,
+      "transcripcion": "tomar el TransMilenio Ajajja",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 175,
+      "transcripcion": "Las actividades que desarrollan los profesores",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 176,
+      "transcripcion": "Pues que es muy bueno muy divertido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 177,
+      "transcripcion": "Conocer más sobre el cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 178,
+      "transcripcion": "La impresión queda ver ciertas escenas, que uno queda como en shock",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 179,
+      "transcripcion": "La convivencia con lo que conecta la película y participación de las personas que vienen",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 180,
+      "transcripcion": "Que siempre son respetuoso",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 181,
+      "transcripcion": "La introducción que dieron en este caso sobre lo sonoro de la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 182,
+      "transcripcion": "Chevere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 183,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 184,
+      "transcripcion": "El shock de algunas escenas de la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 185,
+      "transcripcion": "que es una experiencia vivida,muy buena y es muy productivo para nosotros los estudiantes venir a este tipo de actividades y también nos demuestran que en Colombia también hay talento cineasta",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 186,
+      "transcripcion": "Fue una experiencia muy cómoda y reflexiva, varias personas entendían el humor de la película o identificaba ciertas partes de la película, ya sea como graciosas, buenas, malas, etc.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 187,
+      "transcripcion": "La emoción y reflexión que se puede sacar al ver cómo se vive durante un secuestro o al estar en un grupo al margen de la ley",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 188,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 189,
+      "transcripcion": "Una actividad única e interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 190,
+      "transcripcion": "Lo didáctico que es",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 191,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 192,
+      "transcripcion": "Las películas son interesantes y hay varios espacios de participación",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 193,
+      "transcripcion": "Me gustan mucho las actividades que hacen los mediadores después de la película para entender más sobre el cine",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 194,
+      "transcripcion": "El realismo y los temas en cada película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 195,
+      "transcripcion": "Bien me hace muchas veces analizar las películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 196,
+      "transcripcion": "Son interesantes las películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 197,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 198,
+      "transcripcion": "Cuando todos hicimos sonidos de animales, lluvia o de los Monos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 199,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 200,
+      "transcripcion": "Que es chévere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 201,
+      "transcripcion": "Las opiniones de mis compañeros",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 202,
+      "transcripcion": "Los sonidos q recrearon mediante los estudiantes y personas q estábamos en la sala",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 203,
+      "transcripcion": "Que estaba muy entretenida",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 204,
+      "transcripcion": "El como muestran mas la realidad que hay en colombia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 205,
+      "transcripcion": "Fuimos a la Cinemateca con el colegio y tuvimos la oportunidad de ver una película , Fue una experiencia agradable porque salimos de la rutina y disfrutamos de una actividad diferente.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 206,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 207,
+      "transcripcion": "Los sonidos, que se realizan en las películas y como se pueden hacer",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 208,
+      "transcripcion": "Pues q es muy buena las películas q presentan en la cinemateca y q son interesantes y q son cosas de la vida real q pasan en la vida cotidiana",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 209,
+      "transcripcion": "Lo que más destaco fue cuando intentamos filmar una escena dramática y no parábamos de reírnos por los errores en los diálogos. Nos tomó muchas tomas, pero el resultado final quedó excelente.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 210,
+      "transcripcion": "Las actividades son muy divertidas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 211,
+      "transcripcion": "poder conocer, y entender algunas culturas o ver la otra cara de como viven las personajes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 212,
+      "transcripcion": "Una anécdota que destacaría fue aprender a contar historias y expresar mis ideas a través del cine.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 213,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 214,
+      "transcripcion": "Las actividades que son muy divertidas y didacticas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 215,
+      "transcripcion": "La diversidad",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 216,
+      "transcripcion": "El conocer más sobre lo que pasa en Colombia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 217,
+      "transcripcion": "Una de las anécdotas que destacaría sería aprender a contar historias, hacer sonidos, y el interés sobre el cine",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 218,
+      "transcripcion": "Las películas son muy interesantes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 219,
+      "transcripcion": "Creo que las dinámicas que hacen y lo libre que uno se puede sentir cuando participa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 220,
+      "transcripcion": "Que es es algo que nos enseña",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 221,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 222,
+      "transcripcion": "Que nos venimos en carro y casi nos vomitamos JAJAJAJA",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 223,
+      "transcripcion": "Es muy divertido y las actividades que hacen y me hable con alguien de el otro colegio por las actividades",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 224,
+      "transcripcion": "Me Gusta Que Uno Puede Expresar Lo Que Siente Sin Importar Que Pueda Suceder Obviamente Con Respeto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 225,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 226,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 227,
+      "transcripcion": "Los sonidos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 228,
+      "transcripcion": "Muy interesante y curioso",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 229,
+      "transcripcion": "Que es divertido aprender más del cine colombiano ya que nos muestran la realidad de algunas personas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 230,
+      "transcripcion": "Películas sorprendentes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 231,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 232,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 233,
+      "transcripcion": "Confusas y un poco extrañas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 234,
+      "transcripcion": "Muy buena idea pero no solo deberían mostrar cine Colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 235,
+      "transcripcion": "Grabaciónes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 236,
+      "transcripcion": "El impacto que da la película y la enseñanza que nos da sobre la fotografía",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 237,
+      "transcripcion": "Me gustaron las actividades",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 238,
+      "transcripcion": "Que es muy bueno y dejan buenas enseñansas o reflexiones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 239,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 240,
+      "transcripcion": "El tema abordado de como hacen las películas y sobre como abordan temas sensibles",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 241,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 242,
+      "transcripcion": "Hablan por hablar o Hacen aportes poco inteligentes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 243,
+      "transcripcion": "Experimentar algo nuevo es vivir algo nuevo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 244,
+      "transcripcion": "Pude aprender a hacer el sonido de búho/lechuza",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 245,
+      "transcripcion": "Tenía hambre",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 246,
+      "transcripcion": "Soprendente",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 247,
+      "transcripcion": "Me pareció chevere pero me dió hambre",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 248,
+      "transcripcion": "Los momentos de interacción",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 249,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 250,
+      "transcripcion": "Que me gusto el realismo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 251,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 252,
+      "transcripcion": "Me dejo varias intrigas y abrió mi percepción sobre como ver el pais",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 253,
+      "transcripcion": "Sentía rabia por algunas situaciones o escenas, se sentía muy real.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 254,
+      "transcripcion": "Pues me daba como rabia avecwa por las escenas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 255,
+      "transcripcion": "El impacto que deja la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 256,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 257,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 258,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 259,
+      "transcripcion": "Risas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 260,
+      "transcripcion": "Las risas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 261,
+      "transcripcion": "Maltrato animal",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 262,
+      "transcripcion": "Estuvo chevere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 263,
+      "transcripcion": "Algunas entretenidas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 264,
+      "transcripcion": "Aprendí a realizar los sonidos ambientales.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 265,
+      "transcripcion": "La inmersión en la pelicula",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 266,
+      "transcripcion": "Diferentes historias en Colombia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 267,
+      "transcripcion": "Muy interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 268,
+      "transcripcion": "El debate sobre los hinchas y el final de la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 269,
+      "transcripcion": "Me quede dormido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 270,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 271,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 273,
+      "transcripcion": "La musica",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 274,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 275,
+      "transcripcion": "hablar de la pelicula",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 276,
+      "transcripcion": "conversar sobre escenas fuertes de la película con mis compañeras",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 277,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 278,
+      "transcripcion": "Me reí mucho con una escena",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 279,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 280,
+      "transcripcion": "Que es raro",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 281,
+      "transcripcion": "Las guerrillas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 282,
+      "transcripcion": "Que sigan dando más información sobre ellas y que sigan dando seguimiento a las películas Colombianas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 283,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 284,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 285,
+      "transcripcion": "Muy bueno todo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 287,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 288,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 289,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 290,
+      "transcripcion": "Que estuvo buena",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 291,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 292,
+      "transcripcion": "Que disponen todo para que uno se interese mas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 293,
+      "transcripcion": "Gracias y compañerismo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 294,
+      "transcripcion": "Estuvo muy chevere aprendí mucho",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 295,
+      "transcripcion": "El poder opinar con mis amigos de las situaciones que se ve en el cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 296,
+      "transcripcion": "Que las películas son muy sensibles pero me gustaro",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 297,
+      "transcripcion": "Las buenas escenas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 298,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 299,
+      "transcripcion": "La conversación que se formó con los colegios",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 300,
+      "transcripcion": "Cuando nos un señor x nos hizo parar de la nada",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 301,
+      "transcripcion": "Conflicto armado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 302,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 303,
+      "transcripcion": "Es muy divertido y es interesante hablar sobre la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 304,
+      "transcripcion": "Cuando no me daban tiempo para hablar todo lo que yo quería hablar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 305,
+      "transcripcion": "Son muy cheveres me gustaría tener más información de las películas vistas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 306,
+      "transcripcion": "Aveces no entendía algunas escenas porque era difícil de entender",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 307,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 308,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 309,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 310,
+      "transcripcion": "Entretenidas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 311,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 312,
+      "transcripcion": "Que se corto el audio",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 313,
+      "transcripcion": "Los sonidos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 314,
+      "transcripcion": "Son educativas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 315,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 316,
+      "transcripcion": "Compañerismo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 317,
+      "transcripcion": "Penso lo que pasaba en el conflicto armado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 318,
+      "transcripcion": "Que le gusto la pelicula porque le enseño mas cosas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 319,
+      "transcripcion": "Que es interesante y habla de la cultura colombiana",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 320,
+      "transcripcion": "Aprender sobre temas que nos son fáciles de dialogar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 321,
+      "transcripcion": "El espacio, la convivencia que hubo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 322,
+      "transcripcion": "Violencia conflicto armado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 323,
+      "transcripcion": "Aprendizaje",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 324,
+      "transcripcion": "Siempre obtenerun buen camino y enfocarme en mis objetivos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 325,
+      "transcripcion": "Participaciones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 326,
+      "transcripcion": "Divertido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 327,
+      "transcripcion": "La Solisacion",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 328,
+      "transcripcion": "Muy interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 329,
+      "transcripcion": "Vinimos a ver cortometrajes colombianos sobre temas sensibles que no se hablan casi",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 330,
+      "transcripcion": "Da conocimiento sobre el cine ynla cultura",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 331,
+      "transcripcion": "La oportunidad de analizar a más profundidad las obras y reflexionar sobre ellas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 332,
+      "transcripcion": "Compartir puntos de vista",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 333,
+      "transcripcion": "La sensibilidad de los temas, la historia y la situaciones de grabación",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 334,
+      "transcripcion": "Poder debatir sobre la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 335,
+      "transcripcion": "Las enseñanzas y cosas que te dejan además de datos que no sabias",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 336,
+      "transcripcion": "Me identifique con las tematicas de LGBT planteadas en la pelicula8",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 337,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 338,
+      "transcripcion": "la visita a la cinemateca",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 339,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 340,
+      "transcripcion": "Me gustó mucho",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 341,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 342,
+      "transcripcion": "Disfrutar la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 343,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 344,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 345,
+      "transcripcion": "Muchas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 346,
+      "transcripcion": "Muy largo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 347,
+      "transcripcion": "Me gustó la experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 348,
+      "transcripcion": "La atención",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 349,
+      "transcripcion": "Me gustó mucho",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 350,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 351,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 352,
+      "transcripcion": "Pues que hay personas que comen mucha mrd en la vida",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 353,
+      "transcripcion": "Las reacciones de todas las personas a los eventos de la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 354,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 355,
+      "transcripcion": "El interés",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 356,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 357,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 358,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 359,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 360,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 361,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 362,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 363,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 364,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 365,
+      "transcripcion": "El desarrollo de,mi pensamiento",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 366,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 367,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 368,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 369,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 370,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 371,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 372,
+      "transcripcion": "Que fue realista y es otro ambiente de aprender",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 373,
+      "transcripcion": "Las diversas películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 374,
+      "transcripcion": "Cuando fueron a la casa de las mujeres adultas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 375,
+      "transcripcion": "El conversatorio",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 376,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 377,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 378,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 379,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 380,
+      "transcripcion": "Que fue muy reflexiva",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 381,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 382,
+      "transcripcion": "el ambiente y el aprendizaje",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 383,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 384,
+      "transcripcion": "Cuando viajaban hacia la casa que le quitaron a la abuela",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 385,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 386,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 387,
+      "transcripcion": "El aprendizaje sobre historias colombianas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 388,
+      "transcripcion": "Que fue muy chévere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 389,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 390,
+      "transcripcion": "Los sentimientos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 391,
+      "transcripcion": "La sala de cine es muy buena, es espacio es limpio y ordenado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 392,
+      "transcripcion": "Una experiencia tranquila",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 393,
+      "transcripcion": "El momento de reflexión",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 394,
+      "transcripcion": "Que todos participan",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 395,
+      "transcripcion": "La vida en la miseria",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 396,
+      "transcripcion": "Ver la variedad de películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 397,
+      "transcripcion": "Buena actitud y energía por parte de todos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 398,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 399,
+      "transcripcion": "Conversar y compartir puntos de vista habré tu mente y hace ver la película de otro modo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 400,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 401,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 402,
+      "transcripcion": "La escenas que aparecía el caballo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 403,
+      "transcripcion": "Teniendo mas conocimiento ya se cuales son las tipos de tomas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 404,
+      "transcripcion": "El viaje que hacemos para venir acá suelen pasar varias cosas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 405,
+      "transcripcion": "Ver la variedad de películas que ya había visto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 406,
+      "transcripcion": "Diferentes opiniones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 407,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 408,
+      "transcripcion": "Es una experencia completamente diferente y interesante realmente me gustó poder asistir a este espacio",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 409,
+      "transcripcion": "La entrada y la decoración",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 410,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 411,
+      "transcripcion": "Casi se quema un pelao",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 412,
+      "transcripcion": "Los nuevos conocimientos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 413,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 414,
+      "transcripcion": "Que son películas realistas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 415,
+      "transcripcion": "Interesante por que nos promueve conocimiento",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 416,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 417,
+      "transcripcion": "La reflexión que tengo hacia la pelicula",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 418,
+      "transcripcion": "Cuando nos identificamos con varios compañeros sobre una película o escena en especial",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 419,
+      "transcripcion": "Cuando después de verla se hace una reflexión y podemos ver como todo tiene un cómo y un porqué ?",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 420,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 421,
+      "transcripcion": "Entender la situación de muchas personas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 422,
+      "transcripcion": "Que muchas veces no nos ponemos a pensar que emociones nos transmiten las películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 423,
+      "transcripcion": "Películas que nunca había visto y son muy buenas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 424,
+      "transcripcion": "Las pel8culas colombianas generan impacto en los jóvenes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 425,
+      "transcripcion": "Llorar con la escena final",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 426,
+      "transcripcion": "La convivencia y actividades",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 427,
+      "transcripcion": "Lo lindo que es la cinemateca",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 428,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 429,
+      "transcripcion": "Las películas colombianas jeneral impacto a los jóvenes más depende de la madures que el joven tenga",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 430,
+      "transcripcion": "Aprender más",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 431,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 432,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 433,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 434,
+      "transcripcion": "Lo increíble y hermosa que se veía la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 435,
+      "transcripcion": "Fue muy entretenida ya que mostraba situaciones de la vida real",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 436,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 437,
+      "transcripcion": "Que aprendí sobre los cuatro focos principales del cine",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 438,
+      "transcripcion": "Donde los mataron",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 439,
+      "transcripcion": "Que por culpa del trancón casi no llegó pero muy buena la película ya que trata de varios temas fuertes que suceden en el país",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 440,
+      "transcripcion": "Cuando llegaron a el pueblo y se sintieron libres",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 441,
+      "transcripcion": "Los rompehielos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 442,
+      "transcripcion": "Que es de las pocas veces que veo una pelicula colombiana",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 443,
+      "transcripcion": "Escenas donde llore, o sentí un gran sentimiento de nostalgia, de miedo, donde en ocaciones me sentí identificada, por el hecho de luchar, de buscar y perseguir sus sueños y que pese a todo el tener la mínima ilusión y poder observar desde lejos lo que era y de alguna manera llegar a nuestro cometido, como esto te llena de esperanza.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 444,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 445,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 446,
+      "transcripcion": "Preocupación",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 447,
+      "transcripcion": "Es muy reflexiva y se puede permitir entender lo visto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 448,
+      "transcripcion": "Me pareció un espacio importante y agradable para aprender del cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 449,
+      "transcripcion": "Me pareció un espacio muy agradable e importante para aprender del cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 450,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 451,
+      "transcripcion": "Sobre las enseñanzas que dejan las clases",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 452,
+      "transcripcion": "Ver",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 453,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 454,
+      "transcripcion": "Que muchas veces nl logramos dimensionar lo que viven otrls jovenes de mjesgra edad y solo lo vemos con bur,a.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 455,
+      "transcripcion": "Como hacer cine colombkano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 456,
+      "transcripcion": "Que no todo en la vida no es lo mismo para todos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 457,
+      "transcripcion": "No Todo En La Vida Es Fácil",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 458,
+      "transcripcion": "Que ka pasaste bien",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 459,
+      "transcripcion": "Que la paso bien y como nunca había venido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 460,
+      "transcripcion": "Reflexión",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 461,
+      "transcripcion": "Experiencias",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 462,
+      "transcripcion": "Cundo todo le perdieron fuego",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 463,
+      "transcripcion": "Aprende a valorar todo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 464,
+      "transcripcion": "Mejor",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 465,
+      "transcripcion": "Los temas que aborda el cine colombiano y la forma en que los plasman.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 466,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 467,
+      "transcripcion": "Aprender de las emociones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 468,
+      "transcripcion": "El poder compartir con mas personas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 469,
+      "transcripcion": "Aprendí Mas Y Me Sentí Identificada",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 470,
+      "transcripcion": "Que estuvo chévere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 471,
+      "transcripcion": "Conocer nuevas historias",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 472,
+      "transcripcion": "Cuando nos pusieron las actividades interactivas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 473,
+      "transcripcion": "Que sin querer me quedé dormida",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 474,
+      "transcripcion": "la dinámica de la charla y las actividades",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 475,
+      "transcripcion": "Es muy divertido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 476,
+      "transcripcion": "Ver contenido fuerte nunca antes mostrado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 477,
+      "transcripcion": "Me costó analizar un cortometraje debido a su madurez y comolejidad",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 478,
+      "transcripcion": "Lo organizando que esta",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 479,
+      "transcripcion": "la organización que ofrecen",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 480,
+      "transcripcion": "Vale mucho la pena ver cine Colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 481,
+      "transcripcion": "Que ha sido una experiencia muy buena en la que he aprendido, me he divertido y he podido ver cosas nuevas y diferentes a lo que estoy acostumbrada",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 482,
+      "transcripcion": "La interactividad",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 483,
+      "transcripcion": "La actividad de baile y sonidos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 484,
+      "transcripcion": "Destacó mucho el ambiente y como hacen para que este espacio sea interactivo e interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 485,
+      "transcripcion": "Me sentí cómoda y siento que los cortos y películas que presenta son muy buenas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 486,
+      "transcripcion": "Las actividades automotriz que se hacen para romper el hielo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 487,
+      "transcripcion": "La película de Alis me marco mucho, me sentí muy identificada con varios de los personajes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 488,
+      "transcripcion": "Las diferentes actividades para romper el hielo o socializar la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 489,
+      "transcripcion": "Sería el ver cine colombiano que no sea el que comercian o el más famoso, sino películas que no todas las personas ven y conocer más sobre actores y cultura colombiana",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 490,
+      "transcripcion": "Venir a ver peliculas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 491,
+      "transcripcion": "Una experiencia diferente y unica",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 492,
+      "transcripcion": "la organización que ofrecen",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 493,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 494,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 495,
+      "transcripcion": "Ayudar al projimo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 496,
+      "transcripcion": "El ambiente es muy como y tranquilo a la ora de interactuar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 497,
+      "transcripcion": "El debate",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 498,
+      "transcripcion": "La perra le dejo muchas preguntas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 499,
+      "transcripcion": "Chevere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 500,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 501,
+      "transcripcion": "El cambio de la perspectiva de el cine y su verdadero mensaje",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 502,
+      "transcripcion": "Bailar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 503,
+      "transcripcion": "Los sonidos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 504,
+      "transcripcion": "Movimientos pantera rosa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 505,
+      "transcripcion": "tal vez el de informarnos mas de el cine nacional ya que muchas veces es invisibilizado por el cine comercial",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 506,
+      "transcripcion": "Las actividades y los temas que explican",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 507,
+      "transcripcion": "Las charlas presentadas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 508,
+      "transcripcion": "Calidad",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 509,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 510,
+      "transcripcion": "Las muertes de los papas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 511,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 512,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 513,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 514,
+      "transcripcion": "Reflexion sobre distintos temas que se ven diariamente",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 515,
+      "transcripcion": "Que hablan harto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 516,
+      "transcripcion": "Película triste, reflexiva",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 517,
+      "transcripcion": "Que es una cosa muy fantástica para mirar todo lo colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 518,
+      "transcripcion": "Las violaciones y violencias que sufrieron",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 519,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 520,
+      "transcripcion": "Bastante buena y de cierta manera instrospectiva",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 521,
+      "transcripcion": "La comodidad",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 522,
+      "transcripcion": "Lo fácil que se puede romper el hielo cuando el tema que vemos es realmente interesante",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 523,
+      "transcripcion": "Tristesa",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 524,
+      "transcripcion": "Normal",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 525,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 526,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 527,
+      "transcripcion": "Reflexion",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 528,
+      "transcripcion": "El escenario y el ambiente cultural",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 529,
+      "transcripcion": "La experiencia al ver la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 530,
+      "transcripcion": "El impacto de saber la realidad de otras personas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 531,
+      "transcripcion": "Me causó mucho interés, siempre",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 532,
+      "transcripcion": "Si",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 533,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 534,
+      "transcripcion": "Que los temas vistos en la pelicula son muy cheveres , por que son realidades de nuestro pais ( como vimos en la pelicula )",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 535,
+      "transcripcion": "La conversación sobre los tipos d películas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 536,
+      "transcripcion": "Que hubo un simulacro en plena sala",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 537,
+      "transcripcion": "La explicacion de los planos en el cine y sus principales temas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 538,
+      "transcripcion": "La calidez por parte de los anfitriones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 539,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 540,
+      "transcripcion": "La nueva experiencia, el espacio, la reflexión que deja al pensar bien.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 541,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 542,
+      "transcripcion": "Al momento de entrar,creo que estaba perdida pero después me interesó mucho y despertó conocimiento en mi",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 544,
+      "transcripcion": "Ver todo tipo de historias",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 546,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 547,
+      "transcripcion": "La pequeña clase que tuvimos para comprender mejor aspectos del cine",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 548,
+      "transcripcion": "La reflexión que me dio y nos dio la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 549,
+      "transcripcion": "Estuvo chévere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 550,
+      "transcripcion": "La forma de los planos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 551,
+      "transcripcion": "Súper chévere ver historias de realidades de Colombia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 552,
+      "transcripcion": "El dinamismo y el ánimo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 553,
+      "transcripcion": "todas las historias fueron muy interesantes y me ayudaron a profundizar sobreo como es la realidad de la gente de bajos recursos, cómo funciona la calle.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 554,
+      "transcripcion": "La muertende el papa de una chica en la película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 555,
+      "transcripcion": "Interasante abordar temas diferentes",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 556,
+      "transcripcion": "La gran historia o forma de expresar un concepto de drogas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 557,
+      "transcripcion": "Llegar a parchar a city U",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 558,
+      "transcripcion": "Que fue muy reflexiva",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 559,
+      "transcripcion": "Que mataron a la hermana en sus brazos después de pelear",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 560,
+      "transcripcion": "Pasar tiempo cob amigos",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 561,
+      "transcripcion": "Poder concentrarme más para poder disfrutar de la función",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 562,
+      "transcripcion": "Reflexión de la situación de muchas personas q no tienen las mismas oportunidades q yo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 563,
+      "transcripcion": "Es un espacio muy importante y más para personas como las del colegio q discriminan a las personas por su estrato social y otros varios aspectos y lo toman como burla",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 564,
+      "transcripcion": "Me gustó por q nos enseña bastante cosas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 565,
+      "transcripcion": "conocer",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 566,
+      "transcripcion": "En como cada quien tienen distintas maneras de vivir como en desgracias que sufrieron mucho tanto en momentos donde eran felices por no siempre la vida tiene que ser mala porqe lleva a pensamientos como la droga y la.muerte.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 567,
+      "transcripcion": "Que pude aprender del cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 568,
+      "transcripcion": "La que esta encuesta me intimida",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 569,
+      "transcripcion": "Las diferentes sensaciones q siento al ver una película",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 570,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 572,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 573,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 574,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 575,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 576,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 577,
+      "transcripcion": "Conozco más cosas sobre el cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 578,
+      "transcripcion": "Mis compañeros realmente no apreciaron los cortes, de hecho una se durmio",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 579,
+      "transcripcion": "Las enseñanzas que me dan sobre como se manejan las cosas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 580,
+      "transcripcion": "La vida cotidiana que hay en colombia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 581,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 582,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 583,
+      "transcripcion": "Me dormí",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 584,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 585,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 586,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 587,
+      "transcripcion": "Que es un buen lugar de encuentro para ver cine colombiano",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 588,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 589,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 590,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 591,
+      "transcripcion": "Sobre cuando mataron al perrito",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 592,
+      "transcripcion": "la participación",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 593,
+      "transcripcion": "Buena experiencia",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 594,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 595,
+      "transcripcion": "La calle",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 596,
+      "transcripcion": "Una de las anécdotas que más destacaría fue compartir las películas y opiniones con mis compañeros, porque pude conocer diferentes puntos de vista y aprender cosas nuevas.",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 597,
+      "transcripcion": "Esta, porque casi nunca había asistido a estas cosas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 598,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 599,
+      "transcripcion": "La enseñanza el mensaje que aporta a los demás",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 600,
+      "transcripcion": "Cuando hacen actividades de sonido",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 601,
+      "transcripcion": "El desarrollo del cortometraje de fieras",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 602,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 603,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 604,
+      "transcripcion": "Si me gusto",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 605,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 606,
+      "transcripcion": "Me hizo recordar mi pasado",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 607,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 608,
+      "transcripcion": "Lo interactivo",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 609,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 610,
+      "transcripcion": "Donde aprendí a nadar",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 611,
+      "transcripcion": "Chevere",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 612,
+      "transcripcion": "No sabe / No responde",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 613,
+      "transcripcion": "Que me divertí mucho",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 614,
+      "transcripcion": "El tema de las películas y sobre las reflexiones",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 615,
+      "transcripcion": "Ninguna",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 616,
+      "transcripcion": "Todas",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 617,
+      "transcripcion": "Tener más concentimiento",
+      "incluida": true
+    },
+    {
+      "id_transcripcion": 618,
+      "transcripcion": "Es muy interesante,reflexionante y divertido",
+      "incluida": true
+    }
+  ],
+  "clasificaciones": [
+    {
+      "id_transcripcion": 1,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 2,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 3,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 4,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 5,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 5,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 6,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 7,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 8,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 9,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 9,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 10,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 11,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 12,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 13,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 14,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 15,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 16,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 17,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 18,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 18,
+      "id_dimension": "D02",
+      "id_subdimension": "S05"
+    },
+    {
+      "id_transcripcion": 19,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 20,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 20,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 21,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 22,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 23,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 23,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 24,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 25,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 25,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 26,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 26,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 27,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 28,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 29,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 29,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 30,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 30,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 31,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 32,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 32,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 32,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 33,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 33,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 33,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 34,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 35,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 36,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 36,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 37,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 38,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 39,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 40,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 41,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 42,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 42,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 42,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 43,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 44,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 44,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 45,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 46,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 47,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 47,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 47,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 47,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 48,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 49,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 50,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 50,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 51,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 51,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 52,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 53,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 54,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 55,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 55,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 56,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 56,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 57,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 58,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 58,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 59,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 60,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 60,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 60,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 61,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 62,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 63,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 64,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 65,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 66,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 67,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 68,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 69,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 69,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 70,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 71,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 71,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 72,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 73,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 74,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 74,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 75,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 76,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 77,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 78,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 79,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 80,
+      "id_dimension": "D02",
+      "id_subdimension": "S05"
+    },
+    {
+      "id_transcripcion": 81,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 82,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 83,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 84,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 85,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 86,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 87,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 87,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 88,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 89,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 90,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 91,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 92,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 93,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 94,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 95,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 96,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 97,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 98,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 99,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 100,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 100,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 101,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 102,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 103,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 104,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 105,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 106,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 107,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 108,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 108,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 108,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 109,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 110,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 111,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 112,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 113,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 114,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 115,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 116,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 117,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 118,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 118,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 119,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 120,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 120,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 121,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 122,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 123,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 124,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 125,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 126,
+      "id_dimension": "D04",
+      "id_subdimension": "S12"
+    },
+    {
+      "id_transcripcion": 127,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 129,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 130,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 131,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 132,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 132,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 133,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 134,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 135,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 136,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 137,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 138,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 139,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 140,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 141,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 142,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 143,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 144,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 145,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 146,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 147,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 148,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 148,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 148,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 149,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 150,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 151,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 152,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 153,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 154,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 155,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 156,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 157,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 158,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 159,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 160,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 161,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 162,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 163,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 164,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 165,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 166,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 166,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 167,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 168,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 169,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 170,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 171,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 172,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 173,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 174,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 175,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 176,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 177,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 178,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 179,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 179,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 180,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 181,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 181,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 182,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 183,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 184,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 185,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 186,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 186,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 186,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 187,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 187,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 187,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 188,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 189,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 190,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 191,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 192,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 192,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 193,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 193,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 193,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 194,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 195,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 196,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 197,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 198,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 198,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 198,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 199,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 200,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 201,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 202,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 202,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 202,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 203,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 204,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 205,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 205,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 205,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 205,
+      "id_dimension": "D05",
+      "id_subdimension": "S17"
+    },
+    {
+      "id_transcripcion": 206,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 207,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 207,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 208,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 208,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 209,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 209,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 209,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 209,
+      "id_dimension": "D05",
+      "id_subdimension": "S16"
+    },
+    {
+      "id_transcripcion": 210,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 211,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 212,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 212,
+      "id_dimension": "D05",
+      "id_subdimension": "S16"
+    },
+    {
+      "id_transcripcion": 213,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 214,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 214,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 214,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 215,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 216,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 217,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 217,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 217,
+      "id_dimension": "D05",
+      "id_subdimension": "S16"
+    },
+    {
+      "id_transcripcion": 218,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 219,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 219,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 220,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 221,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 222,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 223,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 223,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 223,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 223,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 224,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 224,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 225,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 226,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 227,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 228,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 229,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 229,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 229,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 229,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 230,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 231,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 232,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 233,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 234,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 235,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 235,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 236,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 236,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 237,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 238,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 239,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 240,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 240,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 240,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 241,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 242,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 243,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 244,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 244,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 245,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 246,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 247,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 248,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 248,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 249,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 250,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 251,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 252,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 252,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 253,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 254,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 255,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 256,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 257,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 258,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 259,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 260,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 261,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 262,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 263,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 264,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 265,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 266,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 267,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 268,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 268,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 269,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 270,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 271,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 273,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 274,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 275,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 276,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 277,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 278,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 279,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 280,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 281,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 282,
+      "id_dimension": "D06",
+      "id_subdimension": "S20"
+    },
+    {
+      "id_transcripcion": 283,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 284,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 285,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 287,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 288,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 289,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 290,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 291,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 292,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 292,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 293,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 294,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 295,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 295,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 296,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 296,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 297,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 298,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 299,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 299,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 300,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 301,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 302,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 303,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 303,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 303,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 304,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 305,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 305,
+      "id_dimension": "D06",
+      "id_subdimension": "S20"
+    },
+    {
+      "id_transcripcion": 306,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 306,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 307,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 308,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 309,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 310,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 311,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 312,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 313,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 314,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 315,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 316,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 317,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 317,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 318,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 318,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 318,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 319,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 319,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 320,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 320,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 321,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 321,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 322,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 323,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 324,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 325,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 325,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 326,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 327,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 328,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 329,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 329,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 329,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 330,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 331,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 331,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 332,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 333,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 334,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 335,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 336,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 337,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 338,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 338,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 339,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 340,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 341,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 342,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 342,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 343,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 344,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 345,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 346,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 346,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 347,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 348,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 349,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 350,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 351,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 352,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 353,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 354,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 355,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 356,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 357,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 358,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 359,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 360,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 361,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 362,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 363,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 364,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 365,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 366,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 367,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 368,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 369,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 370,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 371,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 372,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 372,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 373,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 374,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 375,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 376,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 377,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 378,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 379,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 380,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 381,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 382,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 383,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 384,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 385,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 386,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 387,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 387,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 387,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 388,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 389,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 390,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 390,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 391,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 392,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 393,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 393,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 394,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 395,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 396,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 396,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 397,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 398,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 399,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 399,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 400,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 401,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 402,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 403,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 404,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 405,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 405,
+      "id_dimension": "D04",
+      "id_subdimension": "S11"
+    },
+    {
+      "id_transcripcion": 406,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 407,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 408,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 408,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 409,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 410,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 411,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 412,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 413,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 414,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 415,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 416,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 417,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 418,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 418,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 418,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 419,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 419,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 420,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 421,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 422,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 422,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 423,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 423,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 424,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 425,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 426,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 426,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 426,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 427,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 427,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 428,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 429,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 430,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 431,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 432,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 433,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 434,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 435,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 435,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 436,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 437,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 438,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 439,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 439,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 440,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 441,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 442,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 442,
+      "id_dimension": "D04",
+      "id_subdimension": "S11"
+    },
+    {
+      "id_transcripcion": 443,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 443,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 444,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 445,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 446,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 447,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 448,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 449,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 450,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 451,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 452,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 453,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 454,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 455,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 455,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 456,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 457,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 458,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 459,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 459,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 459,
+      "id_dimension": "D04",
+      "id_subdimension": "S11"
+    },
+    {
+      "id_transcripcion": 459,
+      "id_dimension": "D05",
+      "id_subdimension": "S17"
+    },
+    {
+      "id_transcripcion": 460,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 461,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 462,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 463,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 464,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 465,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 465,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 465,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 466,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 467,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 468,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 469,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 470,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 471,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 471,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 472,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 472,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 473,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 474,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 474,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 475,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 476,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 477,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 478,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 479,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 480,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 481,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 481,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 481,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 482,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 482,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 483,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 484,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 484,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 484,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 484,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 485,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 485,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 486,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 487,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 488,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 488,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 489,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 489,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 490,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 490,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 491,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 492,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 493,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 494,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 495,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 496,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 496,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 496,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 496,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 497,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 498,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 499,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 500,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 501,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 501,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 502,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 503,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 504,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 505,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 506,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 507,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 507,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 508,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 509,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 510,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 511,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 512,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 513,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 514,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 514,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 514,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 515,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 515,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 516,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 516,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 517,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 518,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 519,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 520,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 520,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 521,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 521,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 522,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 522,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 522,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 523,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 524,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 525,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 526,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 527,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 528,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 529,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 530,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 531,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 532,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 533,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 534,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 534,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 535,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 535,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 536,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 536,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 537,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 537,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 538,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 538,
+      "id_dimension": "D06",
+      "id_subdimension": "S18"
+    },
+    {
+      "id_transcripcion": 539,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 540,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 540,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 541,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 542,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 542,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 544,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 546,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 547,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 547,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 548,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 549,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 550,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 551,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 551,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 552,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 553,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 553,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 554,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 555,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 555,
+      "id_dimension": "D02",
+      "id_subdimension": "S06"
+    },
+    {
+      "id_transcripcion": 555,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 556,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 557,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 558,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 559,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 560,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 560,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 561,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 562,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 563,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 563,
+      "id_dimension": "D05",
+      "id_subdimension": "S15"
+    },
+    {
+      "id_transcripcion": 564,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 564,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 565,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 566,
+      "id_dimension": "D05",
+      "id_subdimension": "S14"
+    },
+    {
+      "id_transcripcion": 567,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 568,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 569,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 570,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 572,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 573,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 574,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 575,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 576,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 577,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 578,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 579,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 580,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 581,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 582,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 583,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 584,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 585,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 586,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 587,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 587,
+      "id_dimension": "D04",
+      "id_subdimension": "S10"
+    },
+    {
+      "id_transcripcion": 588,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 589,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 590,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 591,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 592,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 592,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 593,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 594,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 595,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 596,
+      "id_dimension": "D01",
+      "id_subdimension": "S01"
+    },
+    {
+      "id_transcripcion": 596,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 597,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 597,
+      "id_dimension": "D04",
+      "id_subdimension": "S11"
+    },
+    {
+      "id_transcripcion": 597,
+      "id_dimension": "D05",
+      "id_subdimension": "S17"
+    },
+    {
+      "id_transcripcion": 598,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 599,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 599,
+      "id_dimension": "D06",
+      "id_subdimension": "S19"
+    },
+    {
+      "id_transcripcion": 600,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 600,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 601,
+      "id_dimension": "D01",
+      "id_subdimension": "S02"
+    },
+    {
+      "id_transcripcion": 601,
+      "id_dimension": "D03",
+      "id_subdimension": "S08"
+    },
+    {
+      "id_transcripcion": 602,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 603,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 604,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 605,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 606,
+      "id_dimension": "D03",
+      "id_subdimension": "S09"
+    },
+    {
+      "id_transcripcion": 607,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 608,
+      "id_dimension": "D04",
+      "id_subdimension": "S13"
+    },
+    {
+      "id_transcripcion": 609,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 610,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 611,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 612,
+      "id_dimension": "D07",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 613,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    },
+    {
+      "id_transcripcion": 614,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 615,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 616,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 617,
+      "id_dimension": "D08",
+      "id_subdimension": null
+    },
+    {
+      "id_transcripcion": 618,
+      "id_dimension": "D01",
+      "id_subdimension": "S03"
+    },
+    {
+      "id_transcripcion": 618,
+      "id_dimension": "D02",
+      "id_subdimension": "S04"
+    },
+    {
+      "id_transcripcion": 618,
+      "id_dimension": "D03",
+      "id_subdimension": "S07"
+    }
+  ],
+  "resultados_dimensiones": [
+    {
+      "id_dimension": "D01",
+      "frecuencia": 109,
+      "total_transcripciones": 612,
+      "porcentaje": 17.81
+    },
+    {
+      "id_dimension": "D02",
+      "frecuencia": 53,
+      "total_transcripciones": 612,
+      "porcentaje": 8.66
+    },
+    {
+      "id_dimension": "D03",
+      "frecuencia": 187,
+      "total_transcripciones": 612,
+      "porcentaje": 30.56
+    },
+    {
+      "id_dimension": "D04",
+      "frecuencia": 67,
+      "total_transcripciones": 612,
+      "porcentaje": 10.95
+    },
+    {
+      "id_dimension": "D05",
+      "frecuencia": 64,
+      "total_transcripciones": 612,
+      "porcentaje": 10.46
+    },
+    {
+      "id_dimension": "D06",
+      "frecuencia": 58,
+      "total_transcripciones": 612,
+      "porcentaje": 9.48
+    },
+    {
+      "id_dimension": "D07",
+      "frecuencia": 143,
+      "total_transcripciones": 612,
+      "porcentaje": 23.37
+    },
+    {
+      "id_dimension": "D08",
+      "frecuencia": 85,
+      "total_transcripciones": 612,
+      "porcentaje": 13.89
+    }
+  ],
+  "resultados_subdimensiones": [
+    {
+      "id_dimension": "D01",
+      "id_subdimension": "S01",
+      "frecuencia": 32,
+      "total_dimension": 109,
+      "porcentaje": 29.36
+    },
+    {
+      "id_dimension": "D01",
+      "id_subdimension": "S02",
+      "frecuencia": 36,
+      "total_dimension": 109,
+      "porcentaje": 33.03
+    },
+    {
+      "id_dimension": "D01",
+      "id_subdimension": "S03",
+      "frecuencia": 45,
+      "total_dimension": 109,
+      "porcentaje": 41.28
+    },
+    {
+      "id_dimension": "D02",
+      "id_subdimension": "S04",
+      "frecuencia": 48,
+      "total_dimension": 53,
+      "porcentaje": 90.57
+    },
+    {
+      "id_dimension": "D02",
+      "id_subdimension": "S05",
+      "frecuencia": 2,
+      "total_dimension": 53,
+      "porcentaje": 3.77
+    },
+    {
+      "id_dimension": "D02",
+      "id_subdimension": "S06",
+      "frecuencia": 6,
+      "total_dimension": 53,
+      "porcentaje": 11.32
+    },
+    {
+      "id_dimension": "D03",
+      "id_subdimension": "S07",
+      "frecuencia": 60,
+      "total_dimension": 187,
+      "porcentaje": 32.09
+    },
+    {
+      "id_dimension": "D03",
+      "id_subdimension": "S08",
+      "frecuencia": 133,
+      "total_dimension": 187,
+      "porcentaje": 71.12
+    },
+    {
+      "id_dimension": "D03",
+      "id_subdimension": "S09",
+      "frecuencia": 10,
+      "total_dimension": 187,
+      "porcentaje": 5.35
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S10",
+      "frecuencia": 7,
+      "total_dimension": 67,
+      "porcentaje": 10.45
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S11",
+      "frecuencia": 4,
+      "total_dimension": 67,
+      "porcentaje": 5.97
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S12",
+      "frecuencia": 1,
+      "total_dimension": 67,
+      "porcentaje": 1.49
+    },
+    {
+      "id_dimension": "D04",
+      "id_subdimension": "S13",
+      "frecuencia": 56,
+      "total_dimension": 67,
+      "porcentaje": 83.58
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S14",
+      "frecuencia": 38,
+      "total_dimension": 64,
+      "porcentaje": 59.38
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S15",
+      "frecuencia": 21,
+      "total_dimension": 64,
+      "porcentaje": 32.81
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S16",
+      "frecuencia": 3,
+      "total_dimension": 64,
+      "porcentaje": 4.69
+    },
+    {
+      "id_dimension": "D05",
+      "id_subdimension": "S17",
+      "frecuencia": 3,
+      "total_dimension": 64,
+      "porcentaje": 4.69
+    },
+    {
+      "id_dimension": "D06",
+      "id_subdimension": "S18",
+      "frecuencia": 28,
+      "total_dimension": 58,
+      "porcentaje": 48.28
+    },
+    {
+      "id_dimension": "D06",
+      "id_subdimension": "S19",
+      "frecuencia": 31,
+      "total_dimension": 58,
+      "porcentaje": 53.45
+    },
+    {
+      "id_dimension": "D06",
+      "id_subdimension": "S20",
+      "frecuencia": 2,
+      "total_dimension": 58,
+      "porcentaje": 3.45
+    }
+  ]
 }
-
-# Dimensiones y sus resultados
-for _, fila in dim.iterrows():
-
-    codigo = fila["id_dimension"]
-    frecuencia = int(fila["frecuencia"])
-
-    datos["dimensiones"].append({
-        "id": codigo,
-        "nombre": fila["dimension"],
-        "tipo": "complementaria" if codigo in [
-            "D06", "D07", "D08"
-        ] else "principal",
-        "titulo_detalle": "Subdimensiones"
-    })
-
-    datos["resultados_dimensiones"].append({
-        "id_dimension": codigo,
-        "frecuencia": frecuencia,
-        "total_transcripciones": base,
-        "porcentaje": round(frecuencia / base * 100, 2)
-    })
-
-# Subdimensiones y sus resultados
-for _, fila in subdim.iterrows():
-
-    frecuencia = int(fila["frecuencia"])
-    total = int(fila["total_dimension"])
-
-    datos["subdimensiones"].append({
-        "id": fila["id_subdimension"],
-        "dimension": fila["id_dimension"],
-        "nombre": fila["subdimension"]
-    })
-
-    datos["resultados_subdimensiones"].append({
-        "id_dimension": fila["id_dimension"],
-        "id_subdimension": fila["id_subdimension"],
-        "frecuencia": frecuencia,
-        "total_dimension": total,
-        "porcentaje": round(
-            frecuencia / total * 100, 2
-        ) if total else 0
-    })
-
-# Respuestas originales
-for _, fila in original.iterrows():
-
-    identificador = int(fila["id_transcripcion"])
-
-    datos["transcripciones"].append({
-        "id_transcripcion": identificador,
-        "transcripcion": (
-            "" if pd.isna(fila["transcripcion"])
-            else str(fila["transcripcion"])
-        ),
-        "incluida": True
-    })
-
-# Clasificaciones
-for _, fila in clasif.iterrows():
-
-    datos["clasificaciones"].append({
-        "id_transcripcion": int(fila["id_transcripcion"]),
-        "id_dimension": fila["id_dimension"],
-        "id_subdimension": (
-            None if pd.isna(fila["id_subdimension"])
-            else fila["id_subdimension"]
-        )
-    })
-
-# Guardar archivo
-salida = ruta.parent / "estudiantes-anecdotas-v2.json"
-
-with open(salida, "w", encoding="utf-8") as archivo:
-    json.dump(datos, archivo, ensure_ascii=False, indent=2)
-
-print("JSON generado correctamente")
-print("Ruta:", salida)
-print("Respuestas:", len(datos["transcripciones"]))
-print("Clasificaciones:", len(datos["clasificaciones"]))
-print("Dimensiones identificadas en:", len(ids_clasificados), "respuestas")
