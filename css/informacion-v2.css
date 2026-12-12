@@ -249,3 +249,60 @@
     }
 
 }
+
+/* ==========================================
+   CONTEXTO DEL ANÁLISIS CUALITATIVO
+========================================== */
+
+.info-contexto {
+    background: #FFFFFF;
+    border: 1px solid #E1DFE5;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 24px 0 32px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.info-contexto h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #503477;
+    margin: 0 0 20px;
+}
+
+.info-contexto h2::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #EBC74E;
+}
+
+.info-contexto p {
+    color: #514B57;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 14px;
+    max-width: none;
+    width: auto;
+}
+
+.info-contexto p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .info-contexto {
+        padding: 22px;
+    }
+
+    .info-contexto h2 {
+        font-size: 19px;
+    }
+}
+
