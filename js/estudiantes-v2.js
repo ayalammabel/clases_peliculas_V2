@@ -2,14 +2,22 @@
 (function () {
     'use strict';
 
+    // CONFIGURACIÓN DE INSTRUMENTOS
+
     const instrumentos = {
         recuerdos: {
-            archivo: 'data/estudiantes-recuerdos-v2.json',
+            archivos: {
+                sesion: 'data/estudiantes-anecdotas-v2.json',
+                correo: 'data/estudiantes-recuerdos-v2.json'
+            },
             titulo: 'Recuerdos de la experiencia',
             descripcion: 'Exploración de los aprendizajes, emociones y experiencias que permanecen en la memoria de los estudiantes.'
         },
         reflexiones: {
-            archivo: 'data/estudiantes-reflexiones-v2.json',
+            archivos: {
+                sesion: 'data/estudiantes-reflexiones-29-v2.json',
+                correo: 'data/estudiantes-reflexiones-v2.json'
+            },
             titulo: 'Nuevas miradas y reflexiones',
             descripcion: 'Exploración de las reflexiones y nuevas comprensiones que los estudiantes identifican a partir de su experiencia en Clases de Película.'
         }
@@ -27,10 +35,13 @@
 
     const cache = {};
     const graficosActivos = [];
+    const categoriasSinDetalle = ['D07', 'D08', 'D09'];
+    const testimoniosPorPagina = 3;
 
     let root;
     let data;
     let instrumento = 'recuerdos';
+    let fuente = 'sesion';
 
     let dimensionActiva = null;
     let subdimensionActiva = null;
@@ -41,11 +52,7 @@
     let paginaMiradas = 0;
     let solicitud = 0;
 
-    const testimoniosPorPagina = 3;
-
-    // ==========================================
     // FUNCIONES GENERALES
-    // ==========================================
 
     function esc(valor) {
         return String(valor ?? '')
@@ -70,15 +77,11 @@
     }
 
     function nombreDimension(id) {
-        return data.dimensiones.find(
-            d => d.id === id
-        )?.nombre || id;
+        return data.dimensiones.find(d => d.id === id)?.nombre || id;
     }
 
     function nombreSubdimension(id) {
-        return data.subdimensiones.find(
-            s => s.id === id
-        )?.nombre || id;
+        return data.subdimensiones.find(s => s.id === id)?.nombre || id;
     }
 
     function nombreMirada(id) {
@@ -93,12 +96,17 @@
         )?.tematica || '';
     }
 
-    // ==========================================
+    function baseDimensiones() {
+        return Number(
+            data.resultados_dimensiones?.[0]?.total_transcripciones
+            ?? data.indicadores?.aportes
+            ?? 0
+        );
+    }
+
     // PREPARACIÓN DE RESULTADOS
-    // ==========================================
 
     function dimensionesVisibles() {
-
         return data.resultados_dimensiones
             .filter(d => Number(d.frecuencia) > 0)
             .map(d => ({
@@ -110,7 +118,6 @@
     }
 
     function subdimensionesVisibles() {
-
         return data.resultados_subdimensiones
             .filter(s =>
                 s.id_dimension === dimensionActiva &&
@@ -125,27 +132,18 @@
     }
 
     function basePerspectiva() {
-
         return Number(
-            data.resultados_perspectiva?.[0]
-                ?.total_transcripciones || 0
+            data.resultados_perspectiva?.[0]?.total_transcripciones || 0
         );
     }
 
     function totalCambiosPerspectiva() {
-
         return (data.resultados_perspectiva || [])
-            .filter(p =>
-                ['P01', 'P02'].includes(p.id_perspectiva)
-            )
-            .reduce(
-                (total, p) => total + Number(p.frecuencia),
-                0
-            );
+            .filter(p => ['P01', 'P02'].includes(p.id_perspectiva))
+            .reduce((total, p) => total + Number(p.frecuencia), 0);
     }
 
     function perspectivasVisibles() {
-
         return (data.resultados_perspectiva || [])
             .map(p => ({
                 ...p,
@@ -156,20 +154,17 @@
                     p.total_transcripciones
                 )
             }))
-            .sort((a, b) => a.id.localeCompare(b.id));
+            .sort((a, b) => b.porcentaje - a.porcentaje);
     }
 
     function baseMiradas() {
-
         return Number(
-            data.resultados_miradas?.[0]
-                ?.total_transcripciones ??
-            totalCambiosPerspectiva()
+            data.resultados_miradas?.[0]?.total_transcripciones
+            ?? totalCambiosPerspectiva()
         );
     }
 
     function miradasVisibles() {
-
         return (data.resultados_miradas || [])
             .filter(m => Number(m.frecuencia) > 0)
             .map(m => ({
@@ -181,11 +176,10 @@
                     m.total_transcripciones
                 )
             }))
-            .sort((a, b) => a.id.localeCompare(b.id));
+            .sort((a, b) => b.porcentaje - a.porcentaje);
     }
 
     function tematicasVisibles() {
-
         return (data.resultados_tematicas || [])
             .filter(t =>
                 t.id_mirada === miradaActiva &&
@@ -203,50 +197,77 @@
             .sort((a, b) => b.porcentaje - a.porcentaje);
     }
 
-    // ==========================================
+    // SELECTOR DEL MÉTODO DE RECOLECCIÓN
+
+    function crearSelectorFuente() {
+        root.insertAdjacentHTML('beforebegin', `
+            <div class="ev2-fuente">
+                <label for="ev2-fuente-select">
+                    Método de recolección
+                </label>
+
+                <select id="ev2-fuente-select">
+                    <option value="sesion">
+                        Encuesta al finalizar la sesión
+                    </option>
+
+                    <option value="correo">
+                        Encuesta por correo electrónico
+                    </option>
+                </select>
+            </div>
+        `);
+
+        const selector = document.getElementById('ev2-fuente-select');
+
+        selector.value = fuente;
+
+        selector.addEventListener('change', evento => {
+            cargarInstrumento(instrumento, evento.target.value);
+        });
+    }
+
     // CARGA DE INSTRUMENTOS
-    // ==========================================
 
-    async function cargarInstrumento(tipo) {
+    async function cargarInstrumento(tipo, nuevaFuente = fuente) {
 
-        if (!instrumentos[tipo]) return;
+        const archivo = instrumentos[tipo]?.archivos?.[nuevaFuente];
+
+        if (!archivo) return;
 
         const solicitudActual = ++solicitud;
+        const clave = tipo + ':' + nuevaFuente;
 
         instrumento = tipo;
+        fuente = nuevaFuente;
 
         actualizarEncabezado();
         liberarGraficos();
 
         root.innerHTML = `
-            <p class="rv2-empty">
-                Cargando resultados...
-            </p>
+            <p class="rv2-empty">Cargando resultados...</p>
         `;
 
         try {
+            if (!cache[clave]) {
 
-            if (!cache[tipo]) {
-
-                const respuesta = await fetch(
-                    instrumentos[tipo].archivo
-                );
+                const respuesta = await fetch(archivo);
 
                 if (!respuesta.ok) {
-                    throw new Error(
-                        'Error HTTP ' + respuesta.status
-                    );
+                    throw new Error('Error HTTP ' + respuesta.status);
                 }
 
-                cache[tipo] = await respuesta.json();
+                cache[clave] = await respuesta.json();
             }
 
             if (solicitudActual !== solicitud) return;
 
-            data = cache[tipo];
+            data = cache[clave];
 
-            dimensionActiva =
-                dimensionesVisibles()[0]?.id || null;
+            dimensionActiva = dimensionesVisibles()
+                .find(d => !categoriasSinDetalle.includes(d.id))?.id
+                || dimensionesVisibles()[0]?.id
+                || null;
 
             subdimensionActiva = null;
 
@@ -257,7 +278,6 @@
                 || null;
 
             tematicaActiva = null;
-
             pagina = 0;
             paginaMiradas = 0;
 
@@ -272,8 +292,7 @@
             root.innerHTML = `
                 <div class="rv2-empty">
                     No fue posible cargar los resultados.
-                    Verifica la ubicación y estructura
-                    del archivo JSON.
+                    Verifica la ubicación y estructura del archivo JSON.
                 </div>
             `;
         }
@@ -283,19 +302,11 @@
 
         const config = instrumentos[instrumento];
 
-        const titulo =
-            document.getElementById('instrumento-titulo');
+        const titulo = document.getElementById('instrumento-titulo');
+        const descripcion = document.getElementById('instrumento-descripcion');
 
-        const descripcion =
-            document.getElementById('instrumento-descripcion');
-
-        if (titulo) {
-            titulo.textContent = config.titulo;
-        }
-
-        if (descripcion) {
-            descripcion.textContent = config.descripcion;
-        }
+        if (titulo) titulo.textContent = config.titulo;
+        if (descripcion) descripcion.textContent = config.descripcion;
 
         document.querySelectorAll(
             '[data-estudiantes-instrumento]'
@@ -305,17 +316,11 @@
                 boton.dataset.estudiantesInstrumento === instrumento;
 
             boton.classList.toggle('is-active', activo);
-
-            boton.setAttribute(
-                'aria-pressed',
-                String(activo)
-            );
+            boton.setAttribute('aria-pressed', String(activo));
         });
     }
 
-    // ==========================================
     // INDICADORES GENERALES
-    // ==========================================
 
     function indicadores() {
 
@@ -327,51 +332,40 @@
                 'Estudiantes con respuestas'
             ],
             [
-                i.aportes ?? 0,
-                'Respuestas analizadas'
-            ],
-            [
-                data.dimensiones.length,
+                i.dimensiones ?? data.dimensiones.filter(
+                    d => !categoriasSinDetalle.includes(d.id)
+                ).length,
                 'Dimensiones'
             ],
             [
-                data.subdimensiones.length,
+                i.subdimensiones ?? data.subdimensiones.length,
                 'Subdimensiones'
             ]
         ];
 
         return `
-            <div class="rv2-indicadores">
-
+            <div class="rv2-indicadores ev2-indicadores">
                 ${elementos.map(([valor, etiqueta]) => `
                     <div class="rv2-indicador">
                         <strong>${esc(valor)}</strong>
                         <span>${esc(etiqueta)}</span>
                     </div>
                 `).join('')}
-
             </div>
         `;
     }
 
-    // ==========================================
-    // GRÁFICOS - APACHE ECHARTS
-    // ==========================================
+    // GRÁFICOS APACHE ECHARTS
 
     function liberarGraficos() {
-
         graficosActivos.forEach(item => {
-
             item.observer?.disconnect();
             item.chart.dispose();
-
         });
-
         graficosActivos.length = 0;
     }
 
     function categoriaActiva(tipo) {
-
         return {
             dimension: dimensionActiva,
             subdimension: subdimensionActiva,
@@ -382,29 +376,29 @@
 
     function colorCategoria(tipo, item) {
 
-        const seleccionado =
-            categoriaActiva(tipo) === item.id;
+        const seleccionado = categoriaActiva(tipo) === item.id;
 
         if (tipo === 'perspectiva') {
-
             const paleta = {
                 P01: '#503477',
                 P02: '#947AB1',
                 P03: '#A19BAA',
                 P04: '#C5C1CA'
             };
-
             return paleta[item.id] || colores.morado;
         }
 
-        if (item.id === 'M04') {
-            return '#A19BAA';
+        if (
+            item.id === 'M04' ||
+            (
+                tipo === 'dimension' &&
+                categoriasSinDetalle.includes(item.id)
+            )
+        ) {
+            return seleccionado ? '#827B8B' : '#A19BAA';
         }
 
-        if (
-            tipo === 'subdimension' ||
-            tipo === 'tematica'
-        ) {
+        if (tipo === 'subdimension' || tipo === 'tematica') {
             return seleccionado
                 ? colores.amarilloActivo
                 : colores.amarillo;
@@ -416,21 +410,21 @@
     }
 
     function crearGrafico(id, filas, tipo) {
+
         filas = [...filas].sort(
             (a, b) => Number(b.porcentaje) - Number(a.porcentaje)
         );
+
         const contenedor = document.getElementById(id);
 
         if (!contenedor) return;
-        if (!filas.length) {
 
+        if (!filas.length) {
             contenedor.innerHTML = `
                 <div class="rv2-empty">
-                    No se identificaron respuestas
-                    asociadas a esta categoría.
+                    No se identificaron respuestas asociadas a esta categoría.
                 </div>
             `;
-
             return;
         }
 
@@ -456,39 +450,26 @@
         const nombres = filas.map(item => item.nombre);
 
         const valores = filas.map(item =>
-            Math.max(
-                0,
-                Math.min(100, Number(item.porcentaje) || 0)
-            )
+            Math.max(0, Math.min(100, Number(item.porcentaje) || 0))
         );
 
         if (typeof window.echarts === 'undefined') {
-
             graficoRespaldo(contenedor, filas, tipo);
             return;
         }
 
         contenedor.style.height =
-            Math.max(
-                170,
-                filas.length * 72 + (apilado ? 72 : 44)
-            ) + 'px';
+            Math.max(170, filas.length * 72 + (apilado ? 72 : 44)) + 'px';
 
         const anchoEtiqueta = () =>
-            Math.max(
-                92,
-                Math.min(
-                    240,
-                    contenedor.clientWidth * 0.36
-                )
-            );
+            Math.max(92, Math.min(240, contenedor.clientWidth * 0.36));
 
         let chart;
         let observer;
 
         try {
 
-            chart = echarts.init(
+            chart = window.echarts.init(
                 contenedor,
                 null,
                 { renderer: 'svg' }
@@ -496,14 +477,9 @@
 
             const series = [
                 {
-                    name: apilado
-                        ? 'Identificada'
-                        : 'Porcentaje',
-
+                    name: apilado ? 'Identificada' : 'Porcentaje',
                     type: 'bar',
-
                     ...(apilado ? { stack: 'total' } : {}),
-
                     barMaxWidth: 32,
 
                     itemStyle: {
@@ -511,15 +487,10 @@
                     },
 
                     data: valores.map((valor, i) => ({
-
                         value: valor,
 
                         itemStyle: {
-
-                            color: colorCategoria(
-                                tipo,
-                                filas[i]
-                            ),
+                            color: colorCategoria(tipo, filas[i]),
 
                             opacity:
                                 !interactivo ||
@@ -530,7 +501,6 @@
                         },
 
                         label: {
-
                             show: true,
 
                             position:
@@ -539,14 +509,11 @@
                                     : 'right',
 
                             distance: 5,
-
                             fontSize: 11,
                             fontWeight: 700,
 
                             color:
-                                apilado &&
-                                valor >= 18 &&
-                                !amarillo
+                                apilado && valor >= 18 && !amarillo
                                     ? '#FFFFFF'
                                     : colores.moradoActivo,
 
@@ -557,15 +524,10 @@
             ];
 
             if (apilado) {
-
                 series.push({
-
                     name: 'No identificada',
-
                     type: 'bar',
-
                     stack: 'total',
-
                     barMaxWidth: 32,
 
                     itemStyle: {
@@ -573,11 +535,9 @@
                     },
 
                     data: valores.map(valor => ({
-
                         value: 100 - valor,
 
                         label: {
-
                             show: 100 - valor > 0.00001,
 
                             position:
@@ -586,11 +546,8 @@
                                     : 'right',
 
                             distance: 5,
-
                             fontSize: 11,
-
                             color: '#514959',
-
                             formatter: porcentaje(100 - valor)
                         }
                     }))
@@ -600,7 +557,6 @@
             chart.setOption({
 
                 animation: true,
-
                 animationDuration: 300,
 
                 textStyle: {
@@ -610,49 +566,31 @@
                 },
 
                 legend: apilado ? {
-
                     top: 0,
                     left: 'center',
-
                     icon: 'circle',
-
                     itemWidth: 10,
                     itemHeight: 10,
-
                     selectedMode: false,
-
-                    data: [
-                        'Identificada',
-                        'No identificada'
-                    ]
-
+                    data: ['Identificada', 'No identificada']
                 } : {
                     show: false
                 },
 
                 grid: {
-
                     left: Math.round(anchoEtiqueta() + 20),
-
                     right: apilado ? 43 : 58,
-
                     top: apilado ? 37 : 12,
-
                     bottom: 34,
-
                     containLabel: false
                 },
 
                 tooltip: {
-
                     trigger: 'axis',
-
                     confine: true,
 
                     axisPointer: {
-
                         type: 'shadow',
-
                         shadowStyle: {
                             color: 'rgba(121,85,157,0.07)'
                         }
@@ -665,31 +603,26 @@
                         if (!filas[indice]) return '';
 
                         const item = filas[indice];
-
                         const valor = valores[indice];
 
                         return `
                             <strong>${esc(item.nombre)}</strong>
                             <br>
-                            ${apilado
-                                ? 'Identificada'
-                                : 'Porcentaje'}:
+                            ${apilado ? 'Identificada' : 'Porcentaje'}:
                             ${porcentaje(valor)}
                             <br>
                             ${esc(item.frecuencia)} estudiantes
+
                             ${apilado ? `
                                 <br>
-                                No identificada:
-                                ${porcentaje(100 - valor)}
+                                No identificada: ${porcentaje(100 - valor)}
                             ` : ''}
                         `;
                     }
                 },
 
                 xAxis: {
-
                     type: 'value',
-
                     min: 0,
                     max: 100,
                     interval: 25,
@@ -712,9 +645,7 @@
                     },
 
                     splitLine: {
-
                         show: true,
-
                         lineStyle: {
                             color: '#E2DEE7',
                             type: 'dashed'
@@ -723,23 +654,16 @@
                 },
 
                 yAxis: {
-
                     type: 'category',
-
                     inverse: true,
-
                     triggerEvent: interactivo,
 
                     data: filas.map(item => ({
-
                         value: item.nombre,
 
                         textStyle: {
-
                             fontWeight:
-                                item.id === seleccionado
-                                    ? 700
-                                    : 400,
+                                item.id === seleccionado ? 700 : 400,
 
                             color:
                                 item.id === seleccionado
@@ -769,19 +693,12 @@
                     },
 
                     axisLabel: {
-
                         interval: 0,
-
                         width: anchoEtiqueta(),
-
                         overflow: 'break',
-
                         lineHeight: 14,
-
                         fontSize: 11,
-
                         margin: 9,
-
                         color: '#453D50'
                     }
                 },
@@ -796,31 +713,17 @@
                     let indice = -1;
 
                     if (params.componentType === 'yAxis') {
-
-                        indice = nombres.indexOf(
-                            params.value
-                        );
-
-                    } else if (
-                        params.componentType === 'series'
-                    ) {
-
+                        indice = nombres.indexOf(params.value);
+                    } else if (params.componentType === 'series') {
                         indice = params.dataIndex;
                     }
 
                     if (!filas[indice]) return;
 
-                    seleccionarCategoria(
-                        tipo,
-                        filas[indice].id
-                    );
+                    seleccionarCategoria(tipo, filas[indice].id);
                 });
 
-                agregarControlesTeclado(
-                    contenedor,
-                    filas,
-                    tipo
-                );
+                agregarControlesTeclado(contenedor, filas, tipo);
             }
 
             if (typeof ResizeObserver !== 'undefined') {
@@ -832,13 +735,9 @@
                     chart.resize();
 
                     chart.setOption({
-
                         grid: {
-                            left: Math.round(
-                                anchoEtiqueta() + 20
-                            )
+                            left: Math.round(anchoEtiqueta() + 20)
                         },
-
                         yAxis: {
                             axisLabel: {
                                 width: anchoEtiqueta()
@@ -850,10 +749,7 @@
                 observer.observe(contenedor);
             }
 
-            graficosActivos.push({
-                chart,
-                observer
-            });
+            graficosActivos.push({ chart, observer });
 
         } catch (error) {
 
@@ -861,38 +757,27 @@
 
             observer?.disconnect();
 
-            if (chart) {
-                chart.dispose();
-            }
+            if (chart) chart.dispose();
 
             graficoRespaldo(contenedor, filas, tipo);
         }
     }
 
-    // ==========================================
     // ACCESIBILIDAD POR TECLADO
-    // ==========================================
 
-    function agregarControlesTeclado(
-        contenedor,
-        filas,
-        tipo
-    ) {
+    function agregarControlesTeclado(contenedor, filas, tipo) {
 
         const controles = document.createElement('div');
-
         controles.className = 'ev2-accesibles';
 
         filas.forEach(item => {
 
-            const boton =
-                document.createElement('button');
+            const boton = document.createElement('button');
 
             boton.type = 'button';
 
             boton.textContent =
-                item.nombre + ': ' +
-                porcentaje(item.porcentaje);
+                item.nombre + ': ' + porcentaje(item.porcentaje);
 
             boton.dataset.tipo = tipo;
             boton.dataset.id = item.id;
@@ -903,7 +788,6 @@
             );
 
             function ocultar() {
-
                 Object.assign(boton.style, {
                     position: 'absolute',
                     width: '1px',
@@ -918,7 +802,6 @@
             ocultar();
 
             boton.addEventListener('focus', () => {
-
                 Object.assign(boton.style, {
                     position: 'relative',
                     width: 'auto',
@@ -938,31 +821,23 @@
         contenedor.after(controles);
     }
 
-    // ==========================================
     // SVG DE RESPALDO
-    // ==========================================
 
     function dividirTexto(texto, maximo = 34) {
 
         const palabras = String(texto).split(/\s+/);
-
         const lineas = [];
 
         let linea = '';
 
         palabras.forEach(palabra => {
 
-            const nueva = linea
-                ? linea + ' ' + palabra
-                : palabra;
+            const nueva = linea ? linea + ' ' + palabra : palabra;
 
             if (nueva.length > maximo && linea) {
-
                 lineas.push(linea);
                 linea = palabra;
-
             } else {
-
                 linea = nueva;
             }
         });
@@ -992,54 +867,42 @@
 
         contenedor.innerHTML = `
 
-            <svg
-                viewBox="0 0 ${ancho} ${alto}"
+            <svg viewBox="0 0 ${ancho} ${alto}"
                 width="100%"
                 xmlns="http://www.w3.org/2000/svg"
                 role="group"
-                aria-label="Gráfico de porcentajes"
-            >
+                aria-label="Gráfico de porcentajes">
 
                 ${[0, 25, 50, 75, 100].map(v => {
 
                     const x = inicioX + anchoBarra * v / 100;
 
                     return `
-                        <line
-                            x1="${x}"
-                            y1="5"
-                            x2="${x}"
-                            y2="${alto - 35}"
+                        <line x1="${x}" y1="5"
+                            x2="${x}" y2="${alto - 35}"
                             stroke="#E2DEE7"
-                            stroke-dasharray="4 4"
-                        />
+                            stroke-dasharray="4 4"/>
 
-                        <text
-                            x="${x}"
-                            y="${alto - 12}"
+                        <text x="${x}" y="${alto - 12}"
                             text-anchor="middle"
                             font-size="11"
-                            fill="#756D80"
-                        >
+                            fill="#756D80">
                             ${v}%
                         </text>
                     `;
-
                 }).join('')}
 
                 ${filas.map((item, i) => {
 
                     const p = Math.max(
                         0,
-                        Math.min(100, Number(item.porcentaje))
+                        Math.min(100, Number(item.porcentaje) || 0)
                     );
 
                     const w = anchoBarra * p / 100;
-
                     const y = 15 + i * altoFila;
 
-                    const activo =
-                        categoriaActiva(tipo) === item.id;
+                    const activo = categoriaActiva(tipo) === item.id;
 
                     const lineas = dividirTexto(item.nombre);
 
@@ -1052,9 +915,7 @@
                             tabindex="0"
                             role="button"
                             aria-pressed="${activo}"
-                            aria-label="${esc(
-                                item.nombre + ': ' + porcentaje(p)
-                            )}"
+                            aria-label="${esc(item.nombre + ': ' + porcentaje(p))}"
                             style="cursor:pointer"
                         ` : ''}>
 
@@ -1064,39 +925,25 @@
                                 (${porcentaje(p)})
                             </title>
 
-                            <rect
-                                x="0"
-                                y="${y - 8}"
-                                width="650"
-                                height="67"
-                                fill="transparent"
-                            />
+                            <rect x="0" y="${y - 8}"
+                                width="650" height="67"
+                                fill="transparent"/>
 
                             ${activo ? `
-                                <rect
-                                    x="2"
-                                    y="${y - 7}"
-                                    width="248"
-                                    height="64"
-                                    rx="4"
-                                    fill="${colores.seleccion}"
-                                />
+                                <rect x="2" y="${y - 7}"
+                                    width="248" height="64"
+                                    rx="4" fill="${colores.seleccion}"/>
                             ` : ''}
 
-                            <text
-                                x="246"
+                            <text x="246"
                                 y="${y + 20 - (lineas.length - 1) * 7}"
                                 text-anchor="end"
                                 font-size="12"
                                 font-weight="${activo ? 700 : 400}"
-                                fill="${colores.moradoActivo}"
-                            >
+                                fill="${colores.moradoActivo}">
 
                                 ${lineas.map((linea, j) => `
-                                    <tspan
-                                        x="246"
-                                        dy="${j === 0 ? 0 : 14}"
-                                    >
+                                    <tspan x="246" dy="${j === 0 ? 0 : 14}">
                                         ${esc(linea)}
                                     </tspan>
                                 `).join('')}
@@ -1104,22 +951,14 @@
                             </text>
 
                             ${apilado ? `
-                                <rect
-                                    x="${inicioX}"
-                                    y="${y}"
-                                    width="${anchoBarra}"
-                                    height="32"
-                                    fill="${colores.gris}"
-                                />
+                                <rect x="${inicioX}" y="${y}"
+                                    width="${anchoBarra}" height="32"
+                                    fill="${colores.gris}"/>
                             ` : ''}
 
-                            <rect
-                                x="${inicioX}"
-                                y="${y}"
-                                width="${w}"
-                                height="32"
-                                fill="${colorCategoria(tipo, item)}"
-                            />
+                            <rect x="${inicioX}" y="${y}"
+                                width="${w}" height="32"
+                                fill="${colorCategoria(tipo, item)}"/>
 
                             <text
                                 x="${apilado && p >= 18
@@ -1129,48 +968,38 @@
                                 text-anchor="${apilado && p >= 18
                                     ? 'middle'
                                     : 'start'}"
-                                fill="${apilado &&
-                                    p >= 18 &&
-                                    tipo === 'dimension'
-                                        ? '#FFFFFF'
-                                        : colores.texto}"
+                                fill="${apilado && p >= 18 && tipo === 'dimension'
+                                    ? '#FFFFFF'
+                                    : colores.texto}"
                                 font-size="11"
-                                font-weight="700"
-                            >
+                                font-weight="700">
                                 ${porcentaje(p)}
                             </text>
 
                             ${apilado && 100 - p > 0 ? `
                                 <text
                                     x="${100 - p >= 18
-                                        ? inicioX + w +
-                                            (anchoBarra - w) / 2
+                                        ? inicioX + w + (anchoBarra - w) / 2
                                         : inicioX + anchoBarra}"
-                                    y="${100 - p >= 18
-                                        ? y + 20
-                                        : y + 46}"
+                                    y="${100 - p >= 18 ? y + 20 : y + 46}"
                                     text-anchor="${100 - p >= 18
                                         ? 'middle'
                                         : 'end'}"
                                     font-size="11"
-                                    fill="${colores.texto}"
-                                >
+                                    fill="${colores.texto}">
                                     ${porcentaje(100 - p)}
                                 </text>
                             ` : ''}
 
                         </g>
                     `;
-
                 }).join('')}
 
             </svg>
         `;
     }
 
-    // ==========================================
     // CAMBIO DE PERSPECTIVA
-    // ==========================================
 
     function cambioPerspectiva() {
 
@@ -1182,13 +1011,7 @@
         }
 
         const base = basePerspectiva();
-
         const cambios = totalCambiosPerspectiva();
-
-        const valor = calcularPorcentaje(
-            cambios,
-            base
-        );
 
         return `
 
@@ -1198,36 +1021,13 @@
 
                 <article class="rv2-card">
 
-                    <div class="ev2-perspectiva-destacado">
-
-                        <strong>
-                            ${porcentaje(valor)}
-                        </strong>
-
-                        <p>
-                            De los estudiantes manifestó
-                            algún cambio de perspectiva,
-                            total o parcial.
-                        </p>
-
-                    </div>
-
-                    <div
-                        id="ev2-grafico-perspectiva"
-                        class="ev2-grafico-perspectiva"
-                    ></div>
+                    <div id="ev2-grafico-perspectiva"
+                        class="ev2-grafico-perspectiva"></div>
 
                     <p class="rv2-nota">
-
-                        Base: ${esc(base)} estudiantes
-                        con respuestas.
-
-                        ${esc(cambios)} manifestaron
-                        algún cambio de perspectiva.
-
-                        Cada estudiante pertenece a
-                        una única categoría.
-
+                        Base: ${esc(base)} estudiantes con respuestas.
+                        ${esc(cambios)} manifestaron algún cambio de perspectiva.
+                        Cada estudiante pertenece a una única categoría.
                     </p>
 
                 </article>
@@ -1236,9 +1036,7 @@
         `;
     }
 
-    // ==========================================
     // ÁMBITOS DE REFLEXIÓN Y TEMÁTICAS
-    // ==========================================
 
     function resultadosMiradas() {
 
@@ -1262,9 +1060,8 @@
                 <h2>Más allá de mi propia realidad</h2>
 
                 <p class="rv2-nota">
-                    Selecciona un ámbito de reflexión
-                    o una temática para explorar
-                    los testimonios asociados.
+                    Selecciona un ámbito de reflexión o una temática
+                    para explorar los testimonios asociados.
                 </p>
 
                 <div class="rv2-grid">
@@ -1276,14 +1073,10 @@
                         <div id="ev2-grafico-miradas"></div>
 
                         <p class="rv2-nota">
-
-                            Base: ${esc(baseMiradas())}
-                            estudiantes que manifestaron algún
-                            cambio de perspectiva.
-
-                            Cada estudiante se clasifica
-                            en un único ámbito predominante.
-
+                            Base: ${esc(baseMiradas())} estudiantes
+                            que manifestaron algún cambio de perspectiva.
+                            Cada estudiante se clasifica en un único
+                            ámbito predominante.
                         </p>
 
                     </article>
@@ -1292,18 +1085,14 @@
 
                         <h3>Temáticas</h3>
 
-                        <h4>
-                            ${esc(nombreMirada(miradaActiva))}
-                        </h4>
+                        <h4>${esc(nombreMirada(miradaActiva))}</h4>
 
                         ${sinContenido ? `
 
                             <div class="rv2-empty">
-
-                                Los estudiantes de esta
-                                categoría no especificaron
-                                el contenido de su reflexión.
-
+                                Los estudiantes de esta categoría
+                                no especificaron el contenido
+                                de su reflexión.
                             </div>
 
                         ` : `
@@ -1311,17 +1100,12 @@
                             <div id="ev2-grafico-tematicas"></div>
 
                             <p class="rv2-nota">
+                                Base: ${esc(mirada?.frecuencia || 0)}
+                                estudiantes de la mirada seleccionada.
 
-                                Base:
-                                ${esc(mirada?.frecuencia || 0)}
-                                estudiantes de la mirada
-                                seleccionada.
-
-                                Una respuesta puede estar
-                                asociada a varias temáticas,
-                                por lo que los porcentajes
-                                no necesariamente suman 100%.
-
+                                Una respuesta puede estar asociada
+                                a varias temáticas, por lo que
+                                los porcentajes no necesariamente suman 100%.
                             </p>
 
                         `}
@@ -1338,11 +1122,12 @@
         `;
     }
 
-    // ==========================================
     // DIMENSIONES Y SUBDIMENSIONES
-    // ==========================================
 
     function resultados() {
+
+        const sinDetalle =
+            categoriasSinDetalle.includes(dimensionActiva);
 
         return `
 
@@ -1351,10 +1136,8 @@
                 <h2>Resultados por dimensión</h2>
 
                 <p class="rv2-nota">
-
                     Selecciona una dimensión o subdimensión
                     para explorar los testimonios asociados.
-
                 </p>
 
                 <div class="rv2-grid">
@@ -1368,9 +1151,13 @@
                         <p class="rv2-nota">
 
                             El porcentaje se calcula dividiendo
-                            las respuestas asociadas a cada
-                            dimensión entre el total de respuestas
-                            con contenido temático identificado.
+                            las respuestas asociadas a cada dimensión entre
+
+                            ${fuente === 'sesion'
+                                ? 'el total de respuestas de la encuesta'
+                                : 'el total de respuestas con contenido temático identificado'}.
+
+                            Base: ${esc(baseDimensiones())} respuestas.
 
                         </p>
 
@@ -1386,16 +1173,25 @@
                                 : ''}
                         </h4>
 
-                        <div id="ev2-grafico-subdimensiones"></div>
+                        ${sinDetalle ? `
 
-                        <p class="rv2-nota">
+                            <p class="rv2-empty">
+                                Esta categoría complementaria
+                                no tiene subdimensiones.
+                            </p>
 
-                            El porcentaje se calcula dividiendo
-                            las respuestas asociadas a cada
-                            subdimensión entre el total de
-                            respuestas de la dimensión seleccionada.
+                        ` : `
 
-                        </p>
+                            <div id="ev2-grafico-subdimensiones"></div>
+
+                            <p class="rv2-nota">
+                                El porcentaje se calcula dividiendo
+                                las respuestas asociadas a cada
+                                subdimensión entre el total de respuestas
+                                de la dimensión seleccionada.
+                            </p>
+
+                        `}
 
                     </article>
 
@@ -1405,13 +1201,16 @@
         `;
     }
 
-    // ==========================================
     // FILTRAR TESTIMONIOS POR DIMENSIÓN
-    // ==========================================
 
     function obtenerTestimonios() {
 
-        if (!dimensionActiva) return [];
+        if (
+            !dimensionActiva ||
+            categoriasSinDetalle.includes(dimensionActiva)
+        ) {
+            return [];
+        }
 
         const ids = new Set(
 
@@ -1424,9 +1223,7 @@
                     }
 
                     if (subdimensionActiva) {
-
-                        return c.id_subdimension ===
-                            subdimensionActiva;
+                        return c.id_subdimension === subdimensionActiva;
                     }
 
                     return true;
@@ -1436,27 +1233,18 @@
         );
 
         return data.transcripciones
-
             .filter(t =>
                 t.incluida !== false &&
                 ids.has(String(t.id_transcripcion))
             )
-
-            .sort((a, b) =>
-                a.id_transcripcion - b.id_transcripcion
-            );
+            .sort((a, b) => a.id_transcripcion - b.id_transcripcion);
     }
 
-    // ==========================================
     // FILTRAR TESTIMONIOS POR MIRADA
-    // ==========================================
 
     function obtenerTestimoniosMiradas() {
 
-        if (
-            !miradaActiva ||
-            miradaActiva === 'M04'
-        ) {
+        if (!miradaActiva || miradaActiva === 'M04') {
             return [];
         }
 
@@ -1464,13 +1252,9 @@
 
             (data.clasificacion_mirada_principal || [])
 
-                .filter(m =>
-                    m.id_mirada === miradaActiva
-                )
+                .filter(m => m.id_mirada === miradaActiva)
 
-                .map(m =>
-                    String(m.id_transcripcion)
-                )
+                .map(m => String(m.id_transcripcion))
         );
 
         const ids = new Set(
@@ -1478,46 +1262,27 @@
             (data.clasificacion_miradas || [])
 
                 .filter(c =>
-
                     c.id_mirada === miradaActiva &&
 
-                    principales.has(
-                        String(c.id_transcripcion)
-                    ) &&
+                    principales.has(String(c.id_transcripcion)) &&
 
-                    (
-                        !tematicaActiva ||
-                        c.id_tematica === tematicaActiva
-                    )
+                    (!tematicaActiva ||
+                        c.id_tematica === tematicaActiva)
                 )
 
                 .map(c => String(c.id_transcripcion))
         );
 
         return data.transcripciones
-
-            .filter(t =>
-                ids.has(String(t.id_transcripcion))
-            )
-
-            .sort((a, b) =>
-                a.id_transcripcion - b.id_transcripcion
-            );
+            .filter(t => ids.has(String(t.id_transcripcion)))
+            .sort((a, b) => a.id_transcripcion - b.id_transcripcion);
     }
 
-    // ==========================================
     // TARJETAS DE TESTIMONIOS
-    // ==========================================
 
-    function tarjetasTestimonios(
-        lista,
-        titulo,
-        categoria,
-        tipo
-    ) {
+    function tarjetasTestimonios(lista, titulo, categoria, tipo) {
 
         const esMirada = tipo === 'mirada';
-
         const total = lista.length;
 
         const maxPagina = Math.max(
@@ -1525,14 +1290,9 @@
             Math.ceil(total / testimoniosPorPagina) - 1
         );
 
-        let paginaActual = esMirada
-            ? paginaMiradas
-            : pagina;
+        let paginaActual = esMirada ? paginaMiradas : pagina;
 
-        paginaActual = Math.min(
-            Math.max(0, paginaActual),
-            maxPagina
-        );
+        paginaActual = Math.min(Math.max(0, paginaActual), maxPagina);
 
         if (esMirada) {
             paginaMiradas = paginaActual;
@@ -1540,27 +1300,15 @@
             pagina = paginaActual;
         }
 
-        const inicio =
-            paginaActual * testimoniosPorPagina;
-
-        const fin = Math.min(
-            inicio + testimoniosPorPagina,
-            total
-        );
+        const inicio = paginaActual * testimoniosPorPagina;
+        const fin = Math.min(inicio + testimoniosPorPagina, total);
 
         const visibles = lista.slice(inicio, fin);
 
-        const filtro = esMirada
-            ? tematicaActiva
-            : subdimensionActiva;
+        const filtro = esMirada ? tematicaActiva : subdimensionActiva;
 
-        const accionAnterior = esMirada
-            ? 'miradas-anterior'
-            : 'anterior';
-
-        const accionSiguiente = esMirada
-            ? 'miradas-siguiente'
-            : 'siguiente';
+        const accionAnterior = esMirada ? 'miradas-anterior' : 'anterior';
+        const accionSiguiente = esMirada ? 'miradas-siguiente' : 'siguiente';
 
         const accionLimpiar = esMirada
             ? 'limpiar-tematica'
@@ -1577,14 +1325,14 @@
 
                 ${filtro ? `
 
-                    <button
-                        type="button"
+                    <button type="button"
                         class="ev2-ver-dimension"
-                        data-accion="${accionLimpiar}"
-                    >
+                        data-accion="${accionLimpiar}">
+
                         ${esMirada
                             ? 'Ver todos los testimonios de la mirada'
                             : 'Ver todos los testimonios de la dimensión'}
+
                     </button>
 
                 ` : ''}
@@ -1597,14 +1345,10 @@
 
                             <article class="rv2-testimonio">
 
-                                <span
-                                    class="rv2-comillas"
-                                    aria-hidden="true"
-                                >“</span>
+                                <span class="rv2-comillas"
+                                    aria-hidden="true">“</span>
 
-                                <p>
-                                    ${esc(t.transcripcion)}
-                                </p>
+                                <p>${esc(t.transcripcion)}</p>
 
                             </article>
 
@@ -1614,29 +1358,19 @@
 
                     <div class="rv2-paginacion">
 
-                        <button
-                            type="button"
+                        <button type="button"
                             data-accion="${accionAnterior}"
                             aria-label="Testimonios anteriores"
-                            ${paginaActual === 0
-                                ? 'disabled'
-                                : ''}
-                        >
+                            ${paginaActual === 0 ? 'disabled' : ''}>
                             ←
                         </button>
 
-                        <span>
-                            ${inicio + 1}–${fin} de ${total}
-                        </span>
+                        <span>${inicio + 1}–${fin} de ${total}</span>
 
-                        <button
-                            type="button"
+                        <button type="button"
                             data-accion="${accionSiguiente}"
                             aria-label="Testimonios siguientes"
-                            ${paginaActual >= maxPagina
-                                ? 'disabled'
-                                : ''}
-                        >
+                            ${paginaActual >= maxPagina ? 'disabled' : ''}>
                             →
                         </button>
 
@@ -1656,14 +1390,14 @@
 
     function testimonios() {
 
+        if (categoriasSinDetalle.includes(dimensionActiva)) {
+            return '';
+        }
+
         const nombre = subdimensionActiva
-
             ? nombreSubdimension(subdimensionActiva)
-
             : dimensionActiva
-
                 ? nombreDimension(dimensionActiva)
-
                 : '';
 
         return tarjetasTestimonios(
@@ -1676,17 +1410,12 @@
 
     function testimoniosMiradas() {
 
-        if (
-            !miradaActiva ||
-            miradaActiva === 'M04'
-        ) {
+        if (!miradaActiva || miradaActiva === 'M04') {
             return '';
         }
 
         const nombre = tematicaActiva
-
             ? nombreTematica(tematicaActiva)
-
             : nombreMirada(miradaActiva);
 
         return tarjetasTestimonios(
@@ -1697,9 +1426,7 @@
         );
     }
 
-    // ==========================================
-    // INICIALIZAR GRÁFICOS
-    // ==========================================
+    // INICIALIZACIÓN DE GRÁFICOS
 
     function montarGraficos() {
 
@@ -1709,11 +1436,13 @@
             'dimension'
         );
 
-        crearGrafico(
-            'ev2-grafico-subdimensiones',
-            subdimensionesVisibles(),
-            'subdimension'
-        );
+        if (!categoriasSinDetalle.includes(dimensionActiva)) {
+            crearGrafico(
+                'ev2-grafico-subdimensiones',
+                subdimensionesVisibles(),
+                'subdimension'
+            );
+        }
 
         if (instrumento !== 'reflexiones') return;
 
@@ -1730,7 +1459,6 @@
         );
 
         if (miradaActiva !== 'M04') {
-
             crearGrafico(
                 'ev2-grafico-tematicas',
                 tematicasVisibles(),
@@ -1739,9 +1467,7 @@
         }
     }
 
-    // ==========================================
     // RENDERIZADO GENERAL
-    // ==========================================
 
     function render() {
 
@@ -1780,12 +1506,10 @@
                 <p class="rv2-nota ev2-nota-final">
 
                     Base general:
-                    ${esc(data.indicadores.estudiantes)}
-                    respuestas.
+                    ${esc(data.indicadores.estudiantes)} respuestas.
 
                     Base del análisis por dimensiones:
-                    ${esc(data.indicadores.aportes)}
-                    respuestas.
+                    ${esc(baseDimensiones())} respuestas.
 
                     Una respuesta puede estar asociada
                     a varias dimensiones y subdimensiones,
@@ -1800,14 +1524,11 @@
         montarGraficos();
     }
 
-    // ==========================================
     // ACTUALIZACIÓN DE TESTIMONIOS
-    // ==========================================
 
     function actualizarTestimonios() {
 
-        const contenedor =
-            document.getElementById('ev2-testimonios');
+        const contenedor = document.getElementById('ev2-testimonios');
 
         if (contenedor) {
             contenedor.innerHTML = testimonios();
@@ -1816,19 +1537,16 @@
 
     function actualizarTestimoniosMiradas() {
 
-        const contenedor =
-            document.getElementById(
-                'ev2-testimonios-miradas'
-            );
+        const contenedor = document.getElementById(
+            'ev2-testimonios-miradas'
+        );
 
         if (contenedor) {
             contenedor.innerHTML = testimoniosMiradas();
         }
     }
 
-    // ==========================================
     // INTERACCIÓN CON CATEGORÍAS
-    // ==========================================
 
     function seleccionarCategoria(tipo, id) {
 
@@ -1836,7 +1554,6 @@
 
             dimensionActiva = id;
             subdimensionActiva = null;
-
             pagina = 0;
 
         } else if (tipo === 'subdimension') {
@@ -1850,7 +1567,6 @@
 
             miradaActiva = id;
             tematicaActiva = null;
-
             paginaMiradas = 0;
 
         } else if (tipo === 'tematica') {
@@ -1861,7 +1577,6 @@
             paginaMiradas = 0;
 
         } else {
-
             return;
         }
 
@@ -1882,9 +1597,7 @@
         }
     }
 
-    // ==========================================
     // EVENTOS E INICIALIZACIÓN
-    // ==========================================
 
     function iniciar() {
 
@@ -1892,95 +1605,75 @@
 
         if (!root) return;
 
+        crearSelectorFuente();
+
         document.querySelectorAll(
             '[data-estudiantes-instrumento]'
         ).forEach(boton => {
 
             boton.addEventListener('click', () => {
-
-                cargarInstrumento(
-                    boton.dataset.estudiantesInstrumento
-                );
+                cargarInstrumento(boton.dataset.estudiantesInstrumento);
             });
         });
 
         root.addEventListener('click', evento => {
 
-            const categoria = evento.target.closest(
-                '[data-tipo][data-id]'
-            );
+            const categoria = evento.target.closest('[data-tipo][data-id]');
 
             if (categoria) {
-
                 seleccionarCategoria(
                     categoria.dataset.tipo,
                     categoria.dataset.id
                 );
-
                 return;
             }
 
-            const boton = evento.target.closest(
-                '[data-accion]'
-            );
+            const boton = evento.target.closest('[data-accion]');
 
             if (!boton || boton.disabled) return;
 
             const accion = boton.dataset.accion;
 
             if (accion === 'anterior') {
-
                 pagina--;
                 actualizarTestimonios();
             }
 
             if (accion === 'siguiente') {
-
                 pagina++;
                 actualizarTestimonios();
             }
 
             if (accion === 'limpiar-subdimension') {
-
                 subdimensionActiva = null;
                 pagina = 0;
-
                 render();
             }
 
             if (accion === 'miradas-anterior') {
-
                 paginaMiradas--;
                 actualizarTestimoniosMiradas();
             }
 
             if (accion === 'miradas-siguiente') {
-
                 paginaMiradas++;
                 actualizarTestimoniosMiradas();
             }
 
             if (accion === 'limpiar-tematica') {
-
                 tematicaActiva = null;
                 paginaMiradas = 0;
-
                 render();
             }
         });
 
         root.addEventListener('keydown', evento => {
 
-            const elemento = evento.target.closest(
-                '[data-tipo][data-id]'
-            );
+            const elemento = evento.target.closest('[data-tipo][data-id]');
 
             if (
                 elemento &&
-                (
-                    evento.key === 'Enter' ||
-                    evento.key === ' '
-                )
+                (evento.key === 'Enter' || evento.key === ' ')
             ) {
 
                 evento.preventDefault();
@@ -1989,20 +1682,16 @@
                 const id = elemento.dataset.id;
 
                 seleccionarCategoria(tipo, id);
-
                 restaurarFoco(tipo, id);
             }
         });
 
-        cargarInstrumento('recuerdos');
+        cargarInstrumento('recuerdos', 'sesion');
     }
 
     if (document.readyState === 'loading') {
 
-        document.addEventListener(
-            'DOMContentLoaded',
-            iniciar
-        );
+        document.addEventListener('DOMContentLoaded', iniciar);
 
     } else {
 
