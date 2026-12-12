@@ -437,3 +437,90 @@
     }
 
 }
+
+
+/* ==========================================
+   SELECTOR DEL MÉTODO DE RECOLECCIÓN
+========================================== */
+
+.ev2-fuente {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 28px 0 24px;
+}
+
+.ev2-fuente label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #503477;
+}
+
+.ev2-fuente select {
+    min-width: 320px;
+    max-width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #D8D3E0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #503477;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.ev2-fuente select:hover {
+    border-color: #76549A;
+}
+
+.ev2-fuente select:focus {
+    outline: 2px solid #76549A;
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   INDICADORES DE ESTUDIANTES
+========================================== */
+
+#estudiantes-v2 .ev2-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 768px) {
+
+    .ev2-fuente {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .ev2-fuente select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #estudiantes-v2 .ev2-indicadores {
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #estudiantes-v2 .ev2-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+}
